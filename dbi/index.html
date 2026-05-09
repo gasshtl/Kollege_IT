@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DBI Datenbanken – Matura Lernplattform</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    :root { --accent-color: #f59e0b; }
+
+    .hero-banner {
+      background: linear-gradient(135deg, rgba(245,158,11,0.15) 0%, rgba(245,158,11,0.05) 60%, var(--bg-secondary) 100%);
+      border-color: rgba(245,158,11,0.2);
+    }
+    .hero-banner h1 { color: #f59e0b; }
+    .hero-banner p { color: rgba(245,158,11,0.8); }
+
+    .tag {
+      display: inline-block;
+      background: rgba(245,158,11,0.1);
+      color: #f59e0b;
+      border: 1px solid rgba(245,158,11,0.3);
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      margin: 2px;
+    }
+
+    .sql-block {
+      background: #0d0f18;
+      border: 1px solid var(--border-color);
+      border-left: 3px solid #f59e0b;
+      border-radius: 0 var(--border-radius-sm) var(--border-radius-sm) 0;
+      padding: 1rem 1.25rem;
+      font-family: 'JetBrains Mono', 'Cascadia Code', 'Consolas', monospace;
+      font-size: 0.825rem;
+      color: #e2e8f0;
+      overflow-x: auto;
+      margin: 0.5rem 0 0;
+      line-height: 1.7;
+    }
+
+    .norm-card {
+      background: var(--bg-tertiary);
+      border-radius: var(--border-radius-sm);
+      padding: 1rem 1.25rem;
+      border: 1px solid var(--border-color);
+      border-top: 3px solid #f59e0b;
+    }
+
+    .norm-card h4 { color: #f59e0b; margin-bottom: 0.375rem; font-size: 0.95rem; }
+    .norm-card p { font-size: 0.825rem; margin: 0; }
+
+    .norms-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 0.75rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container">
+      <div class="header-inner">
+        <div class="header-brand">
+          <div class="header-logo">🎓</div>
+          <div>
+            <div class="header-title">Matura Lernplattform</div>
+            <div class="header-subtitle">DBI Datenbanken</div>
+          </div>
+        </div>
+        <span class="badge-neu" style="font-size: 0.75rem; padding: 4px 12px;">Neu</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="subject-page">
+    <div class="container">
+
+      <a href="../index.html" class="back-btn">← Zurück zur Übersicht</a>
+
+      <div class="hero-banner">
+        <div class="hero-banner-label">Fach</div>
+        <h1>DBI</h1>
+        <p>Datenbanken — Datenbankmodelle, SQL und Transaktionen</p>
+        <div class="hero-banner-deco">🗄️</div>
+      </div>
+
+      <div class="tab-wrapper">
+        <div class="tabs">
+          <button class="tab-btn active" onclick="switchTab(0)">📖 Zusammenfassung</button>
+          <button class="tab-btn" onclick="switchTab(1)">📝 Quiz</button>
+        </div>
+
+        <!-- Zusammenfassung -->
+        <div class="tab-content active" id="tab-0">
+
+          <!-- ER-Modell -->
+          <div class="section-card">
+            <div class="section-card-title"><span class="title-icon">📊</span> ER-Modell</div>
+            <div class="topic-list">
+              <div class="topic-item" style="--accent-color: #f59e0b">
+                <h4>Entitäten & Attribute</h4>
+                <p><strong>Entität:</strong> Objekt der realen Welt (z.B. Kunde, Produkt). <strong>Attribut:</strong> Eigenschaft einer Entität (z.B. Name, Preis). <strong>Schlüsselattribut:</strong> Eindeutiger Identifikator (unterstrichen im ER-Diagramm).</p>
+              </div>
+              <div class="topic-item" style="--accent-color: #f59e0b">
+                <h4>Beziehungen & Kardinalitäten</h4>
+                <p><strong>1:1</strong> — Eine Person hat einen Ausweis. <strong>1:N</strong> — Ein Kunde hat viele Bestellungen. <strong>M:N</strong> — Studenten belegen viele Kurse, Kurse haben viele Studenten (braucht Zwischentabelle).</p>
+              </div>
+              <div class="topic-item" style="--accent-color: #f59e0b">
+                <h4>Chen-Notation vs. Crow's Foot</h4>
+                <p>Chen: Rechtecke (Entitäten), Rauten (Beziehungen), Ovale (Attribute). Crow's Foot: Linien mit Symbolen für Kardinalitäten — häufiger in modernen Tools.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Relationales Modell -->
+          <div class="section-card">
+            <div class="section-card-title"><span class="title-icon">🔗</span> Relationales Datenbankmodell</div>
+            <div class="topic-list">
+              <div class="topic-item" style="--accent-color: #f59e0b">
+                <h4>Grundbegriffe</h4>
+                <p><strong>Tabelle (Relation):</strong> Daten in Zeilen und Spalten. <strong>Tupel:</strong> Eine Zeile. <strong>Attribut:</strong> Eine Spalte. <strong>Primärschlüssel (PK):</strong> Eindeutiger Bezeichner einer Zeile. <strong>Fremdschlüssel (FK):</strong> Verweis auf PK einer anderen Tabelle. <strong>Domäne:</strong> Zulässige Werte eines Attributs.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- SQL -->
+          <div class="section-card">
+            <div class="section-card-title"><span class="title-icon">💻</span> SQL Grundbefehle</div>
+            <div class="topic-list">
+              <div class="topic-item" style="--accent-color: #f59e0b">
+                <h4>SELECT — Daten abfragen</h4>
+                <div class="sql-block"><span class="kw">SELECT</span> name, preis <span class="kw">FROM</span> produkte
+<span class="kw">WHERE</span> preis > <span class="num">10</span>
+<span class="kw">ORDER BY</span> preis <span class="kw">DESC</span>
+<span class="kw">LIMIT</span> <span class="num">5</span>;</div>
+              </div>
+              <div class="topic-item" style="--accent-color: #f59e0b">
+                <h4>INSERT / UPDATE / DELETE</h4>
+                <div class="sql-block"><span class="kw">INSERT INTO</span> kunden (name, email) <span class="kw">VALUES</span> (<span class="str">'Max Muster'</span>, <span class="str">'max@example.com'</span>);
+<span class="kw">UPDATE</span> produkte <span class="kw">SET</span> preis = <span class="num">29.99</span> <span class="kw">WHERE</span> id = <span class="num">5</span>;
+<span class="kw">DELETE FROM</span> bestellungen <span class="kw">WHERE</span> datum < <span class="str">'2020-01-01'</span>;</div>
+              </div>
+              <div class="topic-item" style="--accent-color: #f59e0b">
+                <h4>GROUP BY & Aggregatfunktionen</h4>
+                <div class="sql-block"><span class="kw">SELECT</span> kategorie, <span class="fn">COUNT</span>(*) <span class="kw">AS</span> anzahl, <span class="fn">AVG</span>(preis) <span class="kw">AS</span> durchschnitt
+<span class="kw">FROM</span> produkte
+<span class="kw">GROUP BY</span> kategorie
+<span class="kw">HAVING</span> <span class="fn">COUNT</span>(*) > <span class="num">3</span>;</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- JOINs -->
+          <div class="section-card">
+            <div class="section-card-title"><span class="title-icon">🔀</span> JOINs</div>
+            <div class="topic-list">
+              <div class="topic-item" style="--accent-color: #f59e0b">
+                <h4>INNER JOIN</h4>
+                <p>Gibt nur Zeilen zurück, die in beiden Tabellen einen übereinstimmenden Wert haben.</p>
+                <div class="sql-block"><span class="kw">SELECT</span> k.name, b.datum <span class="kw">FROM</span> kunden k
+<span class="kw">INNER JOIN</span> bestellungen b <span class="kw">ON</span> k.id = b.kunden_id;</div>
+              </div>
+              <div class="topic-item" style="--accent-color: #f59e0b">
+                <h4>LEFT JOIN / RIGHT JOIN</h4>
+                <p><strong>LEFT JOIN:</strong> Alle Zeilen der linken Tabelle + übereinstimmende aus rechts (NULL wenn keine Übereinstimmung). <strong>RIGHT JOIN:</strong> Umgekehrt.</p>
+              </div>
+              <div class="topic-item" style="--accent-color: #f59e0b">
+                <h4>FULL OUTER JOIN</h4>
+                <p>Gibt alle Zeilen beider Tabellen zurück — auch wenn keine Übereinstimmung existiert (NULL für fehlende Werte).</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Normalisierung -->
+          <div class="section-card">
+            <div class="section-card-title"><span class="title-icon">📐</span> Normalisierung</div>
+            <div class="norms-grid">
+              <div class="norm-card">
+                <h4>1NF — Erste Normalform</h4>
+                <p>Alle Attribute sind atomar (unteilbar). Keine Wiederholungsgruppen. Primärschlüssel vorhanden.</p>
+              </div>
+              <div class="norm-card">
+                <h4>2NF — Zweite Normalform</h4>
+                <p>In 1NF + jedes Nicht-Schlüsselattribut ist voll funktional abhängig vom gesamten Primärschlüssel (keine partiellen Abhängigkeiten).</p>
+              </div>
+              <div class="norm-card">
+                <h4>3NF — Dritte Normalform</h4>
+                <p>In 2NF + keine transitiven Abhängigkeiten (Nicht-Schlüsselattribute dürfen nicht von anderen Nicht-Schlüsselattributen abhängen).</p>
+              </div>
+              <div class="norm-card">
+                <h4>BCNF — Boyce-Codd NF</h4>
+                <p>Strengere Form der 3NF: Für jede nicht-triviale Abhängigkeit X → Y muss X ein Superschlüssel sein.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- ACID & Transaktionen -->
+          <div class="section-card">
+            <div class="section-card-title"><span class="title-icon">🔐</span> Transaktionen &amp; ACID</div>
+            <div class="topic-list">
+              <div class="topic-item" style="--accent-color: #f59e0b">
+                <h4>ACID-Eigenschaften</h4>
+                <p><strong>A</strong>tomicity (Atomarität): Alles oder nichts — eine Transaktion wird vollständig ausgeführt oder gar nicht.<br>
+                <strong>C</strong>onsistency (Konsistenz): Datenbank ist vor und nach der Transaktion in einem konsistenten Zustand.<br>
+                <strong>I</strong>solation: Parallele Transaktionen beeinflussen sich nicht gegenseitig.<br>
+                <strong>D</strong>urability (Dauerhaftigkeit): Abgeschlossene Transaktionen bleiben auch bei Systemausfall erhalten.</p>
+              </div>
+              <div class="topic-item" style="--accent-color: #f59e0b">
+                <h4>Transaktions-Befehle</h4>
+                <div class="sql-block"><span class="kw">BEGIN TRANSACTION</span>;
+<span class="kw">UPDATE</span> konto <span class="kw">SET</span> betrag = betrag - <span class="num">100</span> <span class="kw">WHERE</span> id = <span class="num">1</span>;
+<span class="kw">UPDATE</span> konto <span class="kw">SET</span> betrag = betrag + <span class="num">100</span> <span class="kw">WHERE</span> id = <span class="num">2</span>;
+<span class="kw">COMMIT</span>; <span class="cmt">-- oder ROLLBACK bei Fehler</span></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Stored Procedures & Trigger -->
+          <div class="section-card">
+            <div class="section-card-title"><span class="title-icon">⚙️</span> Stored Procedures &amp; Trigger</div>
+            <div class="topic-list">
+              <div class="topic-item" style="--accent-color: #f59e0b">
+                <h4>Stored Procedure</h4>
+                <p>Vorkompilierter SQL-Code, der in der Datenbank gespeichert und per Name aufgerufen wird. Vorteile: Performance, Wiederverwendbarkeit, Sicherheit (kein direkter SQL-Zugriff nötig).</p>
+              </div>
+              <div class="topic-item" style="--accent-color: #f59e0b">
+                <h4>Trigger</h4>
+                <p>Automatisch ausgeführter Code bei Datenbankoperationen (INSERT, UPDATE, DELETE). BEFORE/AFTER Trigger. Verwendung: Audit-Logs, automatische Berechnungen, Integritätsprüfungen.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Indexe -->
+          <div class="section-card">
+            <div class="section-card-title"><span class="title-icon">⚡</span> Indexe und Performance</div>
+            <div class="topic-list">
+              <div class="topic-item" style="--accent-color: #f59e0b">
+                <h4>Was ist ein Index?</h4>
+                <p>Eine Datenstruktur (meist B-Tree), die Suchabfragen erheblich beschleunigt. Ähnlich dem Stichwortverzeichnis eines Buches. Trade-off: Schnellere SELECTs, langsamere INSERTs/UPDATEs/DELETEs.</p>
+              </div>
+              <div class="topic-item" style="--accent-color: #f59e0b">
+                <h4>Index-Typen</h4>
+                <p><strong>Clustered Index:</strong> Bestimmt physische Reihenfolge der Daten (nur einer pro Tabelle, meist PK). <strong>Non-Clustered:</strong> Separate Struktur mit Verweis auf Datenzeilen. <strong>Composite Index:</strong> Index über mehrere Spalten. <strong>Unique Index:</strong> Erzwingt Eindeutigkeit.</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Quiz Tab -->
+        <div class="tab-content" id="tab-1">
+          <div id="dbi-quiz"></div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container"><p>Matura Lernplattform · DBI Datenbanken</p></div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+  <script>
+    function switchTab(index) {
+      document.querySelectorAll('.tab-btn').forEach((btn, i) => btn.classList.toggle('active', i === index));
+      document.querySelectorAll('.tab-content').forEach((c, i) => c.classList.toggle('active', i === index));
+      if (index === 1) initQuiz();
+    }
+
+    let quizInitialized = false;
+    function initQuiz() {
+      if (quizInitialized) return;
+      quizInitialized = true;
+
+      const quizData = [
+        {
+          question: 'Was bedeutet das Akronym ACID in Bezug auf Datenbanktransaktionen?',
+          options: [
+            'Automated, Concurrent, Integrated, Distributed',
+            'Atomicity, Consistency, Isolation, Durability',
+            'Access, Control, Integrity, Data',
+            'Atomic, Consistent, Indexed, Dynamic'
+          ],
+          correctIndex: 1
+        },
+        {
+          question: 'Welcher JOIN-Typ gibt alle Zeilen beider Tabellen zurück, auch wenn es keine Übereinstimmung gibt?',
+          options: ['INNER JOIN', 'LEFT JOIN', 'RIGHT JOIN', 'FULL OUTER JOIN'],
+          correctIndex: 3
+        },
+        {
+          question: 'Was ist ein Primärschlüssel in einer Datenbanktabelle?',
+          options: [
+            'Der erste Datensatz in einer Tabelle',
+            'Ein Verweis auf eine andere Tabelle',
+            'Ein eindeutiger Identifikator für jede Zeile in der Tabelle',
+            'Ein Attribut das Null-Werte erlaubt'
+          ],
+          correctIndex: 2
+        },
+        {
+          question: 'Was beschreibt die Dritte Normalform (3NF)?',
+          options: [
+            'Alle Attribute müssen atomar sein',
+            'Es darf keine partiellen Abhängigkeiten vom Primärschlüssel geben',
+            'Es darf keine transitiven Abhängigkeiten zwischen Nicht-Schlüsselattributen geben',
+            'Jede Tabelle braucht mindestens zwei Fremdschlüssel'
+          ],
+          correctIndex: 2
+        },
+        {
+          question: 'Was macht die GROUP BY-Klausel in SQL?',
+          options: [
+            'Sortiert die Ergebnisse nach einer Spalte',
+            'Filtert Zeilen nach einer Bedingung',
+            'Gruppiert Zeilen mit gleichen Werten für Aggregatfunktionen',
+            'Verbindet zwei Tabellen miteinander'
+          ],
+          correctIndex: 2
+        },
+        {
+          question: 'Was ist ein Fremdschlüssel (Foreign Key)?',
+          options: [
+            'Ein verschlüsselter Primärschlüssel',
+            'Ein Verweis auf den Primärschlüssel einer anderen Tabelle',
+            'Ein automatisch generierter eindeutiger Wert',
+            'Ein Index auf einer Textspalte'
+          ],
+          correctIndex: 1
+        },
+        {
+          question: 'Was bedeutet NULL in SQL?',
+          options: [
+            'Den Wert 0',
+            'Eine leere Zeichenkette',
+            'Einen unbekannten oder nicht vorhandenen Wert',
+            'Den booleschen Wert False'
+          ],
+          correctIndex: 2
+        },
+        {
+          question: 'Was ist der Hauptzweck eines Index in einer Datenbank?',
+          options: [
+            'Datenbankgröße zu reduzieren',
+            'Schreiboperationen zu beschleunigen',
+            'Lesezugriffe und Suchabfragen zu beschleunigen',
+            'Datenintegrität sicherzustellen'
+          ],
+          correctIndex: 2
+        }
+      ];
+
+      renderQuiz(quizData, 'dbi-quiz', 'dbi');
+    }
+
+    initSubjectPage('dbi');
+  </script>
+</body>
+</html>

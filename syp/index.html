@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SYP System &amp; Projektentwicklung – Matura Lernplattform</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    :root { --accent-color: #C0FF3E; }
+
+    .hero-banner {
+      background: linear-gradient(135deg, rgba(192,255,62,0.12) 0%, rgba(192,255,62,0.04) 60%, var(--bg-secondary) 100%);
+      border-color: rgba(192,255,62,0.2);
+    }
+    .hero-banner h1 { color: #C0FF3E; }
+    .hero-banner p { color: rgba(192,255,62,0.75); }
+
+    .tag {
+      display: inline-block;
+      background: rgba(192,255,62,0.1);
+      color: #C0FF3E;
+      border: 1px solid rgba(192,255,62,0.3);
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      margin: 2px;
+    }
+
+    .scrum-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 0.75rem;
+      margin-top: 0.5rem;
+    }
+
+    .scrum-card {
+      background: var(--bg-tertiary);
+      border: 1px solid var(--border-color);
+      border-top: 3px solid #C0FF3E;
+      border-radius: var(--border-radius-sm);
+      padding: 0.875rem;
+    }
+
+    .scrum-card h4 { color: #C0FF3E; font-size: 0.875rem; margin-bottom: 0.375rem; }
+    .scrum-card p { font-size: 0.8rem; margin: 0; }
+
+    .triangle {
+      width: 200px;
+      height: 180px;
+      position: relative;
+      margin: 1rem auto;
+    }
+
+    .triangle-visual {
+      background: var(--bg-tertiary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--border-radius-sm);
+      padding: 1rem;
+      text-align: center;
+    }
+
+    .triangle-visual .tri-item {
+      display: inline-block;
+      background: rgba(192,255,62,0.1);
+      border: 1px solid rgba(192,255,62,0.3);
+      color: #C0FF3E;
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin: 4px;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container">
+      <div class="header-inner">
+        <div class="header-brand">
+          <div class="header-logo">🎓</div>
+          <div>
+            <div class="header-title">Matura Lernplattform</div>
+            <div class="header-subtitle">SYP System &amp; Projektentwicklung</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="subject-page">
+    <div class="container">
+
+      <a href="../index.html" class="back-btn">← Zurück zur Übersicht</a>
+
+      <div class="hero-banner">
+        <div class="hero-banner-label">Fach</div>
+        <h1>SYP</h1>
+        <p>System &amp; Projektentwicklung — Methoden, Modelle und Management</p>
+        <div class="hero-banner-deco">📋</div>
+      </div>
+
+      <div class="tab-wrapper">
+        <div class="tabs">
+          <button class="tab-btn active" onclick="switchTab(0)">📖 Zusammenfassung</button>
+          <button class="tab-btn" onclick="switchTab(1)">📝 Quiz</button>
+        </div>
+
+        <!-- Zusammenfassung -->
+        <div class="tab-content active" id="tab-0">
+
+          <!-- Projektmanagement Grundlagen -->
+          <div class="section-card">
+            <div class="section-card-title"><span class="title-icon">🎯</span> Projektmanagement Grundlagen</div>
+            <div class="topic-list">
+              <div class="topic-item" style="--accent-color: #C0FF3E">
+                <h4>Magisches Dreieck (Triple Constraint)</h4>
+                <p>Jedes Projekt wird von drei konkurrierenden Größen beeinflusst. Verändert man eine, beeinflusst es die anderen.</p>
+                <div class="triangle-visual">
+                  <span class="tri-item">⏱️ Zeit</span>
+                  <span class="tri-item">💰 Kosten</span>
+                  <span class="tri-item">⭐ Qualität</span>
+                  <p style="font-size: 0.75rem; margin-top: 0.5rem; color: var(--text-muted);">Auch: Scope/Umfang als vierte Dimension</p>
+                </div>
+              </div>
+              <div class="topic-item" style="--accent-color: #C0FF3E">
+                <h4>Projektphasen (klassisch)</h4>
+                <p><strong>1. Initiierung</strong> — Projektidee, Machbarkeitsstudie. <strong>2. Planung</strong> — Ressourcen, Zeitplan, Budget. <strong>3. Durchführung</strong> — Umsetzung. <strong>4. Überwachung &amp; Steuerung</strong> — parallel zur Durchführung. <strong>5. Abschluss</strong> — Übergabe, Lessons Learned.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Wasserfallmodell vs Agile -->
+          <div class="section-card">
+            <div class="section-card-title"><span class="title-icon">🔄</span> Wasserfallmodell vs. Agile</div>
+            <div class="topic-list">
+              <div class="topic-item" style="--accent-color: #C0FF3E">
+                <h4>Wasserfallmodell (klassisch/sequenziell)</h4>
+                <p>Phasen werden strikt nacheinander durchlaufen: Anforderungen → Design → Implementierung → Test → Wartung. Rückschritte schwierig. Gut wenn Anforderungen klar und stabil sind. Gut dokumentiert.</p>
+              </div>
+              <div class="topic-item" style="--accent-color: #C0FF3E">
+                <h4>Agile Entwicklung</h4>
+                <p>Iterativ und inkrementell. Kurze Entwicklungszyklen (Sprints/Iterationen). Enge Zusammenarbeit mit dem Kunden. Flexibel bei Anforderungsänderungen. Weniger Dokumentation. Prinzipien: <strong>Agiles Manifest</strong> (2001) — 4 Werte, 12 Prinzipien.</p>
+              </div>
+              <div class="topic-item" style="--accent-color: #C0FF3E">
+                <h4>Vergleich</h4>
+                <p><strong>Wasserfall:</strong> Gut für klare Anforderungen, regulierte Branchen, kleine Teams. <strong>Agile:</strong> Gut für sich ändernde Anforderungen, innovative Produkte, kundennah.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Scrum -->
+          <div class="section-card">
+            <div class="section-card-title"><span class="title-icon">🏃</span> Scrum</div>
+            <div class="scrum-grid">
+              <div class="scrum-card">
+                <h4>Rollen</h4>
+                <p>• <strong>Product Owner</strong> — Verwaltet Product Backlog, priorisiert<br>• <strong>Scrum Master</strong> — Moderiert, beseitigt Hindernisse<br>• <strong>Development Team</strong> — Selbstorganisiert, liefert Inkrement</p>
+              </div>
+              <div class="scrum-card">
+                <h4>Events</h4>
+                <p>• <strong>Sprint</strong> — 1-4 Wochen, feste Iteration<br>• <strong>Sprint Planning</strong> — Was wird gebaut?<br>• <strong>Daily Scrum</strong> — 15min tägl. Stand-up<br>• <strong>Sprint Review</strong> — Demo des Ergebnisses<br>• <strong>Retrospektive</strong> — Prozessverbesserung</p>
+              </div>
+              <div class="scrum-card">
+                <h4>Artefakte</h4>
+                <p>• <strong>Product Backlog</strong> — Alle Anforderungen, priorisiert<br>• <strong>Sprint Backlog</strong> — Aufgaben des aktuellen Sprints<br>• <strong>Increment</strong> — Fertiges, nutzbares Produktinkrement<br>• <strong>Definition of Done</strong> — Wann ist etwas fertig?</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Kanban -->
+          <div class="section-card">
+            <div class="section-card-title"><span class="title-icon">📌</span> Kanban</div>
+            <div class="topic-list">
+              <div class="topic-item" style="--accent-color: #C0FF3E">
+                <h4>Kanban-Prinzipien</h4>
+                <p>Visualisierung des Workflows mit Spalten (To Do / In Progress / Done). <strong>WIP-Limits</strong> (Work in Progress) — begrenzt parallele Aufgaben je Spalte. Kontinuierlicher Fluss statt Sprints. Pull-Prinzip: Aufgaben werden gezogen, nicht geschoben.</p>
+              </div>
+              <div class="topic-item" style="--accent-color: #C0FF3E">
+                <h4>Kanban vs. Scrum</h4>
+                <p>Kanban: kontinuierlich, kein fester Zyklus, WIP-Limits. Scrum: Sprints, feste Rollen, Retrospektiven. Kombination = Scrumban.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- UML -->
+          <div class="section-card">
+            <div class="section-card-title"><span class="title-icon">📐</span> UML-Diagramme</div>
+            <div class="topic-list">
+              <div class="topic-item" style="--accent-color: #C0FF3E">
+                <h4>Use-Case-Diagramm</h4>
+                <p>Zeigt Systemfunktionen aus Nutzerperspektive. Elemente: Akteure (Strichmännchen), Use Cases (Ellipsen), System-Boundary (Rechteck). Beziehungen: include, extend, Generalisierung.</p>
+              </div>
+              <div class="topic-item" style="--accent-color: #C0FF3E">
+                <h4>Klassendiagramm</h4>
+                <p>Zeigt Klassen mit Attributen und Methoden sowie ihre Beziehungen. Beziehungstypen: Assoziation, Aggregation (Raute leer), Komposition (Raute gefüllt), Vererbung (Pfeil mit Dreieck), Realisierung (Interface).</p>
+              </div>
+              <div class="topic-item" style="--accent-color: #C0FF3E">
+                <h4>Sequenzdiagramm</h4>
+                <p>Zeigt zeitlichen Ablauf von Nachrichten zwischen Objekten (vertikale Zeitachse, horizontale Objekte/Akteure). Wichtig für Analyse von Systeminteraktionen.</p>
+              </div>
+              <div class="topic-item" style="--accent-color: #C0FF3E">
+                <h4>Aktivitätsdiagramm</h4>
+                <p>Beschreibt Abläufe und Prozesse (ähnlich Flussdiagramm). Elemente: Startknoten, Aktivitäten, Entscheidungen (Raute), Parallelisierung (Balken), Endknoten.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Gantt & Risiko -->
+          <div class="section-card">
+            <div class="section-card-title"><span class="title-icon">📅</span> Gantt-Diagramm &amp; Risikoanalyse</div>
+            <div class="topic-list">
+              <div class="topic-item" style="--accent-color: #C0FF3E">
+                <h4>Gantt-Diagramm</h4>
+                <p>Balkendiagramm für Projektplanung. Zeigt Aufgaben auf der Y-Achse und Zeit auf der X-Achse. Visualisiert Dauer, Parallelität und Abhängigkeiten von Aufgaben. Kritischer Pfad: längste Abfolge abhängiger Aufgaben.</p>
+              </div>
+              <div class="topic-item" style="--accent-color: #C0FF3E">
+                <h4>Risikoanalyse &amp; -management</h4>
+                <p><strong>Identifikation:</strong> Was kann schiefgehen? <strong>Bewertung:</strong> Eintrittswahrscheinlichkeit × Auswirkung = Risikowert. <strong>Strategien:</strong> Vermeiden / Übertragen / Verringern / Akzeptieren. <strong>Risk Register:</strong> Dokumentation aller Risiken.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Lasten/Pflichtenheft -->
+          <div class="section-card">
+            <div class="section-card-title"><span class="title-icon">📄</span> Lastenheft vs. Pflichtenheft</div>
+            <div class="topic-list">
+              <div class="topic-item" style="--accent-color: #C0FF3E">
+                <h4>Lastenheft (vom Auftraggeber)</h4>
+                <p><strong>"Was soll das System tun?"</strong> — Beschreibt die Anforderungen des Kunden/Auftraggebers. Gesamtheit der Forderungen an Lieferungen und Leistungen. Enthält: Projektziele, Ausgangssituation, Anforderungen, Rahmenbedingungen.</p>
+              </div>
+              <div class="topic-item" style="--accent-color: #C0FF3E">
+                <h4>Pflichtenheft (vom Auftragnehmer)</h4>
+                <p><strong>"Wie wird es umgesetzt?"</strong> — Beschreibt die technische Umsetzung der Anforderungen aus dem Lastenheft. Enthält: Systemarchitektur, technische Lösung, Implementierungsdetails, Testpläne.</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Quiz -->
+        <div class="tab-content" id="tab-1">
+          <div id="syp-quiz"></div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container"><p>Matura Lernplattform · SYP System &amp; Projektentwicklung</p></div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+  <script>
+    function switchTab(index) {
+      document.querySelectorAll('.tab-btn').forEach((btn, i) => btn.classList.toggle('active', i === index));
+      document.querySelectorAll('.tab-content').forEach((c, i) => c.classList.toggle('active', i === index));
+      if (index === 1) initQuiz();
+    }
+
+    let quizInitialized = false;
+    function initQuiz() {
+      if (quizInitialized) return;
+      quizInitialized = true;
+
+      const quizData = [
+        {
+          question: 'Welche drei Rollen gibt es in Scrum?',
+          options: [
+            'CEO, CTO und Entwickler',
+            'Product Owner, Scrum Master und Development Team',
+            'Projektmanager, Analyst und Programmierer',
+            'Teamleiter, Designer und Tester'
+          ],
+          correctIndex: 1
+        },
+        {
+          question: 'Was ist ein Sprint in Scrum?',
+          options: [
+            'Ein Fehler im Code',
+            'Ein tägliches Meeting',
+            'Ein zeitlich begrenzter Entwicklungszyklus (typisch 1-4 Wochen)',
+            'Die Liste aller Anforderungen'
+          ],
+          correctIndex: 2
+        },
+        {
+          question: 'Was beschreibt das "magische Dreieck" im Projektmanagement?',
+          options: [
+            'Die drei Phasen eines Projekts',
+            'Die drei Scrum-Rollen',
+            'Die drei konkurrierenden Ziele Zeit, Kosten und Qualität',
+            'Die drei UML-Hauptdiagramme'
+          ],
+          correctIndex: 2
+        },
+        {
+          question: 'Was zeigt ein Gantt-Diagramm?',
+          options: [
+            'Die Klassenstruktur eines Softwaresystems',
+            'Den Zeitplan mit Aufgaben, ihrer Dauer und Abhängigkeiten',
+            'Die Kommunikation zwischen Systemkomponenten',
+            'Die Risiken eines Projekts'
+          ],
+          correctIndex: 1
+        },
+        {
+          question: 'Was ist der wesentliche Unterschied zwischen Lastenheft und Pflichtenheft?',
+          options: [
+            'Das Lastenheft ist detaillierter als das Pflichtenheft',
+            'Das Lastenheft beschreibt WAS gemacht werden soll (Auftraggeber), das Pflichtenheft WIE (Auftragnehmer)',
+            'Lastenheft ist für Software, Pflichtenheft für Hardware',
+            'Es gibt keinen Unterschied, sie sind synonyme Begriffe'
+          ],
+          correctIndex: 1
+        },
+        {
+          question: 'Was zeigt ein Use-Case-Diagramm in UML?',
+          options: [
+            'Den zeitlichen Ablauf von Methodenaufrufen',
+            'Die Datenbankstruktur eines Systems',
+            'Systemfunktionen und deren Beziehungen zu Akteuren aus Nutzerperspektive',
+            'Die Klassenstruktur mit Vererbungshierarchie'
+          ],
+          correctIndex: 2
+        },
+        {
+          question: 'Was bedeutet "agile Entwicklung"?',
+          options: [
+            'Schnelle Entwicklung ohne Tests',
+            'Entwicklung in langen Phasen mit viel Dokumentation',
+            'Iterative, flexible und kundennahe Entwicklung in kurzen Zyklen',
+            'Ausschließlich objektorientierte Programmierung'
+          ],
+          correctIndex: 2
+        },
+        {
+          question: 'Was ist Kanban und was sind WIP-Limits?',
+          options: [
+            'Eine Programmiersprache mit Parallelitätsbeschränkungen',
+            'Ein Testverfahren mit maximaler Fehleranzahl',
+            'Ein visuelles Workflow-Management-System, das die Anzahl paralleler Aufgaben begrenzt',
+            'Ein agiles Framework identisch mit Scrum'
+          ],
+          correctIndex: 2
+        }
+      ];
+
+      renderQuiz(quizData, 'syp-quiz', 'syp');
+    }
+
+    initSubjectPage('syp');
+  </script>
+</body>
+</html>

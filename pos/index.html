@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>POS Programmieren – Matura Lernplattform</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    :root { --accent-color: #1E90FF; }
+
+    .hero-banner {
+      background: linear-gradient(135deg, rgba(30,144,255,0.15) 0%, rgba(30,144,255,0.05) 60%, var(--bg-secondary) 100%);
+      border-color: rgba(30,144,255,0.2);
+    }
+    .hero-banner h1 { color: #1E90FF; }
+    .hero-banner p { color: rgba(30,144,255,0.8); }
+
+    .tag {
+      display: inline-block;
+      background: rgba(30,144,255,0.12);
+      color: #1E90FF;
+      border: 1px solid rgba(30,144,255,0.3);
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      margin: 2px;
+    }
+
+    .code-inline {
+      background: #0d0f18;
+      border: 1px solid var(--border-color);
+      border-left: 3px solid #1E90FF;
+      border-radius: 0 var(--border-radius-sm) var(--border-radius-sm) 0;
+      padding: 0.875rem 1.25rem;
+      font-family: 'JetBrains Mono', 'Cascadia Code', 'Consolas', monospace;
+      font-size: 0.825rem;
+      color: #e2e8f0;
+      overflow-x: auto;
+      margin: 0.5rem 0 0;
+      line-height: 1.7;
+    }
+
+    .pattern-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 0.75rem;
+    }
+
+    .pattern-card {
+      background: var(--bg-tertiary);
+      border: 1px solid var(--border-color);
+      border-top: 3px solid #1E90FF;
+      border-radius: var(--border-radius-sm);
+      padding: 1rem;
+    }
+
+    .pattern-card h4 { color: #1E90FF; font-size: 0.875rem; margin-bottom: 0.375rem; }
+    .pattern-card p { font-size: 0.8rem; margin: 0; }
+
+    .code-ref-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(30,144,255,0.1);
+      border: 1px solid rgba(30,144,255,0.3);
+      color: #1E90FF;
+      padding: 0.75rem 1.25rem;
+      border-radius: var(--border-radius-sm);
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: all 0.2s ease;
+      text-decoration: none;
+      margin-top: 0.5rem;
+    }
+
+    .code-ref-link:hover {
+      background: rgba(30,144,255,0.2);
+      color: #1E90FF;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(30,144,255,0.2);
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container">
+      <div class="header-inner">
+        <div class="header-brand">
+          <div class="header-logo">🎓</div>
+          <div>
+            <div class="header-title">Matura Lernplattform</div>
+            <div class="header-subtitle">POS Programmieren</div>
+          </div>
+        </div>
+        <span class="badge-neu" style="font-size: 0.75rem; padding: 4px 12px;">Neu</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="subject-page">
+    <div class="container">
+
+      <a href="../index.html" class="back-btn">← Zurück zur Übersicht</a>
+
+      <div class="hero-banner">
+        <div class="hero-banner-label">Fach</div>
+        <h1>POS</h1>
+        <p>Programmieren — OOP, Algorithmen und Design Patterns</p>
+        <div class="hero-banner-deco">💻</div>
+      </div>
+
+      <!-- Code-Referenz Link -->
+      <div class="section-card" style="margin-bottom: 1.5rem;">
+        <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem;">
+          <div>
+            <h3 style="margin-bottom: 0.25rem;">Code-Referenz</h3>
+            <p style="margin: 0; font-size: 0.875rem;">C#, Java und Python Beispiele mit Syntax-Highlighting</p>
+          </div>
+          <a href="code-referenz.html" class="code-ref-link">
+            📄 Code-Referenz öffnen →
+          </a>
+        </div>
+      </div>
+
+      <div class="tab-wrapper">
+        <div class="tabs">
+          <button class="tab-btn active" onclick="switchTab(0)">📖 Zusammenfassung</button>
+          <button class="tab-btn" onclick="switchTab(1)">📝 Quiz</button>
+        </div>
+
+        <!-- Zusammenfassung -->
+        <div class="tab-content active" id="tab-0">
+
+          <!-- OOP -->
+          <div class="section-card">
+            <div class="section-card-title"><span class="title-icon">🏗️</span> OOP — Objektorientierte Programmierung</div>
+            <div class="topic-list">
+              <div class="topic-item" style="--accent-color: #1E90FF">
+                <h4>Klassen &amp; Objekte</h4>
+                <p><strong>Klasse:</strong> Bauplan/Template für Objekte. Enthält Attribute (Daten) und Methoden (Verhalten). <strong>Objekt:</strong> Instanz einer Klasse. Erstellt mit <code>new</code>. <strong>Konstruktor:</strong> Spezielle Methode zur Objektinitialisierung.</p>
+              </div>
+              <div class="topic-item" style="--accent-color: #1E90FF">
+                <h4>Vererbung (Inheritance)</h4>
+                <p>Eine Klasse übernimmt Eigenschaften und Methoden einer anderen Klasse (<code>extends</code> / <code>:</code>). Basis-/Elternklasse → Abgeleitete-/Kindklasse. Ermöglicht Wiederverwendung von Code. <code>super</code> referenziert die Elternklasse.</p>
+              </div>
+              <div class="topic-item" style="--accent-color: #1E90FF">
+                <h4>Polymorphismus</h4>
+                <p>Gleiche Methode, unterschiedliches Verhalten je nach Objekt. <strong>Compile-Time:</strong> Method Overloading (gleicher Name, verschiedene Parameter). <strong>Runtime:</strong> Method Overriding (<code>override</code>/<code>@Override</code>) — Kindklasse überschreibt Elternmethode.</p>
+              </div>
+              <div class="topic-item" style="--accent-color: #1E90FF">
+                <h4>Kapselung (Encapsulation)</h4>
+                <p>Versteckt interne Implementierung. Zugriffsmodifizierer: <code>private</code> (nur Klasse), <code>protected</code> (Klasse + Unterklassen), <code>public</code> (alle), <code>internal</code> (Assembly). Properties (Getter/Setter) für kontrollierten Zugriff.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interfaces & abstrakte Klassen -->
+          <div class="section-card">
+            <div class="section-card-title"><span class="title-icon">📋</span> Interfaces und abstrakte Klassen</div>
+            <div class="topic-list">
+              <div class="topic-item" style="--accent-color: #1E90FF">
+                <h4>Interface</h4>
+                <p>Definiert einen "Vertrag" — welche Methoden eine Klasse implementieren muss, ohne Implementierungsdetails. Mehrfachimplementierung möglich (Klasse kann mehrere Interfaces implementieren). In C#: <code>interface IAnimal</code>. Alle Methoden public &amp; abstract.</p>
+              </div>
+              <div class="topic-item" style="--accent-color: #1E90FF">
+                <h4>Abstrakte Klasse</h4>
+                <p>Kann nicht instanziiert werden (<code>abstract class</code>). Kann abstrakte Methoden (kein Body) und konkrete Methoden haben. Nur Einfachvererbung. Gut für gemeinsame Basis mit teilweiser Implementierung.</p>
+              </div>
+              <div class="topic-item" style="--accent-color: #1E90FF">
+                <h4>Vergleich Interface vs. abstrakte Klasse</h4>
+                <p>Interface: Nur Methodensignaturen (außer default methods in Java 8+), Mehrfachimplementierung, keine Felder. Abstrakte Klasse: Teils implementiert, nur Einfachvererbung, kann Felder und Konstruktoren haben.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Collections -->
+          <div class="section-card">
+            <div class="section-card-title"><span class="title-icon">📦</span> Collections</div>
+            <div class="topic-list">
+              <div class="topic-item" style="--accent-color: #1E90FF">
+                <h4>Array</h4>
+                <p>Feste Größe, indiziert ab 0. O(1) Zugriff per Index. In C#: <code>int[] arr = new int[5];</code></p>
+              </div>
+              <div class="topic-item" style="--accent-color: #1E90FF">
+                <h4>List (dynamisches Array)</h4>
+                <p>Variable Größe. <code>Add()</code>, <code>Remove()</code>, <code>Count</code>. C#: <code>List&lt;string&gt; list = new List&lt;string&gt;();</code> O(1) amortisiert für Add am Ende.</p>
+              </div>
+              <div class="topic-item" style="--accent-color: #1E90FF">
+                <h4>Dictionary (HashMap)</h4>
+                <p>Schlüssel-Wert-Paare. Schnelle Suche O(1). C#: <code>Dictionary&lt;string, int&gt; dict = new();</code> Key muss eindeutig sein.</p>
+              </div>
+              <div class="topic-item" style="--accent-color: #1E90FF">
+                <h4>Stack &amp; Queue</h4>
+                <p><strong>Stack (LIFO):</strong> Last In, First Out. <code>Push()</code>, <code>Pop()</code>, <code>Peek()</code>. Verwendung: Rekursion, Undo. <strong>Queue (FIFO):</strong> First In, First Out. <code>Enqueue()</code>, <code>Dequeue()</code>. Verwendung: Aufgabenwarteschlangen.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- LINQ -->
+          <div class="section-card">
+            <div class="section-card-title"><span class="title-icon">🔍</span> LINQ (C#)</div>
+            <div class="topic-list">
+              <div class="topic-item" style="--accent-color: #1E90FF">
+                <h4>Language Integrated Query</h4>
+                <p>LINQ ermöglicht Datenbankabfragen direkt in C# Syntax. Funktioniert mit Arrays, Listen, XML, Datenbanken (via Entity Framework).</p>
+                <div class="code-inline"><span class="kw">var</span> result = numbers
+    .<span class="fn">Where</span>(n => n > <span class="num">5</span>)
+    .<span class="fn">Select</span>(n => n * <span class="num">2</span>)
+    .<span class="fn">OrderBy</span>(n => n)
+    .<span class="fn">ToList</span>();
+
+<span class="cmt">// Query-Syntax (alternativ):</span>
+<span class="kw">var</span> result2 = <span class="kw">from</span> n <span class="kw">in</span> numbers
+              <span class="kw">where</span> n > <span class="num">5</span>
+              <span class="kw">select</span> n * <span class="num">2</span>;</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Exception Handling -->
+          <div class="section-card">
+            <div class="section-card-title"><span class="title-icon">⚠️</span> Exception Handling</div>
+            <div class="topic-list">
+              <div class="topic-item" style="--accent-color: #1E90FF">
+                <h4>try / catch / finally</h4>
+                <div class="code-inline"><span class="kw">try</span> {
+    <span class="cmt">// Code der eine Exception werfen könnte</span>
+    <span class="kw">int</span> result = <span class="num">10</span> / divisor;
+}
+<span class="kw">catch</span> (<span class="cls">DivideByZeroException</span> ex) {
+    Console.<span class="fn">WriteLine</span>(<span class="str">$"Fehler: {ex.Message}"</span>);
+}
+<span class="kw">catch</span> (<span class="cls">Exception</span> ex) {
+    <span class="cmt">// Fängt alle anderen Exceptions</span>
+    Console.<span class="fn">WriteLine</span>(<span class="str">$"Unbekannter Fehler: {ex.Message}"</span>);
+}
+<span class="kw">finally</span> {
+    <span class="cmt">// Wird IMMER ausgeführt (z.B. Ressourcen freigeben)</span>
+    connection.<span class="fn">Close</span>();
+}</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Design Patterns -->
+          <div class="section-card">
+            <div class="section-card-title"><span class="title-icon">🏛️</span> Design Patterns</div>
+            <div class="pattern-grid">
+              <div class="pattern-card">
+                <h4>Singleton</h4>
+                <p>Stellt sicher, dass nur eine Instanz einer Klasse existiert. Globaler Zugriffspunkt. Verwendung: Konfiguration, Logger, Datenbankverbindung.</p>
+              </div>
+              <div class="pattern-card">
+                <h4>Factory</h4>
+                <p>Kapselt die Objekterstellung. Subklassen entscheiden welche Objekte erstellt werden. Entkoppelt Ersteller vom Ergebnis.</p>
+              </div>
+              <div class="pattern-card">
+                <h4>Observer</h4>
+                <p>Definiert 1:N Abhängigkeit. Wenn ein Objekt seinen Zustand ändert, werden alle abhängigen Objekte automatisch benachrichtigt. Events in C# sind Observer-Pattern.</p>
+              </div>
+              <div class="pattern-card">
+                <h4>Strategy</h4>
+                <p>Definiert eine Familie von Algorithmen, kapselt jeden einzeln und macht sie austauschbar. Algorithmus kann unabhängig von Clients variiert werden.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Algorithmen -->
+          <div class="section-card">
+            <div class="section-card-title"><span class="title-icon">⚡</span> Algorithmen: Sortierung &amp; Suche</div>
+            <div class="topic-list">
+              <div class="topic-item" style="--accent-color: #1E90FF">
+                <h4>Sortieralgorithmen</h4>
+                <p><strong>Bubble Sort:</strong> O(n²) — vergleicht benachbarte Elemente, einfach aber langsam. <strong>Quick Sort:</strong> O(n log n) durchschnittlich — Divide &amp; Conquer mit Pivot. <strong>Merge Sort:</strong> O(n log n) stabil — teilt und fügt sortiert zusammen. <strong>Selection Sort:</strong> O(n²) — findet immer das kleinste Element.</p>
+              </div>
+              <div class="topic-item" style="--accent-color: #1E90FF">
+                <h4>Suchalgorithmen</h4>
+                <p><strong>Lineare Suche:</strong> O(n) — durchsucht jedes Element. Funktioniert für unsortierte Daten. <strong>Binäre Suche:</strong> O(log n) — teilt bei jedem Schritt den Suchraum. Benötigt sortiertes Array.</p>
+              </div>
+              <div class="topic-item" style="--accent-color: #1E90FF">
+                <h4>Rekursion</h4>
+                <p>Eine Funktion, die sich selbst aufruft. Braucht: <strong>Basisfall</strong> (Abbruchbedingung) + <strong>Rekursiver Fall</strong>. Beispiele: Fibonacci, Fakultät, Baumtraversierung, Quick Sort.</p>
+                <div class="code-inline"><span class="kw">int</span> <span class="fn">Factorial</span>(<span class="kw">int</span> n) {
+    <span class="kw">if</span> (n <= <span class="num">1</span>) <span class="kw">return</span> <span class="num">1</span>; <span class="cmt">// Basisfall</span>
+    <span class="kw">return</span> n * <span class="fn">Factorial</span>(n - <span class="num">1</span>); <span class="cmt">// Rekursion</span>
+}</div>
+              </div>
+            </div>
+          </div>
+
+        </div><!-- end tab-0 -->
+
+        <!-- Quiz -->
+        <div class="tab-content" id="tab-1">
+          <div id="pos-quiz"></div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container"><p>Matura Lernplattform · POS Programmieren</p></div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+  <script>
+    function switchTab(index) {
+      document.querySelectorAll('.tab-btn').forEach((btn, i) => btn.classList.toggle('active', i === index));
+      document.querySelectorAll('.tab-content').forEach((c, i) => c.classList.toggle('active', i === index));
+      if (index === 1) initQuiz();
+    }
+
+    let quizInitialized = false;
+    function initQuiz() {
+      if (quizInitialized) return;
+      quizInitialized = true;
+
+      const quizData = [
+        {
+          question: 'Was beschreibt "Vererbung" in der objektorientierten Programmierung?',
+          options: [
+            'Das Kopieren von Code zwischen Dateien',
+            'Eine Klasse, die Eigenschaften und Methoden einer anderen Klasse übernimmt',
+            'Das Verstecken von Klassenmethoden',
+            'Die Erstellung von Datenbankverbindungen'
+          ],
+          correctIndex: 1
+        },
+        {
+          question: 'Was bedeutet "Polymorphismus" in der OOP?',
+          options: [
+            'Eine Klasse hat mehrere Konstruktoren',
+            'Ein Objekt kann mehrere Datentypen speichern',
+            'Gleiche Methode verhält sich unterschiedlich je nach Objekt/Kontext (Overloading/Overriding)',
+            'Eine Variable kann mehrere Werte gleichzeitig halten'
+          ],
+          correctIndex: 2
+        },
+        {
+          question: 'Was ist ein Interface in C# oder Java?',
+          options: [
+            'Eine Benutzeroberfläche für Programme',
+            'Ein Vertrag der festlegt, welche Methoden eine Klasse implementieren muss, ohne Implementierungsdetails',
+            'Eine abstrakte Klasse mit Konstruktor',
+            'Ein Datentyp für Ganzzahlen'
+          ],
+          correctIndex: 1
+        },
+        {
+          question: 'Was macht ein try/catch-Block?',
+          options: [
+            'Beschleunigt die Code-Ausführung',
+            'Definiert eine Schleife mit Fehlerprüfung',
+            'Fängt zur Laufzeit auftretende Ausnahmen (Exceptions) ab und behandelt sie',
+            'Prüft Code zur Kompilierzeit auf Fehler'
+          ],
+          correctIndex: 2
+        },
+        {
+          question: 'Was ist das Singleton Design Pattern?',
+          options: [
+            'Ein Pattern für einzelne Methodenaufrufe',
+            'Stellt sicher, dass von einer Klasse nur eine einzige Instanz existiert',
+            'Ermöglicht das Erstellen von Objekten ohne Konstruktor',
+            'Definiert eine Kette von Methodenaufrufen'
+          ],
+          correctIndex: 1
+        },
+        {
+          question: 'Was ist Rekursion in der Programmierung?',
+          options: [
+            'Eine Schleife, die rückwärts iteriert',
+            'Eine Funktion, die sich selbst aufruft (mit Basisfall als Abbruchbedingung)',
+            'Ein Algorithmus der von hinten nach vorne sucht',
+            'Eine Methode, die nur einmal aufgerufen werden kann'
+          ],
+          correctIndex: 1
+        },
+        {
+          question: 'Was ist LINQ in C#?',
+          options: [
+            'Eine Netzwerkprotokoll-Bibliothek',
+            'Language Integrated Query — ermöglicht Datenbankähnliche Abfragen direkt in C#-Code',
+            'Ein Framework für UI-Entwicklung',
+            'Ein Algorithmus zur Listensortierung'
+          ],
+          correctIndex: 1
+        },
+        {
+          question: 'Was ist die Zeitkomplexität der binären Suche (Binary Search)?',
+          options: ['O(n)', 'O(n²)', 'O(log n)', 'O(1)'],
+          correctIndex: 2
+        }
+      ];
+
+      renderQuiz(quizData, 'pos-quiz', 'pos');
+    }
+
+    initSubjectPage('pos');
+  </script>
+</body>
+</html>

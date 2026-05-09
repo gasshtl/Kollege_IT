@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>POS Code-Referenz – Matura Lernplattform</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    :root { --accent-color: #1E90FF; }
+
+    .hero-banner {
+      background: linear-gradient(135deg, rgba(30,144,255,0.15) 0%, rgba(30,144,255,0.05) 60%, var(--bg-secondary) 100%);
+      border-color: rgba(30,144,255,0.2);
+    }
+    .hero-banner h1 { color: #1E90FF; }
+    .hero-banner p { color: rgba(30,144,255,0.8); }
+
+    .lang-badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 4px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .lang-cs   { background: rgba(89,179,255,0.15); color: #59b3ff; border: 1px solid rgba(89,179,255,0.3); }
+    .lang-java { background: rgba(248,113,113,0.15); color: #f87171; border: 1px solid rgba(248,113,113,0.3); }
+    .lang-py   { background: rgba(250,204,21,0.15); color: #facc15; border: 1px solid rgba(250,204,21,0.3); }
+
+    .section-card-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container">
+      <div class="header-inner">
+        <div class="header-brand">
+          <div class="header-logo">🎓</div>
+          <div>
+            <div class="header-title">Matura Lernplattform</div>
+            <div class="header-subtitle">POS Code-Referenz</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="subject-page">
+    <div class="container">
+
+      <div style="display: flex; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 1.5rem;">
+        <a href="index.html" class="back-btn" style="margin-bottom: 0;">← POS Übersicht</a>
+        <a href="../index.html" class="back-btn" style="margin-bottom: 0;">🏠 Dashboard</a>
+      </div>
+
+      <div class="hero-banner">
+        <div class="hero-banner-label">POS Code-Referenz</div>
+        <h1>Code Beispiele</h1>
+        <p>C#, Java und Python — mit Syntax-Highlighting und Kopierfunktion</p>
+        <div class="hero-banner-deco">📄</div>
+      </div>
+
+      <!-- Quick Nav -->
+      <div class="section-card" style="margin-bottom: 1.5rem;">
+        <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center;">
+          <span style="color: var(--text-muted); font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em;">Springe zu:</span>
+          <a href="#csharp" class="btn btn-secondary" style="font-size: 0.8rem; padding: 4px 12px;">C# Grundlagen</a>
+          <a href="#java" class="btn btn-secondary" style="font-size: 0.8rem; padding: 4px 12px;">Java Grundlagen</a>
+          <a href="#python" class="btn btn-secondary" style="font-size: 0.8rem; padding: 4px 12px;">Python Grundlagen</a>
+        </div>
+      </div>
+
+      <!-- ========== C# SECTION ========== -->
+      <h2 id="csharp" style="margin-bottom: 1rem; display: flex; align-items: center; gap: 0.75rem;">
+        <span class="lang-badge lang-cs">C#</span> C# Grundlagen
+      </h2>
+
+      <!-- C# Klasse -->
+      <div class="section-card">
+        <div class="section-card-title">
+          <span><span class="title-icon">🏗️</span> Klasse mit Konstruktor, Properties und Methoden</span>
+          <span class="lang-badge lang-cs">C#</span>
+        </div>
+        <div class="code-ref-section">
+          <div class="code-block-wrapper">
+            <div class="code-block-label">C# — Klasse</div>
+            <pre><code><span class="kw">public class</span> <span class="cls">Person</span>
+{
+    <span class="cmt">// Private Felder</span>
+    <span class="kw">private string</span> _name;
+    <span class="kw">private int</span> _age;
+
+    <span class="cmt">// Konstruktor</span>
+    <span class="kw">public</span> <span class="fn">Person</span>(<span class="kw">string</span> name, <span class="kw">int</span> age)
+    {
+        _name = name;
+        _age = age;
+    }
+
+    <span class="cmt">// Properties (Kapselung)</span>
+    <span class="kw">public string</span> Name
+    {
+        <span class="kw">get</span> => _name;
+        <span class="kw">set</span> => _name = value ?? <span class="kw">throw new</span> <span class="cls">ArgumentNullException</span>();
+    }
+
+    <span class="cmt">// Auto-Property</span>
+    <span class="kw">public int</span> Age { <span class="kw">get</span>; <span class="kw">set</span>; }
+
+    <span class="cmt">// Methode</span>
+    <span class="kw">public string</span> <span class="fn">Greet</span>()
+    {
+        <span class="kw">return</span> <span class="str">$"Hallo, ich bin {_name} und {_age} Jahre alt."</span>;
+    }
+
+    <span class="cmt">// Statische Methode</span>
+    <span class="kw">public static</span> <span class="cls">Person</span> <span class="fn">CreateDefault</span>()
+    {
+        <span class="kw">return new</span> <span class="cls">Person</span>(<span class="str">"Unbekannt"</span>, <span class="num">0</span>);
+    }
+
+    <span class="cmt">// Override ToString()</span>
+    <span class="kw">public override string</span> <span class="fn">ToString</span>()
+        => <span class="str">$"Person({_name}, {_age})"</span>;
+}</code></pre>
+            <button class="copy-btn">Kopieren</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- C# Vererbung -->
+      <div class="section-card">
+        <div class="section-card-title">
+          <span><span class="title-icon">🧬</span> Vererbung</span>
+          <span class="lang-badge lang-cs">C#</span>
+        </div>
+        <div class="code-ref-section">
+          <div class="code-block-wrapper">
+            <div class="code-block-label">C# — Vererbung</div>
+            <pre><code><span class="cmt">// Basisklasse</span>
+<span class="kw">public abstract class</span> <span class="cls">Animal</span>
+{
+    <span class="kw">public string</span> Name { <span class="kw">get</span>; <span class="kw">protected set</span>; }
+
+    <span class="kw">protected</span> <span class="fn">Animal</span>(<span class="kw">string</span> name) => Name = name;
+
+    <span class="cmt">// Abstrakte Methode — muss überschrieben werden</span>
+    <span class="kw">public abstract string</span> <span class="fn">MakeSound</span>();
+
+    <span class="cmt">// Virtuelle Methode — kann überschrieben werden</span>
+    <span class="kw">public virtual string</span> <span class="fn">Describe</span>()
+        => <span class="str">$"Ich bin {Name}"</span>;
+}
+
+<span class="cmt">// Abgeleitete Klasse</span>
+<span class="kw">public class</span> <span class="cls">Dog</span> : <span class="cls">Animal</span>
+{
+    <span class="kw">public</span> <span class="fn">Dog</span>(<span class="kw">string</span> name) : <span class="kw">base</span>(name) { }
+
+    <span class="kw">public override string</span> <span class="fn">MakeSound</span>() => <span class="str">"Wau!"</span>;
+
+    <span class="kw">public override string</span> <span class="fn">Describe</span>()
+        => <span class="str">$"{base.Describe()} und ich bin ein Hund"</span>;
+}
+
+<span class="cmt">// Verwendung (Polymorphismus)</span>
+<span class="cls">Animal</span>[] animals = { <span class="kw">new</span> <span class="cls">Dog</span>(<span class="str">"Rex"</span>), <span class="kw">new</span> <span class="cls">Cat</span>(<span class="str">"Minka"</span>) };
+<span class="kw">foreach</span> (<span class="kw">var</span> animal <span class="kw">in</span> animals)
+    Console.<span class="fn">WriteLine</span>(animal.<span class="fn">MakeSound</span>()); <span class="cmt">// Polymorphismus</span></code></pre>
+            <button class="copy-btn">Kopieren</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- C# Interface -->
+      <div class="section-card">
+        <div class="section-card-title">
+          <span><span class="title-icon">📋</span> Interface</span>
+          <span class="lang-badge lang-cs">C#</span>
+        </div>
+        <div class="code-ref-section">
+          <div class="code-block-wrapper">
+            <div class="code-block-label">C# — Interface</div>
+            <pre><code><span class="cmt">// Interface-Definition</span>
+<span class="kw">public interface</span> <span class="cls">IRepository</span>&lt;<span class="tp">T</span>&gt;
+{
+    <span class="tp">T</span>? <span class="fn">GetById</span>(<span class="kw">int</span> id);
+    <span class="cls">IEnumerable</span>&lt;<span class="tp">T</span>&gt; <span class="fn">GetAll</span>();
+    <span class="kw">void</span> <span class="fn">Add</span>(<span class="tp">T</span> entity);
+    <span class="kw">void</span> <span class="fn">Delete</span>(<span class="kw">int</span> id);
+}
+
+<span class="cmt">// Implementierung</span>
+<span class="kw">public class</span> <span class="cls">UserRepository</span> : <span class="cls">IRepository</span>&lt;<span class="cls">User</span>&gt;
+{
+    <span class="kw">private readonly</span> <span class="cls">List</span>&lt;<span class="cls">User</span>&gt; _users = <span class="kw">new</span>();
+
+    <span class="kw">public</span> <span class="cls">User</span>? <span class="fn">GetById</span>(<span class="kw">int</span> id)
+        => _users.<span class="fn">FirstOrDefault</span>(u => u.Id == id);
+
+    <span class="kw">public</span> <span class="cls">IEnumerable</span>&lt;<span class="cls">User</span>&gt; <span class="fn">GetAll</span>() => _users;
+
+    <span class="kw">public void</span> <span class="fn">Add</span>(<span class="cls">User</span> user) => _users.<span class="fn">Add</span>(user);
+
+    <span class="kw">public void</span> <span class="fn">Delete</span>(<span class="kw">int</span> id)
+        => _users.<span class="fn">RemoveAll</span>(u => u.Id == id);
+}
+
+<span class="cmt">// Klasse kann mehrere Interfaces implementieren</span>
+<span class="kw">public class</span> <span class="cls">Service</span> : <span class="cls">IRepository</span>&lt;<span class="cls">Item</span>&gt;, <span class="cls">IDisposable</span>
+{
+    <span class="kw">public void</span> <span class="fn">Dispose</span>() { <span class="cmt">/* Ressourcen freigeben */</span> }
+}</code></pre>
+            <button class="copy-btn">Kopieren</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- C# LINQ -->
+      <div class="section-card">
+        <div class="section-card-title">
+          <span><span class="title-icon">🔍</span> LINQ</span>
+          <span class="lang-badge lang-cs">C#</span>
+        </div>
+        <div class="code-ref-section">
+          <div class="code-block-wrapper">
+            <div class="code-block-label">C# — LINQ Beispiele</div>
+            <pre><code><span class="kw">var</span> students = <span class="kw">new</span> <span class="cls">List</span>&lt;<span class="cls">Student</span>&gt;
+{
+    <span class="kw">new</span>(<span class="str">"Anna"</span>, <span class="num">19</span>, <span class="num">88</span>),
+    <span class="kw">new</span>(<span class="str">"Ben"</span>, <span class="num">21</span>, <span class="num">72</span>),
+    <span class="kw">new</span>(<span class="str">"Clara"</span>, <span class="num">20</span>, <span class="num">95</span>),
+    <span class="kw">new</span>(<span class="str">"David"</span>, <span class="num">22</span>, <span class="num">60</span>),
+};
+
+<span class="cmt">// Filtern (Where) und Projizieren (Select)</span>
+<span class="kw">var</span> topStudents = students
+    .<span class="fn">Where</span>(s => s.Grade >= <span class="num">80</span>)
+    .<span class="fn">Select</span>(s => <span class="kw">new</span> { s.Name, s.Grade })
+    .<span class="fn">OrderByDescending</span>(s => s.Grade)
+    .<span class="fn">ToList</span>();
+
+<span class="cmt">// Aggregat-Funktionen</span>
+<span class="kw">double</span> avgGrade = students.<span class="fn">Average</span>(s => s.Grade);
+<span class="kw">var</span> best = students.<span class="fn">MaxBy</span>(s => s.Grade);
+<span class="kw">int</span> count = students.<span class="fn">Count</span>(s => s.Age >= <span class="num">20</span>);
+
+<span class="cmt">// Gruppieren</span>
+<span class="kw">var</span> grouped = students
+    .<span class="fn">GroupBy</span>(s => s.Age >= <span class="num">21</span> ? <span class="str">"Senior"</span> : <span class="str">"Junior"</span>)
+    .<span class="fn">Select</span>(g => <span class="kw">new</span> { g.Key, Count = g.<span class="fn">Count</span>() });
+
+<span class="cmt">// Any / All</span>
+<span class="kw">bool</span> anyFailed = students.<span class="fn">Any</span>(s => s.Grade < <span class="num">50</span>);
+<span class="kw">bool</span> allPassed = students.<span class="fn">All</span>(s => s.Grade >= <span class="num">50</span>);</code></pre>
+            <button class="copy-btn">Kopieren</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- C# Exception Handling -->
+      <div class="section-card">
+        <div class="section-card-title">
+          <span><span class="title-icon">⚠️</span> Exception Handling</span>
+          <span class="lang-badge lang-cs">C#</span>
+        </div>
+        <div class="code-ref-section">
+          <div class="code-block-wrapper">
+            <div class="code-block-label">C# — Exception Handling</div>
+            <pre><code><span class="cmt">// Eigene Exception-Klasse</span>
+<span class="kw">public class</span> <span class="cls">ValidationException</span> : <span class="cls">Exception</span>
+{
+    <span class="kw">public string</span> Field { <span class="kw">get</span>; }
+
+    <span class="kw">public</span> <span class="fn">ValidationException</span>(<span class="kw">string</span> field, <span class="kw">string</span> message)
+        : <span class="kw">base</span>(message)
+    {
+        Field = field;
+    }
+}
+
+<span class="cmt">// Exception werfen und fangen</span>
+<span class="kw">public static int</span> <span class="fn">Divide</span>(<span class="kw">int</span> a, <span class="kw">int</span> b)
+{
+    <span class="kw">if</span> (b == <span class="num">0</span>)
+        <span class="kw">throw new</span> <span class="cls">ArgumentException</span>(<span class="str">"Divisor darf nicht 0 sein"</span>, <span class="kw">nameof</span>(b));
+    <span class="kw">return</span> a / b;
+}
+
+<span class="kw">try</span>
+{
+    <span class="kw">int</span> result = <span class="fn">Divide</span>(<span class="num">10</span>, <span class="num">0</span>);
+}
+<span class="kw">catch</span> (<span class="cls">ArgumentException</span> ex) <span class="kw">when</span> (ex.ParamName == <span class="str">"b"</span>)
+{
+    Console.<span class="fn">WriteLine</span>(<span class="str">$"Argument-Fehler: {ex.Message}"</span>);
+}
+<span class="kw">catch</span> (<span class="cls">Exception</span> ex)
+{
+    Console.<span class="fn">WriteLine</span>(<span class="str">$"Fehler: {ex.Message}"</span>);
+    <span class="kw">throw</span>; <span class="cmt">// Re-throw ohne Stack-Trace-Verlust</span>
+}
+<span class="kw">finally</span>
+{
+    Console.<span class="fn">WriteLine</span>(<span class="str">"Wird immer ausgeführt"</span>);
+}
+
+<span class="cmt">// Using Statement (automatisches Dispose)</span>
+<span class="kw">using var</span> stream = <span class="kw">new</span> <span class="cls">FileStream</span>(<span class="str">"file.txt"</span>, <span class="cls">FileMode</span>.Open);
+<span class="cmt">// stream wird automatisch geschlossen</span></code></pre>
+            <button class="copy-btn">Kopieren</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ========== JAVA SECTION ========== -->
+      <h2 id="java" style="margin: 2rem 0 1rem; display: flex; align-items: center; gap: 0.75rem;">
+        <span class="lang-badge lang-java">Java</span> Java Grundlagen
+      </h2>
+
+      <!-- Java Klasse und Vererbung -->
+      <div class="section-card">
+        <div class="section-card-title">
+          <span><span class="title-icon">☕</span> Klasse &amp; Vererbung</span>
+          <span class="lang-badge lang-java">Java</span>
+        </div>
+        <div class="code-ref-section">
+          <div class="code-block-wrapper">
+            <div class="code-block-label">Java — Klasse mit Vererbung</div>
+            <pre><code><span class="cmt">// Abstrakte Basisklasse</span>
+<span class="kw">public abstract class</span> <span class="cls">Shape</span> {
+    <span class="kw">protected</span> <span class="tp">String</span> color;
+
+    <span class="kw">public</span> <span class="fn">Shape</span>(<span class="tp">String</span> color) {
+        <span class="kw">this</span>.color = color;
+    }
+
+    <span class="cmt">// Abstrakte Methode</span>
+    <span class="kw">public abstract double</span> <span class="fn">area</span>();
+
+    <span class="cmt">// Konkrete Methode</span>
+    <span class="kw">public</span> <span class="tp">String</span> <span class="fn">describe</span>() {
+        <span class="kw">return</span> <span class="str">"Farbe: "</span> + color + <span class="str">", Fläche: "</span> + <span class="fn">area</span>();
+    }
+
+    <span class="dec">@Override</span>
+    <span class="kw">public</span> <span class="tp">String</span> <span class="fn">toString</span>() {
+        <span class="kw">return</span> <span class="fn">describe</span>();
+    }
+}
+
+<span class="cmt">// Unterklasse</span>
+<span class="kw">public class</span> <span class="cls">Circle</span> <span class="kw">extends</span> <span class="cls">Shape</span> {
+    <span class="kw">private double</span> radius;
+
+    <span class="kw">public</span> <span class="fn">Circle</span>(<span class="tp">String</span> color, <span class="kw">double</span> radius) {
+        <span class="kw">super</span>(color);  <span class="cmt">// Elternkonstruktor</span>
+        <span class="kw">this</span>.radius = radius;
+    }
+
+    <span class="dec">@Override</span>
+    <span class="kw">public double</span> <span class="fn">area</span>() {
+        <span class="kw">return</span> Math.PI * radius * radius;
+    }
+}</code></pre>
+            <button class="copy-btn">Kopieren</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Java Interface -->
+      <div class="section-card">
+        <div class="section-card-title">
+          <span><span class="title-icon">📋</span> Interface</span>
+          <span class="lang-badge lang-java">Java</span>
+        </div>
+        <div class="code-ref-section">
+          <div class="code-block-wrapper">
+            <div class="code-block-label">Java — Interface</div>
+            <pre><code><span class="cmt">// Interface</span>
+<span class="kw">public interface</span> <span class="cls">Drawable</span> {
+    <span class="kw">void</span> <span class="fn">draw</span>();
+
+    <span class="cmt">// Default-Methode (Java 8+)</span>
+    <span class="kw">default void</span> <span class="fn">drawWithBorder</span>() {
+        <span class="fn">draw</span>();
+        System.out.<span class="fn">println</span>(<span class="str">"--- Rahmen ---"</span>);
+    }
+}
+
+<span class="kw">public interface</span> <span class="cls">Resizable</span> {
+    <span class="kw">void</span> <span class="fn">resize</span>(<span class="kw">double</span> factor);
+}
+
+<span class="cmt">// Mehrere Interfaces implementieren</span>
+<span class="kw">public class</span> <span class="cls">Rectangle</span> <span class="kw">implements</span> <span class="cls">Drawable</span>, <span class="cls">Resizable</span> {
+    <span class="kw">private double</span> width, height;
+
+    <span class="kw">public</span> <span class="fn">Rectangle</span>(<span class="kw">double</span> w, <span class="kw">double</span> h) {
+        <span class="kw">this</span>.width = w;
+        <span class="kw">this</span>.height = h;
+    }
+
+    <span class="dec">@Override</span>
+    <span class="kw">public void</span> <span class="fn">draw</span>() {
+        System.out.<span class="fn">println</span>(<span class="str">"Rechteck: "</span> + width + <span class="str">"x"</span> + height);
+    }
+
+    <span class="dec">@Override</span>
+    <span class="kw">public void</span> <span class="fn">resize</span>(<span class="kw">double</span> factor) {
+        width *= factor;
+        height *= factor;
+    }
+}</code></pre>
+            <button class="copy-btn">Kopieren</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Java Collections -->
+      <div class="section-card">
+        <div class="section-card-title">
+          <span><span class="title-icon">📦</span> Collections</span>
+          <span class="lang-badge lang-java">Java</span>
+        </div>
+        <div class="code-ref-section">
+          <div class="code-block-wrapper">
+            <div class="code-block-label">Java — Collections</div>
+            <pre><code><span class="kw">import</span> java.util.*;
+<span class="kw">import</span> java.util.stream.*;
+
+<span class="cmt">// ArrayList (dynamisches Array)</span>
+<span class="cls">List</span>&lt;<span class="tp">String</span>&gt; names = <span class="kw">new</span> <span class="cls">ArrayList</span>&lt;&gt;();
+names.<span class="fn">add</span>(<span class="str">"Anna"</span>);
+names.<span class="fn">add</span>(<span class="str">"Ben"</span>);
+names.<span class="fn">remove</span>(<span class="str">"Ben"</span>);
+
+<span class="cmt">// HashMap (Schlüssel-Wert)</span>
+<span class="cls">Map</span>&lt;<span class="tp">String</span>, <span class="tp">Integer</span>&gt; scores = <span class="kw">new</span> <span class="cls">HashMap</span>&lt;&gt;();
+scores.<span class="fn">put</span>(<span class="str">"Anna"</span>, <span class="num">95</span>);
+scores.<span class="fn">put</span>(<span class="str">"Ben"</span>, <span class="num">82</span>);
+<span class="kw">int</span> annaScore = scores.<span class="fn">get</span>(<span class="str">"Anna"</span>); <span class="cmt">// 95</span>
+
+<span class="cmt">// Stack und Queue</span>
+<span class="cls">Stack</span>&lt;<span class="tp">Integer</span>&gt; stack = <span class="kw">new</span> <span class="cls">Stack</span>&lt;&gt;();
+stack.<span class="fn">push</span>(<span class="num">1</span>); stack.<span class="fn">push</span>(<span class="num">2</span>); stack.<span class="fn">push</span>(<span class="num">3</span>);
+<span class="kw">int</span> top = stack.<span class="fn">pop</span>(); <span class="cmt">// 3</span>
+
+<span class="cls">Queue</span>&lt;<span class="tp">String</span>&gt; queue = <span class="kw">new</span> <span class="cls">LinkedList</span>&lt;&gt;();
+queue.<span class="fn">offer</span>(<span class="str">"First"</span>); queue.<span class="fn">offer</span>(<span class="str">"Second"</span>);
+<span class="tp">String</span> first = queue.<span class="fn">poll</span>(); <span class="cmt">// "First"</span>
+
+<span class="cmt">// Streams (Java 8+) — ähnlich wie LINQ</span>
+<span class="cls">List</span>&lt;<span class="tp">String</span>&gt; filtered = names.stream()
+    .<span class="fn">filter</span>(n -> n.<span class="fn">startsWith</span>(<span class="str">"A"</span>))
+    .<span class="fn">map</span>(<span class="tp">String</span>::toUpperCase)
+    .<span class="fn">collect</span>(<span class="cls">Collectors</span>.<span class="fn">toList</span>());</code></pre>
+            <button class="copy-btn">Kopieren</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Java Exception -->
+      <div class="section-card">
+        <div class="section-card-title">
+          <span><span class="title-icon">⚠️</span> Exception Handling</span>
+          <span class="lang-badge lang-java">Java</span>
+        </div>
+        <div class="code-ref-section">
+          <div class="code-block-wrapper">
+            <div class="code-block-label">Java — Exception Handling</div>
+            <pre><code><span class="cmt">// Checked vs. Unchecked Exceptions</span>
+<span class="cmt">// Checked: muss behandelt oder deklariert werden (IOException, SQLException)</span>
+<span class="cmt">// Unchecked: RuntimeException (NullPointerException, ArrayIndexOutOfBoundsException)</span>
+
+<span class="cmt">// Eigene Exception</span>
+<span class="kw">public class</span> <span class="cls">BusinessException</span> <span class="kw">extends</span> <span class="cls">RuntimeException</span> {
+    <span class="kw">private final int</span> errorCode;
+
+    <span class="kw">public</span> <span class="fn">BusinessException</span>(<span class="kw">int</span> code, <span class="tp">String</span> msg) {
+        <span class="kw">super</span>(msg);
+        <span class="kw">this</span>.errorCode = code;
+    }
+
+    <span class="kw">public int</span> <span class="fn">getErrorCode</span>() { <span class="kw">return</span> errorCode; }
+}
+
+<span class="cmt">// Try-with-resources (automatisches Schließen)</span>
+<span class="kw">try</span> (<span class="cls">BufferedReader</span> reader = <span class="kw">new</span> <span class="cls">BufferedReader</span>(
+        <span class="kw">new</span> <span class="cls">FileReader</span>(<span class="str">"file.txt"</span>))) {
+    <span class="tp">String</span> line = reader.<span class="fn">readLine</span>();
+} <span class="kw">catch</span> (<span class="cls">IOException</span> e) {
+    e.<span class="fn">printStackTrace</span>();
+} <span class="kw">finally</span> {
+    System.out.<span class="fn">println</span>(<span class="str">"Fertig"</span>);
+}</code></pre>
+            <button class="copy-btn">Kopieren</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ========== PYTHON SECTION ========== -->
+      <h2 id="python" style="margin: 2rem 0 1rem; display: flex; align-items: center; gap: 0.75rem;">
+        <span class="lang-badge lang-py">Python</span> Python Grundlagen
+      </h2>
+
+      <!-- Python Klassen -->
+      <div class="section-card">
+        <div class="section-card-title">
+          <span><span class="title-icon">🐍</span> Klassen</span>
+          <span class="lang-badge lang-py">Python</span>
+        </div>
+        <div class="code-ref-section">
+          <div class="code-block-wrapper">
+            <div class="code-block-label">Python — OOP</div>
+            <pre><code><span class="kw">class</span> <span class="cls">Animal</span>:
+    <span class="cmt"># Klassenattribut</span>
+    species_count = <span class="num">0</span>
+
+    <span class="kw">def</span> <span class="fn">__init__</span>(self, name: <span class="tp">str</span>, age: <span class="tp">int</span>):
+        <span class="cmt"># Instanzattribute</span>
+        self._name = name  <span class="cmt"># _ = protected (Konvention)</span>
+        self.__age = age   <span class="cmt"># __ = private (name mangling)</span>
+        <span class="cls">Animal</span>.species_count += <span class="num">1</span>
+
+    <span class="dec">@property</span>
+    <span class="kw">def</span> <span class="fn">name</span>(self):
+        <span class="kw">return</span> self._name
+
+    <span class="dec">@property</span>
+    <span class="kw">def</span> <span class="fn">age</span>(self):
+        <span class="kw">return</span> self.__age
+
+    <span class="kw">def</span> <span class="fn">speak</span>(self) -> <span class="tp">str</span>:
+        <span class="kw">raise</span> <span class="cls">NotImplementedError</span>  <span class="cmt"># abstrakte Methode</span>
+
+    <span class="kw">def</span> <span class="fn">__str__</span>(self):
+        <span class="kw">return</span> <span class="str">f"{self._name} ({self.__age} Jahre)"</span>
+
+    <span class="kw">def</span> <span class="fn">__repr__</span>(self):
+        <span class="kw">return</span> <span class="str">f"Animal(name={self._name!r}, age={self.__age})"</span>
+
+
+<span class="kw">class</span> <span class="cls">Dog</span>(<span class="cls">Animal</span>):  <span class="cmt"># Vererbung</span>
+    <span class="kw">def</span> <span class="fn">__init__</span>(self, name: <span class="tp">str</span>, age: <span class="tp">int</span>, breed: <span class="tp">str</span>):
+        <span class="kw">super</span>().<span class="fn">__init__</span>(name, age)
+        self.breed = breed
+
+    <span class="kw">def</span> <span class="fn">speak</span>(self):
+        <span class="kw">return</span> <span class="str">"Wau!"</span>
+
+
+<span class="cmt"># Mehrfachvererbung</span>
+<span class="kw">class</span> <span class="cls">PoliceDog</span>(<span class="cls">Dog</span>, <span class="cls">TrainedAnimal</span>):
+    <span class="kw">pass</span></code></pre>
+            <button class="copy-btn">Kopieren</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Python List Comprehension -->
+      <div class="section-card">
+        <div class="section-card-title">
+          <span><span class="title-icon">📋</span> List Comprehension &amp; Generatoren</span>
+          <span class="lang-badge lang-py">Python</span>
+        </div>
+        <div class="code-ref-section">
+          <div class="code-block-wrapper">
+            <div class="code-block-label">Python — List Comprehension</div>
+            <pre><code><span class="cmt"># List Comprehension</span>
+squares = [x**<span class="num">2</span> <span class="kw">for</span> x <span class="kw">in</span> <span class="fn">range</span>(<span class="num">10</span>)]  <span class="cmt"># [0, 1, 4, 9, ...]</span>
+
+<span class="cmt"># Mit Bedingung</span>
+evens = [x <span class="kw">for</span> x <span class="kw">in</span> <span class="fn">range</span>(<span class="num">20</span>) <span class="kw">if</span> x % <span class="num">2</span> == <span class="num">0</span>]
+
+<span class="cmt"># Dict Comprehension</span>
+word_lengths = {word: <span class="fn">len</span>(word) <span class="kw">for</span> word <span class="kw">in</span> [<span class="str">"hello"</span>, <span class="str">"world"</span>]}
+
+<span class="cmt"># Set Comprehension</span>
+unique_squares = {x**<span class="num">2</span> <span class="kw">for</span> x <span class="kw">in</span> [-<span class="num">2</span>, -<span class="num">1</span>, <span class="num">0</span>, <span class="num">1</span>, <span class="num">2</span>]}  <span class="cmt"># {0, 1, 4}</span>
+
+<span class="cmt"># Generator Expression (lazy, speichereffizient)</span>
+gen = (x**<span class="num">2</span> <span class="kw">for</span> x <span class="kw">in</span> <span class="fn">range</span>(<span class="num">1000000</span>))
+
+<span class="cmt"># Nested Comprehension</span>
+matrix = [[<span class="num">1</span>, <span class="num">2</span>, <span class="num">3</span>], [<span class="num">4</span>, <span class="num">5</span>, <span class="num">6</span>]]
+flat = [x <span class="kw">for</span> row <span class="kw">in</span> matrix <span class="kw">for</span> x <span class="kw">in</span> row]  <span class="cmt"># [1,2,3,4,5,6]</span>
+
+<span class="cmt"># Lambda-Funktionen</span>
+square = <span class="kw">lambda</span> x: x**<span class="num">2</span>
+add = <span class="kw">lambda</span> x, y: x + y
+
+<span class="cmt"># Map, Filter, Reduce</span>
+doubled = <span class="fn">list</span>(<span class="fn">map</span>(<span class="kw">lambda</span> x: x*<span class="num">2</span>, [<span class="num">1</span>, <span class="num">2</span>, <span class="num">3</span>]))
+big_ones = <span class="fn">list</span>(<span class="fn">filter</span>(<span class="kw">lambda</span> x: x > <span class="num">2</span>, [<span class="num">1</span>, <span class="num">2</span>, <span class="num">3</span>, <span class="num">4</span>]))</code></pre>
+            <button class="copy-btn">Kopieren</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Python Decorators -->
+      <div class="section-card">
+        <div class="section-card-title">
+          <span><span class="title-icon">🎁</span> Decorators</span>
+          <span class="lang-badge lang-py">Python</span>
+        </div>
+        <div class="code-ref-section">
+          <div class="code-block-wrapper">
+            <div class="code-block-label">Python — Decorators</div>
+            <pre><code><span class="kw">import</span> functools
+<span class="kw">import</span> time
+
+<span class="cmt"># Einfacher Decorator</span>
+<span class="kw">def</span> <span class="fn">log_calls</span>(func):
+    <span class="dec">@functools.wraps</span>(func)
+    <span class="kw">def</span> <span class="fn">wrapper</span>(*args, **kwargs):
+        <span class="fn">print</span>(<span class="str">f"Aufruf: {func.__name__}"</span>)
+        result = <span class="fn">func</span>(*args, **kwargs)
+        <span class="fn">print</span>(<span class="str">f"Fertig: {func.__name__}"</span>)
+        <span class="kw">return</span> result
+    <span class="kw">return</span> wrapper
+
+<span class="cmt"># Timing-Decorator</span>
+<span class="kw">def</span> <span class="fn">timer</span>(func):
+    <span class="dec">@functools.wraps</span>(func)
+    <span class="kw">def</span> <span class="fn">wrapper</span>(*args, **kwargs):
+        start = time.<span class="fn">perf_counter</span>()
+        result = <span class="fn">func</span>(*args, **kwargs)
+        end = time.<span class="fn">perf_counter</span>()
+        <span class="fn">print</span>(<span class="str">f"{func.__name__} dauerte {end-start:.4f}s"</span>)
+        <span class="kw">return</span> result
+    <span class="kw">return</span> wrapper
+
+<span class="cmt"># Verwendung</span>
+<span class="dec">@log_calls</span>
+<span class="dec">@timer</span>
+<span class="kw">def</span> <span class="fn">expensive_operation</span>(n):
+    <span class="kw">return</span> <span class="fn">sum</span>(<span class="fn">range</span>(n))
+
+<span class="cmt"># Klassen-Decorator / Property</span>
+<span class="kw">class</span> <span class="cls">Circle</span>:
+    <span class="kw">def</span> <span class="fn">__init__</span>(self, radius):
+        self._radius = radius
+
+    <span class="dec">@property</span>
+    <span class="kw">def</span> <span class="fn">radius</span>(self):
+        <span class="kw">return</span> self._radius
+
+    <span class="dec">@radius.setter</span>
+    <span class="kw">def</span> <span class="fn">radius</span>(self, value):
+        <span class="kw">if</span> value < <span class="num">0</span>:
+            <span class="kw">raise</span> <span class="cls">ValueError</span>(<span class="str">"Radius muss positiv sein"</span>)
+        self._radius = value
+
+    <span class="dec">@staticmethod</span>
+    <span class="kw">def</span> <span class="fn">unit_circle</span>():
+        <span class="kw">return</span> <span class="cls">Circle</span>(<span class="num">1</span>)
+
+    <span class="dec">@classmethod</span>
+    <span class="kw">def</span> <span class="fn">from_diameter</span>(cls, diameter):
+        <span class="kw">return</span> <span class="fn">cls</span>(diameter / <span class="num">2</span>)</code></pre>
+            <button class="copy-btn">Kopieren</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Python Exception -->
+      <div class="section-card">
+        <div class="section-card-title">
+          <span><span class="title-icon">⚠️</span> Exception Handling</span>
+          <span class="lang-badge lang-py">Python</span>
+        </div>
+        <div class="code-ref-section">
+          <div class="code-block-wrapper">
+            <div class="code-block-label">Python — Exception Handling</div>
+            <pre><code><span class="cmt"># Eigene Exception-Hierarchie</span>
+<span class="kw">class</span> <span class="cls">AppError</span>(<span class="cls">Exception</span>):
+    <span class="kw">def</span> <span class="fn">__init__</span>(self, message, code=<span class="num">500</span>):
+        <span class="kw">super</span>().<span class="fn">__init__</span>(message)
+        self.code = code
+
+<span class="kw">class</span> <span class="cls">NotFoundError</span>(<span class="cls">AppError</span>):
+    <span class="kw">def</span> <span class="fn">__init__</span>(self, resource):
+        <span class="kw">super</span>().<span class="fn">__init__</span>(<span class="str">f"{resource} nicht gefunden"</span>, <span class="num">404</span>)
+
+
+<span class="cmt"># try / except / else / finally</span>
+<span class="kw">try</span>:
+    result = <span class="fn">int</span>(<span class="str">"abc"</span>)
+<span class="kw">except</span> (<span class="cls">ValueError</span>, <span class="cls">TypeError</span>) <span class="kw">as</span> e:
+    <span class="fn">print</span>(<span class="str">f"Konvertierung fehlgeschlagen: {e}"</span>)
+<span class="kw">except</span> <span class="cls">Exception</span> <span class="kw">as</span> e:
+    <span class="fn">print</span>(<span class="str">f"Unerwarteter Fehler: {e}"</span>)
+    <span class="kw">raise</span>  <span class="cmt"># re-raise</span>
+<span class="kw">else</span>:
+    <span class="fn">print</span>(<span class="str">"Kein Fehler aufgetreten"</span>)
+<span class="kw">finally</span>:
+    <span class="fn">print</span>(<span class="str">"Wird immer ausgeführt"</span>)
+
+<span class="cmt"># Context Manager (with-Statement)</span>
+<span class="kw">with</span> <span class="fn">open</span>(<span class="str">"file.txt"</span>, <span class="str">"r"</span>) <span class="kw">as</span> f:
+    content = f.<span class="fn">read</span>()
+<span class="cmt"># Datei automatisch geschlossen</span>
+
+<span class="cmt"># Eigener Context Manager</span>
+<span class="kw">from</span> contextlib <span class="kw">import</span> contextmanager
+
+<span class="dec">@contextmanager</span>
+<span class="kw">def</span> <span class="fn">managed_resource</span>():
+    <span class="fn">print</span>(<span class="str">"Ressource öffnen"</span>)
+    <span class="kw">try</span>:
+        <span class="kw">yield</span>  <span class="cmt"># Ausführung im with-Block</span>
+    <span class="kw">finally</span>:
+        <span class="fn">print</span>(<span class="str">"Ressource schließen"</span>)</code></pre>
+            <button class="copy-btn">Kopieren</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container"><p>Matura Lernplattform · POS Code-Referenz</p></div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+  <script>
+    initSubjectPage('pos');
+  </script>
+</body>
+</html>

@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TINF Technische Informatik – Matura Lernplattform</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    :root { --accent-color: #f87171; }
+
+    .hero-banner {
+      background: linear-gradient(135deg, rgba(248,113,113,0.15) 0%, rgba(248,113,113,0.05) 60%, var(--bg-secondary) 100%);
+      border-color: rgba(248,113,113,0.2);
+    }
+    .hero-banner h1 { color: #f87171; }
+    .hero-banner p { color: rgba(248,113,113,0.8); }
+
+    .tag {
+      display: inline-block;
+      background: rgba(248,113,113,0.1);
+      color: #f87171;
+      border: 1px solid rgba(248,113,113,0.3);
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      margin: 2px;
+    }
+
+    /* Truth table */
+    .truth-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.825rem;
+      font-family: 'JetBrains Mono', 'Consolas', monospace;
+    }
+
+    .truth-table th {
+      background: rgba(248,113,113,0.1);
+      color: #f87171;
+      padding: 0.5rem 0.75rem;
+      text-align: center;
+      border: 1px solid rgba(248,113,113,0.2);
+      font-size: 0.75rem;
+    }
+
+    .truth-table td {
+      padding: 0.375rem 0.75rem;
+      text-align: center;
+      border: 1px solid var(--border-color);
+      color: var(--text-secondary);
+    }
+
+    .truth-table .val-1 { color: #22c55e; font-weight: 700; }
+    .truth-table .val-0 { color: var(--text-muted); }
+
+    .gate-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 0.75rem;
+    }
+
+    .gate-card {
+      background: var(--bg-tertiary);
+      border: 1px solid var(--border-color);
+      border-top: 3px solid #f87171;
+      border-radius: var(--border-radius-sm);
+      padding: 0.875rem;
+    }
+
+    .gate-card h4 { color: #f87171; font-size: 0.875rem; margin-bottom: 0.5rem; }
+    .gate-card p  { font-size: 0.8rem; margin: 0; }
+
+    .numeral-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.875rem;
+      font-family: 'JetBrains Mono', 'Consolas', monospace;
+    }
+
+    .numeral-table th {
+      background: rgba(248,113,113,0.1);
+      color: #f87171;
+      padding: 0.5rem 1rem;
+      text-align: center;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      border-bottom: 2px solid rgba(248,113,113,0.2);
+    }
+
+    .numeral-table td {
+      padding: 0.5rem 1rem;
+      border-bottom: 1px solid var(--border-color);
+      text-align: center;
+      color: var(--text-secondary);
+    }
+
+    .numeral-table tr:hover td { background: rgba(248,113,113,0.05); }
+    .numeral-table .num-bin { color: #f87171; }
+    .numeral-table .num-oct { color: #f59e0b; }
+    .numeral-table .num-dec { color: #22c55e; }
+    .numeral-table .num-hex { color: #60a5fa; }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container">
+      <div class="header-inner">
+        <div class="header-brand">
+          <div class="header-logo">🎓</div>
+          <div>
+            <div class="header-title">Matura Lernplattform</div>
+            <div class="header-subtitle">TINF Technische Informatik</div>
+          </div>
+        </div>
+        <span class="badge-neu" style="font-size: 0.75rem; padding: 4px 12px;">Neu</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="subject-page">
+    <div class="container">
+
+      <a href="../index.html" class="back-btn">← Zurück zur Übersicht</a>
+
+      <div class="hero-banner">
+        <div class="hero-banner-label">Fach</div>
+        <h1>TINF</h1>
+        <p>Technische Informatik — Zahlensysteme, Logik und Hardwarearchitektur</p>
+        <div class="hero-banner-deco">🔧</div>
+      </div>
+
+      <div class="tab-wrapper">
+        <div class="tabs">
+          <button class="tab-btn active" onclick="switchTab(0)">📖 Zusammenfassung</button>
+          <button class="tab-btn" onclick="switchTab(1)">📝 Quiz</button>
+        </div>
+
+        <!-- Zusammenfassung -->
+        <div class="tab-content active" id="tab-0">
+
+          <!-- Zahlensysteme -->
+          <div class="section-card">
+            <div class="section-card-title"><span class="title-icon">🔢</span> Zahlensysteme &amp; Umrechnung</div>
+            <div class="topic-list">
+              <div class="topic-item" style="--accent-color: #f87171">
+                <h4>Überblick der Zahlensysteme</h4>
+                <table class="numeral-table" style="margin-top: 0.5rem;">
+                  <thead>
+                    <tr>
+                      <th>Dezimal</th>
+                      <th>Binär (2er)</th>
+                      <th>Oktal (8er)</th>
+                      <th>Hexadezimal (16er)</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><td class="num-dec">0</td><td class="num-bin">0000</td><td class="num-oct">0</td><td class="num-hex">0</td></tr>
+                    <tr><td class="num-dec">5</td><td class="num-bin">0101</td><td class="num-oct">5</td><td class="num-hex">5</td></tr>
+                    <tr><td class="num-dec">8</td><td class="num-bin">1000</td><td class="num-oct">10</td><td class="num-hex">8</td></tr>
+                    <tr><td class="num-dec">10</td><td class="num-bin">1010</td><td class="num-oct">12</td><td class="num-hex">A</td></tr>
+                    <tr><td class="num-dec">15</td><td class="num-bin">1111</td><td class="num-oct">17</td><td class="num-hex">F</td></tr>
+                    <tr><td class="num-dec">16</td><td class="num-bin">0001 0000</td><td class="num-oct">20</td><td class="num-hex">10</td></tr>
+                    <tr><td class="num-dec">255</td><td class="num-bin">1111 1111</td><td class="num-oct">377</td><td class="num-hex">FF</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="topic-item" style="--accent-color: #f87171">
+                <h4>Umrechnungsregeln</h4>
+                <p><strong>Dezimal → Binär:</strong> Wiederholt durch 2 teilen, Reste aufschreiben (von unten lesen).<br>
+                <strong>Binär → Dezimal:</strong> Jede Stelle × Potenz von 2 (rechtsbündig: 2⁰, 2¹, 2², ...) addieren.<br>
+                <strong>Binär ↔ Hexadezimal:</strong> Je 4 Binärstellen = 1 Hex-Stelle.<br>
+                <strong>Binär ↔ Oktal:</strong> Je 3 Binärstellen = 1 Oktal-Stelle.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Zweierkomplement -->
+          <div class="section-card">
+            <div class="section-card-title"><span class="title-icon">➖</span> Zweierkomplement</div>
+            <div class="topic-list">
+              <div class="topic-item" style="--accent-color: #f87171">
+                <h4>Darstellung negativer Zahlen</h4>
+                <p>Das Zweierkomplement erlaubt die Darstellung negativer ganzer Zahlen im Binärsystem. Das höchstwertige Bit (MSB) ist das Vorzeichen-Bit (0 = positiv, 1 = negativ).</p>
+                <p style="margin-top: 0.5rem;"><strong>Bildung des Zweierkomplements:</strong><br>
+                1. Alle Bits invertieren (Einerkomplement).<br>
+                2. Anschließend 1 addieren.<br><br>
+                Beispiel: −5 bei 8 Bit:<br>
+                +5 = <code>0000 0101</code><br>
+                Invertiert = <code>1111 1010</code> (Einerkomplement)<br>
+                + 1 = <code>1111 1011</code> = −5 ✓</p>
+              </div>
+              <div class="topic-item" style="--accent-color: #f87171">
+                <h4>Wertebereich</h4>
+                <p>n-Bit Zweierkomplement: Von −2<sup>(n-1)</sup> bis +2<sup>(n-1)</sup>−1.<br>8-Bit: −128 bis +127. 16-Bit: −32768 bis +32767. 32-Bit: −2.147.483.648 bis +2.147.483.647.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Logikgatter -->
+          <div class="section-card">
+            <div class="section-card-title"><span class="title-icon">⚡</span> Logikgatter &amp; Wahrheitstabellen</div>
+            <div class="gate-grid">
+              <div class="gate-card">
+                <h4>AND-Gatter</h4>
+                <p style="margin-bottom: 0.5rem;">Ausgang 1 nur wenn ALLE Eingänge 1 sind.</p>
+                <table class="truth-table">
+                  <tr><th>A</th><th>B</th><th>A AND B</th></tr>
+                  <tr><td class="val-0">0</td><td class="val-0">0</td><td class="val-0">0</td></tr>
+                  <tr><td class="val-0">0</td><td class="val-1">1</td><td class="val-0">0</td></tr>
+                  <tr><td class="val-1">1</td><td class="val-0">0</td><td class="val-0">0</td></tr>
+                  <tr><td class="val-1">1</td><td class="val-1">1</td><td class="val-1">1</td></tr>
+                </table>
+              </div>
+              <div class="gate-card">
+                <h4>OR-Gatter</h4>
+                <p style="margin-bottom: 0.5rem;">Ausgang 1 wenn MINDESTENS EIN Eingang 1 ist.</p>
+                <table class="truth-table">
+                  <tr><th>A</th><th>B</th><th>A OR B</th></tr>
+                  <tr><td class="val-0">0</td><td class="val-0">0</td><td class="val-0">0</td></tr>
+                  <tr><td class="val-0">0</td><td class="val-1">1</td><td class="val-1">1</td></tr>
+                  <tr><td class="val-1">1</td><td class="val-0">0</td><td class="val-1">1</td></tr>
+                  <tr><td class="val-1">1</td><td class="val-1">1</td><td class="val-1">1</td></tr>
+                </table>
+              </div>
+              <div class="gate-card">
+                <h4>NOT-Gatter</h4>
+                <p style="margin-bottom: 0.5rem;">Invertiert den Eingang.</p>
+                <table class="truth-table">
+                  <tr><th>A</th><th>NOT A</th></tr>
+                  <tr><td class="val-0">0</td><td class="val-1">1</td></tr>
+                  <tr><td class="val-1">1</td><td class="val-0">0</td></tr>
+                </table>
+              </div>
+              <div class="gate-card">
+                <h4>XOR-Gatter</h4>
+                <p style="margin-bottom: 0.5rem;">Ausgang 1 wenn Eingänge VERSCHIEDEN sind.</p>
+                <table class="truth-table">
+                  <tr><th>A</th><th>B</th><th>A XOR B</th></tr>
+                  <tr><td class="val-0">0</td><td class="val-0">0</td><td class="val-0">0</td></tr>
+                  <tr><td class="val-0">0</td><td class="val-1">1</td><td class="val-1">1</td></tr>
+                  <tr><td class="val-1">1</td><td class="val-0">0</td><td class="val-1">1</td></tr>
+                  <tr><td class="val-1">1</td><td class="val-1">1</td><td class="val-0">0</td></tr>
+                </table>
+              </div>
+              <div class="gate-card">
+                <h4>NAND-Gatter</h4>
+                <p style="margin-bottom: 0.5rem;">NOT AND — Ausgang 0 nur wenn ALLE Eingänge 1.</p>
+                <table class="truth-table">
+                  <tr><th>A</th><th>B</th><th>NAND</th></tr>
+                  <tr><td class="val-0">0</td><td class="val-0">0</td><td class="val-1">1</td></tr>
+                  <tr><td class="val-0">0</td><td class="val-1">1</td><td class="val-1">1</td></tr>
+                  <tr><td class="val-1">1</td><td class="val-0">0</td><td class="val-1">1</td></tr>
+                  <tr><td class="val-1">1</td><td class="val-1">1</td><td class="val-0">0</td></tr>
+                </table>
+              </div>
+              <div class="gate-card">
+                <h4>NOR-Gatter</h4>
+                <p style="margin-bottom: 0.5rem;">NOT OR — Ausgang 1 nur wenn ALLE Eingänge 0.</p>
+                <table class="truth-table">
+                  <tr><th>A</th><th>B</th><th>NOR</th></tr>
+                  <tr><td class="val-0">0</td><td class="val-0">0</td><td class="val-1">1</td></tr>
+                  <tr><td class="val-0">0</td><td class="val-1">1</td><td class="val-0">0</td></tr>
+                  <tr><td class="val-1">1</td><td class="val-0">0</td><td class="val-0">0</td></tr>
+                  <tr><td class="val-1">1</td><td class="val-1">1</td><td class="val-0">0</td></tr>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Boolesche Algebra -->
+          <div class="section-card">
+            <div class="section-card-title"><span class="title-icon">📐</span> Boolesche Algebra</div>
+            <div class="topic-list">
+              <div class="topic-item" style="--accent-color: #f87171">
+                <h4>De Morgansche Gesetze</h4>
+                <p><strong>Erstes Gesetz:</strong> NOT(A AND B) = NOT(A) OR NOT(B)<br>
+                <strong>Zweites Gesetz:</strong> NOT(A OR B) = NOT(A) AND NOT(B)<br>
+                Merkhilfe: Klammer auflösen = Operator invertieren + Einzelvariablen invertieren</p>
+              </div>
+              <div class="topic-item" style="--accent-color: #f87171">
+                <h4>Wichtige Gesetze</h4>
+                <p>
+                  <strong>Identität:</strong> A AND 1 = A | A OR 0 = A<br>
+                  <strong>Null-Element:</strong> A AND 0 = 0 | A OR 1 = 1<br>
+                  <strong>Idempotenz:</strong> A AND A = A | A OR A = A<br>
+                  <strong>Komplementärgesetz:</strong> A AND NOT(A) = 0 | A OR NOT(A) = 1<br>
+                  <strong>Doppelnegation:</strong> NOT(NOT(A)) = A<br>
+                  <strong>Kommutativgesetz:</strong> A AND B = B AND A<br>
+                  <strong>Assoziativgesetz:</strong> (A AND B) AND C = A AND (B AND C)<br>
+                  <strong>Distributivgesetz:</strong> A AND (B OR C) = (A AND B) OR (A AND C)
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Kombinatorische Schaltungen -->
+          <div class="section-card">
+            <div class="section-card-title"><span class="title-icon">🔌</span> Kombinatorische Schaltungen</div>
+            <div class="topic-list">
+              <div class="topic-item" style="--accent-color: #f87171">
+                <h4>Multiplexer (MUX)</h4>
+                <p>Wählt einen von mehreren Eingängen und leitet ihn zum Ausgang. 2ⁿ Dateneingänge + n Steuerleitungen (Selektor) + 1 Ausgang. Verwendung: Datenselektion, Leitungsbündelung.</p>
+              </div>
+              <div class="topic-item" style="--accent-color: #f87171">
+                <h4>Demultiplexer (DEMUX)</h4>
+                <p>Leitet einen Eingang zu einem von mehreren Ausgängen. Umkehrung des Multiplexers. 1 Eingang + n Steuerleitungen + 2ⁿ Ausgänge.</p>
+              </div>
+              <div class="topic-item" style="--accent-color: #f87171">
+                <h4>Halbaddierer &amp; Volladdierer</h4>
+                <p><strong>Halbaddierer:</strong> Addiert 2 Bits → Summe (XOR) + Übertrag (AND). <strong>Volladdierer:</strong> Addiert 3 Bits (inkl. Übertragseingang) → Summe + Übertrag. Kettung von Volladdierern ergibt Ripple-Carry-Addierer.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Flip-Flops -->
+          <div class="section-card">
+            <div class="section-card-title"><span class="title-icon">🔄</span> Sequentielle Schaltungen: Flip-Flops</div>
+            <div class="topic-list">
+              <div class="topic-item" style="--accent-color: #f87171">
+                <h4>Was ist ein Flip-Flop?</h4>
+                <p>Bistabiles Speicherelement — kann einen von zwei stabilen Zuständen (0 oder 1) speichern. Grundbaustein von Registern und sequentiellen Schaltungen. Taktgesteuert (synchron) oder pegelgesteuert (asynchron).</p>
+              </div>
+              <div class="topic-item" style="--accent-color: #f87171">
+                <h4>Flip-Flop Typen</h4>
+                <p><strong>SR-FF:</strong> Set/Reset — Set setzt auf 1, Reset auf 0. Verbotener Zustand: S=R=1. <strong>JK-FF:</strong> Wie SR, aber J=K=1 togglet den Zustand (kein verbotener Zustand). <strong>D-FF:</strong> Data — Ausgang = D-Eingang zum nächsten Takt. Einfachstes FF. <strong>T-FF:</strong> Toggle — bei T=1 wechselt der Ausgang bei jedem Taktimpuls.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Mikroprozessor -->
+          <div class="section-card">
+            <div class="section-card-title"><span class="title-icon">🖥️</span> Mikroprozessor-Architektur</div>
+            <div class="topic-list">
+              <div class="topic-item" style="--accent-color: #f87171">
+                <h4>Grundkomponenten</h4>
+                <p>
+                  <strong>ALU (Arithmetic Logic Unit):</strong> Führt arithmetische (Addition, Subtraktion) und logische (AND, OR, NOT) Operationen durch.<br>
+                  <strong>CU (Control Unit / Steuerwerk):</strong> Koordiniert alle CPU-Komponenten, dekodiert und führt Befehle aus (Fetch-Decode-Execute).<br>
+                  <strong>Register:</strong> Schnellste Speicher direkt in der CPU (Akkumulator, PC, IR, SP).<br>
+                  <strong>Bus-System:</strong> Adressbus (Speicheradresse), Datenbus (Daten), Steuerbus (Steuersignale).
+                </p>
+              </div>
+              <div class="topic-item" style="--accent-color: #f87171">
+                <h4>Befehlszyklus (Fetch-Decode-Execute)</h4>
+                <p><strong>1. Fetch:</strong> Befehl aus Speicher lesen (PC → Adressbus → Speicher → Datenbus → IR). <strong>2. Decode:</strong> Befehl im IR dekodieren (Opcode erkennen). <strong>3. Execute:</strong> Befehl ausführen (ALU, Speicherzugriff). PC wird erhöht.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Speichertechnologien -->
+          <div class="section-card">
+            <div class="section-card-title"><span class="title-icon">💾</span> Speichertechnologien</div>
+            <div class="gate-grid">
+              <div class="gate-card">
+                <h4>Cache</h4>
+                <p>Schnellster Zwischenspeicher zwischen CPU und RAM. L1 (in CPU, kleinst/schnellst) → L2 → L3 (groß/langsamer). Nutzt Lokalitätsprinzip.</p>
+              </div>
+              <div class="gate-card">
+                <h4>RAM (Random Access Memory)</h4>
+                <p>Flüchtiger Arbeitsspeicher. SRAM (statisch, schnell, teuer — Cache). DRAM (dynamisch, benötigt Refresh — Hauptspeicher). DDR4/DDR5 aktuell.</p>
+              </div>
+              <div class="gate-card">
+                <h4>ROM (Read Only Memory)</h4>
+                <p>Nicht-flüchtiger Speicher. PROM (einmal programmierbar), EPROM (löschbar mit UV-Licht), EEPROM/Flash (elektrisch löschbar — SSDs, USB-Sticks).</p>
+              </div>
+              <div class="gate-card">
+                <h4>Speicherhierarchie</h4>
+                <p>Register → Cache (L1/L2/L3) → RAM → SSD/HDD. Je näher an der CPU: schneller, kleiner, teurer. Je weiter: langsamer, größer, günstiger.</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Quiz -->
+        <div class="tab-content" id="tab-1">
+          <div id="tinf-quiz"></div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container"><p>Matura Lernplattform · TINF Technische Informatik</p></div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+  <script>
+    function switchTab(index) {
+      document.querySelectorAll('.tab-btn').forEach((btn, i) => btn.classList.toggle('active', i === index));
+      document.querySelectorAll('.tab-content').forEach((c, i) => c.classList.toggle('active', i === index));
+      if (index === 1) initQuiz();
+    }
+
+    let quizInitialized = false;
+    function initQuiz() {
+      if (quizInitialized) return;
+      quizInitialized = true;
+
+      const quizData = [
+        {
+          question: 'Wie viel ist die Binärzahl 1010 im Dezimalsystem?',
+          options: ['8', '10', '12', '16'],
+          correctIndex: 1
+        },
+        {
+          question: 'Was macht ein AND-Gatter?',
+          options: [
+            'Der Ausgang ist 1, wenn mindestens ein Eingang 1 ist',
+            'Der Ausgang ist immer das Gegenteil des Eingangs',
+            'Der Ausgang ist 1 nur wenn ALLE Eingänge 1 sind',
+            'Der Ausgang ist 1 wenn die Eingänge verschieden sind'
+          ],
+          correctIndex: 2
+        },
+        {
+          question: 'Was besagt das erste De Morgansche Gesetz?',
+          options: [
+            'A AND B = B AND A',
+            'NOT(A AND B) = NOT(A) OR NOT(B)',
+            'NOT(A OR B) = NOT(A) AND NOT(B)',
+            'A AND (NOT A) = 0'
+          ],
+          correctIndex: 1
+        },
+        {
+          question: 'Was ist das Zweierkomplement?',
+          options: [
+            'Eine Methode zur Multiplikation im Binärsystem',
+            'Die Darstellung negativer Zahlen im Binärsystem durch Invertieren und Addieren von 1',
+            'Eine Codierung für Hexadezimalzahlen',
+            'Ein Verfahren zur Fehlerkorrektur'
+          ],
+          correctIndex: 1
+        },
+        {
+          question: 'Was ist ein Flip-Flop in der Digitaltechnik?',
+          options: [
+            'Ein Fehler in einer Logikschaltung',
+            'Ein bistabiles Speicherelement, das einen Bit-Wert speichern kann',
+            'Eine mathematische Funktion für Booleschen Algebra',
+            'Ein Typ von Prozessor-Register'
+          ],
+          correctIndex: 1
+        },
+        {
+          question: 'Was ist die ALU?',
+          options: [
+            'Advanced Loading Unit — lädt Programme',
+            'Arithmetic Logic Unit — führt Berechnungen und logische Operationen in der CPU durch',
+            'Automated Language Utility — übersetzt Befehle',
+            'Array Lookup Unit — sucht in Datenarrays'
+          ],
+          correctIndex: 1
+        },
+        {
+          question: 'Wie viel ist die Hexadezimalzahl FF im Dezimalsystem?',
+          options: ['128', '200', '255', '256'],
+          correctIndex: 2
+        },
+        {
+          question: 'Was ist Cache-Speicher?',
+          options: [
+            'Langzeitarchiv für selten genutzte Daten',
+            'Ein langsamer aber großer Massenspeicher',
+            'Schneller Zwischenspeicher zwischen CPU und RAM, der häufig genutzte Daten vorhält',
+            'Ein Speichertyp der nur lesen kann'
+          ],
+          correctIndex: 2
+        }
+      ];
+
+      renderQuiz(quizData, 'tinf-quiz', 'tinf');
+    }
+
+    initSubjectPage('tinf');
+  </script>
+</body>
+</html>

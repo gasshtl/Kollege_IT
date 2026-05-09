@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WIR Wirtschaft &amp; Recht – Matura Lernplattform</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    :root { --accent-color: #AB82FF; }
+
+    .hero-banner {
+      background: linear-gradient(135deg, rgba(171,130,255,0.15) 0%, rgba(171,130,255,0.05) 60%, var(--bg-secondary) 100%);
+      border-color: rgba(171,130,255,0.2);
+    }
+    .hero-banner h1 { color: #AB82FF; }
+    .hero-banner p { color: rgba(171,130,255,0.8); }
+
+    .tag {
+      display: inline-block;
+      background: rgba(171,130,255,0.1);
+      color: #AB82FF;
+      border: 1px solid rgba(171,130,255,0.3);
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      margin: 2px;
+    }
+
+    .rechtsform-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 0.75rem;
+    }
+
+    .rechtsform-card {
+      background: var(--bg-tertiary);
+      border: 1px solid var(--border-color);
+      border-top: 3px solid #AB82FF;
+      border-radius: var(--border-radius-sm);
+      padding: 0.875rem;
+    }
+
+    .rechtsform-card h4 { color: #AB82FF; font-size: 0.875rem; margin-bottom: 0.375rem; }
+    .rechtsform-card p  { font-size: 0.8rem; margin: 0; }
+
+    .dsgvo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 0.75rem;
+    }
+
+    .right-card {
+      background: var(--bg-tertiary);
+      border: 1px solid var(--border-color);
+      border-left: 3px solid #AB82FF;
+      border-radius: var(--border-radius-sm);
+      padding: 0.875rem;
+    }
+
+    .right-card h4 { color: #AB82FF; font-size: 0.85rem; margin-bottom: 0.25rem; }
+    .right-card p  { font-size: 0.8rem; margin: 0; }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container">
+      <div class="header-inner">
+        <div class="header-brand">
+          <div class="header-logo">🎓</div>
+          <div>
+            <div class="header-title">Matura Lernplattform</div>
+            <div class="header-subtitle">WIR Wirtschaft &amp; Recht</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="subject-page">
+    <div class="container">
+
+      <a href="../index.html" class="back-btn">← Zurück zur Übersicht</a>
+
+      <div class="hero-banner">
+        <div class="hero-banner-label">Fach</div>
+        <h1>WIR</h1>
+        <p>Wirtschaft &amp; Recht — Recht, Buchführung und Datenschutz</p>
+        <div class="hero-banner-deco">⚖️</div>
+      </div>
+
+      <div class="tab-wrapper">
+        <div class="tabs">
+          <button class="tab-btn active" onclick="switchTab(0)">📖 Zusammenfassung</button>
+          <button class="tab-btn" onclick="switchTab(1)">📝 Quiz</button>
+        </div>
+
+        <!-- Zusammenfassung -->
+        <div class="tab-content active" id="tab-0">
+
+          <!-- Rechtsformen -->
+          <div class="section-card">
+            <div class="section-card-title"><span class="title-icon">🏢</span> Rechtsformen</div>
+            <div class="rechtsform-grid">
+              <div class="rechtsform-card">
+                <h4>Einzelunternehmen (EU)</h4>
+                <p>Eine Einzelperson. Unbeschränkte Haftung mit Privatvermögen. Einfache Gründung, kein Mindestkapital. Gut für kleine Betriebe.</p>
+              </div>
+              <div class="rechtsform-card">
+                <h4>OG (Offene Gesellschaft)</h4>
+                <p>Mind. 2 Gesellschafter. Alle haften unbeschränkt, solidarisch und unmittelbar. Kein Mindestkapital. Eintragung ins Firmenbuch nötig.</p>
+              </div>
+              <div class="rechtsform-card">
+                <h4>KG (Kommanditgesellschaft)</h4>
+                <p>Komplementär: unbeschränkte Haftung. Kommanditist: Haftung auf Einlage beschränkt. Trennung von Vollhafter und beschränkt Haftendem.</p>
+              </div>
+              <div class="rechtsform-card">
+                <h4>GmbH</h4>
+                <p>Gesellschaft mit beschränkter Haftung. Mindestkapital: 35.000 €. Gesellschafter haften nur mit Einlage. Häufigste Kapitalgesellschaft in Österreich.</p>
+              </div>
+              <div class="rechtsform-card">
+                <h4>AG (Aktiengesellschaft)</h4>
+                <p>Grundkapital mind. 70.000 €. Aktionäre haften nur mit Einlage. Komplex in Verwaltung (Vorstand, Aufsichtsrat, Hauptversammlung).</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Vertragsrecht -->
+          <div class="section-card">
+            <div class="section-card-title"><span class="title-icon">📝</span> Vertragsrecht</div>
+            <div class="topic-list">
+              <div class="topic-item" style="--accent-color: #AB82FF">
+                <h4>Zustandekommen eines Vertrags</h4>
+                <p>Ein Vertrag kommt durch <strong>Angebot</strong> (konkrete, verbindliche Willenserklärung) und <strong>Annahme</strong> (zeitgerechte, inhaltsgleiche Zustimmung) zustande. Essentialia negotii: Vertragsparteien, Leistung, Gegenleistung.</p>
+              </div>
+              <div class="topic-item" style="--accent-color: #AB82FF">
+                <h4>AGB (Allgemeine Geschäftsbedingungen)</h4>
+                <p>Vorformulierte Vertragsbedingungen. Müssen der anderen Partei bekannt gemacht werden. Grob benachteiligende Klauseln sind unzulässig (§ 879 ABGB, KSchG). Einbeziehung durch ausdrückliche Zustimmung.</p>
+              </div>
+              <div class="topic-item" style="--accent-color: #AB82FF">
+                <h4>Vertragsarten</h4>
+                <p>Kaufvertrag · Werkvertrag (Dienstleistung mit Ergebnis) · Dienstvertrag (Arbeitsverhältnis) · Mietvertrag · Leihvertrag · Schenkungsvertrag · Darlehensvertrag</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Arbeitsrecht -->
+          <div class="section-card">
+            <div class="section-card-title"><span class="title-icon">👔</span> Arbeitsrecht</div>
+            <div class="topic-list">
+              <div class="topic-item" style="--accent-color: #AB82FF">
+                <h4>Arbeitsvertrag</h4>
+                <p>Begründet ein Arbeitsverhältnis. Kann schriftlich, mündlich oder konkludent geschlossen werden. Enthält: Parteien, Beginn, Entlohnung, Arbeitszeit, Tätigkeitsbeschreibung. Dienstzettel bei mündlichem Vertrag Pflicht.</p>
+              </div>
+              <div class="topic-item" style="--accent-color: #AB82FF">
+                <h4>Beendigung des Arbeitsverhältnisses</h4>
+                <p><strong>Kündigung:</strong> Einseitige Beendigung mit Frist (durch AG oder AN). <strong>Entlassung:</strong> Sofortige Beendigung durch AG (wichtiger Grund). <strong>Austritt:</strong> Sofortige Beendigung durch AN (wichtiger Grund). <strong>Einvernehmliche Auflösung:</strong> Beidseitige Vereinbarung.</p>
+              </div>
+              <div class="topic-item" style="--accent-color: #AB82FF">
+                <h4>Kollektivvertrag (KV)</h4>
+                <p>Regelung von Mindestlöhnen, Arbeitszeiten und Arbeitsbedingungen zwischen Sozialpartnern (Gewerkschaft &amp; Wirtschaftskammer). Branchen-spezifisch. Mindeststandards — Arbeitsvertrag kann nur besser sein.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Buchführung -->
+          <div class="section-card">
+            <div class="section-card-title"><span class="title-icon">📊</span> Buchführung</div>
+            <div class="topic-list">
+              <div class="topic-item" style="--accent-color: #AB82FF">
+                <h4>Doppelte Buchführung</h4>
+                <p>Jeder Geschäftsfall wird auf mindestens zwei Konten gebucht (Soll und Haben). Grundsatz: Soll = Haben. Ermöglicht vollständigen Überblick über Vermögen und Erfolg. Buchungssatz: Konto (Soll) an Konto (Haben).</p>
+              </div>
+              <div class="topic-item" style="--accent-color: #AB82FF">
+                <h4>Bilanz</h4>
+                <p>Gegenüberstellung von <strong>Aktiva</strong> (Mittelverwendung: Vermögen) und <strong>Passiva</strong> (Mittelherkunft: Kapital). Aktiva = Passiva immer! Aufgestellt zum Bilanzstichtag (meist 31.12.).</p>
+              </div>
+              <div class="topic-item" style="--accent-color: #AB82FF">
+                <h4>GuV (Gewinn- und Verlustrechnung)</h4>
+                <p>Zeigt Erträge und Aufwendungen einer Periode. Ergebnis: Jahresgewinn oder Jahresverlust. Ergänzt die Bilanz um die Erfolgsrechnung.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- DSGVO -->
+          <div class="section-card">
+            <div class="section-card-title"><span class="title-icon">🔒</span> Datenschutz (DSGVO)</div>
+            <div class="topic-list">
+              <div class="topic-item" style="--accent-color: #AB82FF">
+                <h4>DSGVO Grundprinzipien (Art. 5)</h4>
+                <p><strong>Rechtmäßigkeit</strong> (Verarbeitung nur mit Rechtsgrundlage) · <strong>Zweckbindung</strong> (nur für festgelegte Zwecke) · <strong>Datenminimierung</strong> (nur notwendige Daten) · <strong>Richtigkeit</strong> · <strong>Speicherbegrenzung</strong> · <strong>Integrität &amp; Vertraulichkeit</strong> · <strong>Rechenschaftspflicht</strong></p>
+              </div>
+              <div class="topic-item" style="--accent-color: #AB82FF">
+                <h4>Betroffenenrechte (Art. 15-22)</h4>
+                <div class="dsgvo-grid">
+                  <div class="right-card"><h4>Auskunftsrecht</h4><p>Welche Daten werden verarbeitet?</p></div>
+                  <div class="right-card"><h4>Recht auf Berichtigung</h4><p>Falsche Daten korrigieren lassen</p></div>
+                  <div class="right-card"><h4>Recht auf Löschung</h4><p>"Recht auf Vergessenwerden"</p></div>
+                  <div class="right-card"><h4>Recht auf Einschränkung</h4><p>Verarbeitung einschränken</p></div>
+                  <div class="right-card"><h4>Datenübertragbarkeit</h4><p>Daten in maschinenlesbarem Format erhalten</p></div>
+                  <div class="right-card"><h4>Widerspruchsrecht</h4><p>Verarbeitung widersprechen</p></div>
+                </div>
+              </div>
+              <div class="topic-item" style="--accent-color: #AB82FF">
+                <h4>Rechtsgrundlagen der Verarbeitung</h4>
+                <p>Einwilligung · Vertrag · Rechtliche Verpflichtung · Lebenswichtige Interessen · Öffentliche Aufgabe · Berechtigte Interessen</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Urheberrecht -->
+          <div class="section-card">
+            <div class="section-card-title"><span class="title-icon">©️</span> Urheberrecht &amp; Lizenzmodelle</div>
+            <div class="topic-list">
+              <div class="topic-item" style="--accent-color: #AB82FF">
+                <h4>Urheberrecht (UrhG)</h4>
+                <p>Schützt geistige Schöpfungen (Werke der Literatur, Musik, Kunst, Software). Entsteht automatisch — keine Anmeldung nötig. Schutzfrist: 70 Jahre nach Tod des Urhebers. Persönlichkeitsrechte (nicht übertragbar) + Verwertungsrechte (übertragbar).</p>
+              </div>
+              <div class="topic-item" style="--accent-color: #AB82FF">
+                <h4>Lizenzmodelle</h4>
+                <p><strong>Proprietär:</strong> Quellcode geschlossen, Nutzung nur nach Lizenzvertrag (z.B. Microsoft Office). <strong>Open Source:</strong> Quellcode frei einsehbar. <strong>GNU GPL:</strong> Copyleft — abgeleitete Werke müssen auch GPL sein. <strong>MIT/BSD:</strong> Permissiv — nahezu keine Einschränkungen. <strong>Creative Commons:</strong> Für Medieninhalte (BY, SA, ND, NC).</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- E-Commerce -->
+          <div class="section-card">
+            <div class="section-card-title"><span class="title-icon">🛒</span> E-Commerce Recht</div>
+            <div class="topic-list">
+              <div class="topic-item" style="--accent-color: #AB82FF">
+                <h4>ECG (E-Commerce-Gesetz)</h4>
+                <p>Regelt den elektronischen Geschäftsverkehr. Impressumspflicht (§ 5 ECG): Name, Adresse, Kontakt, UID-Nummer, Unternehmensregisternummer, Aufsichtsbehörde. Zugangsprinzip: Erklärung wirkt wenn sie Empfänger abrufbar ist.</p>
+              </div>
+              <div class="topic-item" style="--accent-color: #AB82FF">
+                <h4>Fernabsatzgesetz / FAGG</h4>
+                <p>Schützt Verbraucher bei Online-Käufen. <strong>14-tägiges Rücktrittsrecht</strong> ohne Angabe von Gründen. Informationspflichten vor Vertragsschluss. Muster-Widerrufsformular. Ausnahmen: digitale Inhalte (nach Download-Start), personalisierte Waren.</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Quiz -->
+        <div class="tab-content" id="tab-1">
+          <div id="wir-quiz"></div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container"><p>Matura Lernplattform · WIR Wirtschaft &amp; Recht</p></div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+  <script>
+    function switchTab(index) {
+      document.querySelectorAll('.tab-btn').forEach((btn, i) => btn.classList.toggle('active', i === index));
+      document.querySelectorAll('.tab-content').forEach((c, i) => c.classList.toggle('active', i === index));
+      if (index === 1) initQuiz();
+    }
+
+    let quizInitialized = false;
+    function initQuiz() {
+      if (quizInitialized) return;
+      quizInitialized = true;
+
+      const quizData = [
+        {
+          question: 'Was ist eine GmbH?',
+          options: [
+            'Gesellschaft mit begrenzter Haftbarkeit',
+            'Gesellschaft mit beschränkter Haftung',
+            'Gesellschaft mit besonderer Handelsbefugnis',
+            'Gemeinschaft mit beschränkter Handelsform'
+          ],
+          correctIndex: 1
+        },
+        {
+          question: 'Was regelt ein Kollektivvertrag?',
+          options: [
+            'Die Steuerpflichten von Unternehmen',
+            'Die Mindestlöhne, Arbeitszeiten und Arbeitsbedingungen einer Branche',
+            'Die Haftung von Gesellschaftern',
+            'Die Buchführungspflichten von KMUs'
+          ],
+          correctIndex: 1
+        },
+        {
+          question: 'Wofür steht die Abkürzung DSGVO?',
+          options: [
+            'Deutsche Standardisierungsgesellschaft für Verwaltungsordnung',
+            'Daten-Sicherheits-Grundverordnung-Österreich',
+            'Datenschutz-Grundverordnung (EU-Verordnung)',
+            'Digitale Sicherheits- und Governance-Verordnung'
+          ],
+          correctIndex: 2
+        },
+        {
+          question: 'Was bedeutet "doppelte Buchführung"?',
+          options: [
+            'Jeder Beleg wird zweimal abgestempelt',
+            'Jeder Geschäftsfall wird auf mindestens zwei Konten (Soll und Haben) gebucht',
+            'Die Buchhaltung wird von zwei Personen geprüft',
+            'Einnahmen und Ausgaben werden getrennt verbucht'
+          ],
+          correctIndex: 1
+        },
+        {
+          question: 'Was sind AGB?',
+          options: [
+            'Allgemeine Genehmigungsbedingungen',
+            'Amtliche Gebührenbestimmungen',
+            'Allgemeine Geschäftsbedingungen — vorformulierte Vertragsbedingungen',
+            'Ausführliche Grundbuch-Bestimmungen'
+          ],
+          correctIndex: 2
+        },
+        {
+          question: 'Was schützt das Urheberrecht?',
+          options: [
+            'Patente und Gebrauchsmuster',
+            'Marken und Unternehmensbezeichnungen',
+            'Geistige Schöpfungen (Werke der Literatur, Kunst, Musik, Software)',
+            'Nur veröffentlichte Werke nach behördlicher Anmeldung'
+          ],
+          correctIndex: 2
+        },
+        {
+          question: 'Was zeigt die Bilanz?',
+          options: [
+            'Die Gewinne und Verluste eines Geschäftsjahres',
+            'Die Gegenüberstellung von Aktiva (Vermögen) und Passiva (Kapital) zu einem Stichtag',
+            'Die Lohnkosten aller Mitarbeiter',
+            'Die monatlichen Umsätze eines Unternehmens'
+          ],
+          correctIndex: 1
+        },
+        {
+          question: 'Welche Rechte haben Betroffene nach der DSGVO?',
+          options: [
+            'Nur das Recht auf Auskunft',
+            'Auskunft, Berichtigung, Löschung, Einschränkung, Datenübertragbarkeit und Widerspruch',
+            'Nur Auskunft und Löschung',
+            'Betroffene haben keine Rechte — nur Pflichten'
+          ],
+          correctIndex: 1
+        }
+      ];
+
+      renderQuiz(quizData, 'wir-quiz', 'wir');
+    }
+
+    initSubjectPage('wir');
+  </script>
+</body>
+</html>

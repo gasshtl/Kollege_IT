@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Matura Lernplattform – Dein persönlicher Lernbegleiter für die Matura">
+  <title>Matura Lernplattform</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    /* Dashboard-specific styles */
+    .welcome-banner {
+      background: linear-gradient(135deg, #1a1d27 0%, #0f1117 100%);
+      border: 1px solid #2d3147;
+      border-radius: 16px;
+      padding: 2.5rem;
+      margin-bottom: 2rem;
+      position: relative;
+      overflow: hidden;
+      text-align: center;
+    }
+
+    .welcome-banner::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: conic-gradient(
+        from 0deg at 50% 50%,
+        rgba(255,62,150,0.03) 0deg,
+        rgba(30,144,255,0.03) 60deg,
+        rgba(192,255,62,0.03) 120deg,
+        rgba(171,130,255,0.03) 180deg,
+        rgba(151,255,255,0.03) 240deg,
+        rgba(248,113,113,0.03) 300deg,
+        rgba(255,62,150,0.03) 360deg
+      );
+      animation: rotateBg 20s linear infinite;
+      pointer-events: none;
+    }
+
+    @keyframes rotateBg {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .welcome-banner .greeting {
+      font-size: 0.875rem;
+      color: #64748b;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      margin-bottom: 0.5rem;
+    }
+
+    .welcome-banner h1 {
+      font-size: clamp(1.75rem, 4vw, 2.75rem);
+      font-weight: 900;
+      background: linear-gradient(135deg, #e2e8f0 0%, #94a3b8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 0.5rem;
+    }
+
+    .welcome-banner p {
+      font-size: 1rem;
+      color: #64748b;
+      max-width: 500px;
+      margin: 0 auto;
+    }
+
+    .rainbow-bar {
+      height: 3px;
+      background: linear-gradient(90deg,
+        #FF3E96 0%,
+        #f59e0b 16.66%,
+        #97FFFF 33.33%,
+        #C0FF3E 50%,
+        #1E90FF 66.66%,
+        #AB82FF 83.33%,
+        #f87171 100%
+      );
+      border-radius: 2px;
+      margin: 1.5rem auto 0;
+      max-width: 300px;
+    }
+
+    /* Subject card specific colors */
+    .card-nsvs { --card-accent: #FF3E96; }
+    .card-dbi  { --card-accent: #f59e0b; }
+    .card-medt { --card-accent: #97FFFF; }
+    .card-syp  { --card-accent: #C0FF3E; }
+    .card-pos  { --card-accent: #1E90FF; }
+    .card-wir  { --card-accent: #AB82FF; }
+    .card-tinf { --card-accent: #f87171; }
+
+    .subject-card .accent-stripe {
+      background: var(--card-accent);
+    }
+
+    .subject-card .subject-code {
+      color: var(--card-accent);
+    }
+
+    .subject-card:hover .accent-stripe {
+      height: 5px;
+      transition: height 0.2s ease;
+    }
+
+    .card-link-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.8rem;
+      color: var(--card-accent);
+      margin-top: 0.5rem;
+      font-weight: 600;
+      transition: gap 0.2s ease;
+    }
+
+    .subject-card:hover .card-link-label {
+      gap: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container">
+      <div class="header-inner">
+        <div class="header-brand">
+          <div class="header-logo">🎓</div>
+          <div>
+            <div class="header-title">Matura Lernplattform</div>
+            <div class="header-subtitle">Dein persönlicher Lernbegleiter</div>
+          </div>
+        </div>
+        <div style="font-size: 0.8rem; color: var(--text-muted);">
+          <span id="current-date"></span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Dashboard -->
+  <main id="dashboard-page" class="dashboard">
+    <div class="container">
+
+      <!-- Welcome Banner -->
+      <div class="welcome-banner">
+        <div class="greeting">Willkommen zurück</div>
+        <h1>Matura Lernplattform</h1>
+        <p>Dein persönlicher Lernbegleiter für alle Prüfungsfächer</p>
+        <div class="rainbow-bar"></div>
+      </div>
+
+      <!-- Stats Row -->
+      <div class="stats-row">
+        <div class="stat-card">
+          <span class="stat-icon">📚</span>
+          <div class="stat-value" id="stat-total">7</div>
+          <div class="stat-label">Fächer</div>
+        </div>
+        <div class="stat-card">
+          <span class="stat-icon">✅</span>
+          <div class="stat-value" id="stat-completed">0</div>
+          <div class="stat-label">Quizzes abgeschlossen</div>
+        </div>
+        <div class="stat-card">
+          <span class="stat-icon">🎯</span>
+          <div class="stat-value" id="stat-avg">0%</div>
+          <div class="stat-label">Ø Score</div>
+        </div>
+        <div class="stat-card">
+          <span class="stat-icon">🔥</span>
+          <div class="stat-value" id="stat-streak">0 🔥</div>
+          <div class="stat-label">Lernstreak</div>
+        </div>
+      </div>
+
+      <!-- Subject Grid -->
+      <div class="section-title">Fächer</div>
+      <div class="subject-grid">
+
+        <!-- NSVS -->
+        <a href="nsvs/index.html" class="subject-card card-nsvs" data-subject="nsvs">
+          <div class="accent-stripe"></div>
+          <div class="subject-card-body">
+            <div class="subject-card-header">
+              <div>
+                <div class="subject-code">NSVS</div>
+                <div class="subject-name">Netzwerktechnik</div>
+              </div>
+            </div>
+            <div class="subject-description">
+              OSI-Modell, TCP/IP, Subnetting, VLANs, Routing, Firewall und NAT — alles was du über Netzwerke wissen musst.
+            </div>
+            <div class="subject-meta">
+              <span>8 Quiz-Fragen</span>
+              <span class="progress-label">Noch nicht gestartet</span>
+            </div>
+            <div class="progress-bar">
+              <div class="progress-fill" style="width: 0%; background: #FF3E96"></div>
+            </div>
+            <span class="card-link-label">Lernmaterial öffnen →</span>
+          </div>
+        </a>
+
+        <!-- DBI -->
+        <a href="dbi/index.html" class="subject-card card-dbi" data-subject="dbi">
+          <div class="accent-stripe"></div>
+          <div class="subject-card-body">
+            <div class="subject-card-header">
+              <div>
+                <div class="subject-code">DBI</div>
+                <div class="subject-name">Datenbanken</div>
+              </div>
+              <span class="badge-neu">Neu</span>
+            </div>
+            <div class="subject-description">
+              ER-Modell, SQL, JOINs, Normalisierung, ACID-Transaktionen, Stored Procedures und Performance-Optimierung.
+            </div>
+            <div class="subject-meta">
+              <span>8 Quiz-Fragen</span>
+              <span class="progress-label">Noch nicht gestartet</span>
+            </div>
+            <div class="progress-bar">
+              <div class="progress-fill" style="width: 0%; background: #f59e0b"></div>
+            </div>
+            <span class="card-link-label">Lernmaterial öffnen →</span>
+          </div>
+        </a>
+
+        <!-- MEDT -->
+        <a href="medt/index.html" class="subject-card card-medt" data-subject="medt">
+          <div class="accent-stripe"></div>
+          <div class="subject-card-body">
+            <div class="subject-card-header">
+              <div>
+                <div class="subject-code">MEDT</div>
+                <div class="subject-name">Medientechnik</div>
+              </div>
+            </div>
+            <div class="subject-description">
+              HTML5, CSS3, Responsives Design, Farbmodelle, Bildformate, Video-Kompression und Barrierefreiheit.
+            </div>
+            <div class="subject-meta">
+              <span>8 Quiz-Fragen</span>
+              <span class="progress-label">Noch nicht gestartet</span>
+            </div>
+            <div class="progress-bar">
+              <div class="progress-fill" style="width: 0%; background: #97FFFF"></div>
+            </div>
+            <span class="card-link-label">Lernmaterial öffnen →</span>
+          </div>
+        </a>
+
+        <!-- SYP -->
+        <a href="syp/index.html" class="subject-card card-syp" data-subject="syp">
+          <div class="accent-stripe"></div>
+          <div class="subject-card-body">
+            <div class="subject-card-header">
+              <div>
+                <div class="subject-code">SYP</div>
+                <div class="subject-name">System &amp; Projektentwicklung</div>
+              </div>
+            </div>
+            <div class="subject-description">
+              Projektmanagement, Scrum, Kanban, UML-Diagramme, Gantt, Risikoanalyse, Lastenheft und Pflichtenheft.
+            </div>
+            <div class="subject-meta">
+              <span>8 Quiz-Fragen</span>
+              <span class="progress-label">Noch nicht gestartet</span>
+            </div>
+            <div class="progress-bar">
+              <div class="progress-fill" style="width: 0%; background: #C0FF3E"></div>
+            </div>
+            <span class="card-link-label">Lernmaterial öffnen →</span>
+          </div>
+        </a>
+
+        <!-- POS -->
+        <a href="pos/index.html" class="subject-card card-pos" data-subject="pos">
+          <div class="accent-stripe"></div>
+          <div class="subject-card-body">
+            <div class="subject-card-header">
+              <div>
+                <div class="subject-code">POS</div>
+                <div class="subject-name">Programmieren</div>
+              </div>
+              <span class="badge-neu">Neu</span>
+            </div>
+            <div class="subject-description">
+              OOP, Collections, LINQ, Exception Handling, Design Patterns, Algorithmen und Rekursion in C#, Java und Python.
+            </div>
+            <div class="subject-meta">
+              <span>8 Quiz-Fragen</span>
+              <span class="progress-label">Noch nicht gestartet</span>
+            </div>
+            <div class="progress-bar">
+              <div class="progress-fill" style="width: 0%; background: #1E90FF"></div>
+            </div>
+            <span class="card-link-label">Lernmaterial öffnen →</span>
+          </div>
+        </a>
+
+        <!-- WIR -->
+        <a href="wir/index.html" class="subject-card card-wir" data-subject="wir">
+          <div class="accent-stripe"></div>
+          <div class="subject-card-body">
+            <div class="subject-card-header">
+              <div>
+                <div class="subject-code">WIR</div>
+                <div class="subject-name">Wirtschaft &amp; Recht</div>
+              </div>
+            </div>
+            <div class="subject-description">
+              Rechtsformen, Vertragsrecht, Arbeitsrecht, Buchführung, DSGVO, Urheberrecht und E-Commerce Recht.
+            </div>
+            <div class="subject-meta">
+              <span>8 Quiz-Fragen</span>
+              <span class="progress-label">Noch nicht gestartet</span>
+            </div>
+            <div class="progress-bar">
+              <div class="progress-fill" style="width: 0%; background: #AB82FF"></div>
+            </div>
+            <span class="card-link-label">Lernmaterial öffnen →</span>
+          </div>
+        </a>
+
+        <!-- TINF -->
+        <a href="tinf/index.html" class="subject-card card-tinf" data-subject="tinf">
+          <div class="accent-stripe"></div>
+          <div class="subject-card-body">
+            <div class="subject-card-header">
+              <div>
+                <div class="subject-code">TINF</div>
+                <div class="subject-name">Technische Informatik</div>
+              </div>
+              <span class="badge-neu">Neu</span>
+            </div>
+            <div class="subject-description">
+              Zahlensysteme, Logikgatter, Boolesche Algebra, Flip-Flops, Mikroprozessor und Speichertechnologien.
+            </div>
+            <div class="subject-meta">
+              <span>8 Quiz-Fragen</span>
+              <span class="progress-label">Noch nicht gestartet</span>
+            </div>
+            <div class="progress-bar">
+              <div class="progress-fill" style="width: 0%; background: #f87171"></div>
+            </div>
+            <span class="card-link-label">Lernmaterial öffnen →</span>
+          </div>
+        </a>
+
+      </div><!-- end subject-grid -->
+
+    </div><!-- end container -->
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <p>Matura Lernplattform · Viel Erfolg bei der Matura! 🎓</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script>
+    // Set current date
+    document.getElementById('current-date').textContent = new Date().toLocaleDateString('de-AT', {
+      weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
+    });
+  </script>
+</body>
+</html>

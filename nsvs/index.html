@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NSVS Netzwerktechnik – Matura Lernplattform</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    :root { --accent-color: #FF3E96; }
+
+    .hero-banner {
+      background: linear-gradient(135deg, rgba(255,62,150,0.15) 0%, rgba(255,62,150,0.05) 60%, var(--bg-secondary) 100%);
+      border-color: rgba(255,62,150,0.2);
+      color: #FF3E96;
+    }
+
+    .hero-banner h1 { color: #FF3E96; }
+    .hero-banner p { color: rgba(255,62,150,0.8); }
+
+    .osi-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.875rem;
+    }
+
+    .osi-table th {
+      background: rgba(255,62,150,0.1);
+      color: #FF3E96;
+      padding: 0.75rem 1rem;
+      text-align: left;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      border-bottom: 2px solid rgba(255,62,150,0.2);
+    }
+
+    .osi-table td {
+      padding: 0.625rem 1rem;
+      border-bottom: 1px solid var(--border-color);
+      color: var(--text-secondary);
+      vertical-align: top;
+    }
+
+    .osi-table tr:last-child td { border-bottom: none; }
+    .osi-table tr:hover td { background: rgba(255,62,150,0.05); color: var(--text-primary); }
+
+    .layer-num {
+      font-weight: 800;
+      color: #FF3E96;
+      font-size: 1rem;
+    }
+
+    .layer-name {
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .tag {
+      display: inline-block;
+      background: rgba(255,62,150,0.1);
+      color: #FF3E96;
+      border: 1px solid rgba(255,62,150,0.3);
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      margin: 2px;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container">
+      <div class="header-inner">
+        <div class="header-brand">
+          <div class="header-logo">🎓</div>
+          <div>
+            <div class="header-title">Matura Lernplattform</div>
+            <div class="header-subtitle">NSVS Netzwerktechnik</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="subject-page">
+    <div class="container">
+
+      <a href="../index.html" class="back-btn">← Zurück zur Übersicht</a>
+
+      <!-- Hero Banner -->
+      <div class="hero-banner">
+        <div class="hero-banner-label">Fach</div>
+        <h1>NSVS</h1>
+        <p>Netzwerktechnik — Protokolle, Topologien und Netzwerkdesign</p>
+        <div class="hero-banner-deco">🌐</div>
+      </div>
+
+      <!-- Tabs -->
+      <div class="tab-wrapper">
+        <div class="tabs">
+          <button class="tab-btn active" onclick="switchTab(0)">📖 Zusammenfassung</button>
+          <button class="tab-btn" onclick="switchTab(1)">📝 Quiz</button>
+        </div>
+
+        <!-- Tab 0: Zusammenfassung -->
+        <div class="tab-content active" id="tab-0">
+
+          <!-- OSI Modell -->
+          <div class="section-card">
+            <div class="section-card-title">
+              <span class="title-icon">🔢</span> OSI-Schichtenmodell
+            </div>
+            <table class="osi-table">
+              <thead>
+                <tr>
+                  <th>Nr.</th>
+                  <th>Schicht</th>
+                  <th>Funktion</th>
+                  <th>Protokolle / Geräte</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><span class="layer-num">7</span></td>
+                  <td><span class="layer-name">Anwendungsschicht</span><br><small>Application Layer</small></td>
+                  <td>Stellt Netzwerkdienste für Anwendungen bereit</td>
+                  <td><span class="tag">HTTP</span><span class="tag">FTP</span><span class="tag">SMTP</span><span class="tag">DNS</span></td>
+                </tr>
+                <tr>
+                  <td><span class="layer-num">6</span></td>
+                  <td><span class="layer-name">Darstellungsschicht</span><br><small>Presentation Layer</small></td>
+                  <td>Datenkodierung, Verschlüsselung, Komprimierung</td>
+                  <td><span class="tag">SSL/TLS</span><span class="tag">JPEG</span><span class="tag">ASCII</span></td>
+                </tr>
+                <tr>
+                  <td><span class="layer-num">5</span></td>
+                  <td><span class="layer-name">Sitzungsschicht</span><br><small>Session Layer</small></td>
+                  <td>Auf- und Abbau von Verbindungen, Sitzungsverwaltung</td>
+                  <td><span class="tag">NetBIOS</span><span class="tag">RPC</span><span class="tag">SQL</span></td>
+                </tr>
+                <tr>
+                  <td><span class="layer-num">4</span></td>
+                  <td><span class="layer-name">Transportschicht</span><br><small>Transport Layer</small></td>
+                  <td>Ende-zu-Ende-Kommunikation, Fehlerkorrektur, Flusskontrolle</td>
+                  <td><span class="tag">TCP</span><span class="tag">UDP</span></td>
+                </tr>
+                <tr>
+                  <td><span class="layer-num">3</span></td>
+                  <td><span class="layer-name">Vermittlungsschicht</span><br><small>Network Layer</small></td>
+                  <td>Logische Adressierung, Routing zwischen Netzwerken</td>
+                  <td><span class="tag">IP</span><span class="tag">ICMP</span><span class="tag">Router</span></td>
+                </tr>
+                <tr>
+                  <td><span class="layer-num">2</span></td>
+                  <td><span class="layer-name">Sicherungsschicht</span><br><small>Data Link Layer</small></td>
+                  <td>MAC-Adressierung, Fehlererkennung, Rahmenbildung</td>
+                  <td><span class="tag">Ethernet</span><span class="tag">Switch</span><span class="tag">WLAN</span></td>
+                </tr>
+                <tr>
+                  <td><span class="layer-num">1</span></td>
+                  <td><span class="layer-name">Bitübertragungsschicht</span><br><small>Physical Layer</small></td>
+                  <td>Physikalische Übertragung von Bits (Spannung, Licht, Funk)</td>
+                  <td><span class="tag">Kabel</span><span class="tag">Hub</span><span class="tag">NIC</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- TCP/IP -->
+          <div class="section-card">
+            <div class="section-card-title"><span class="title-icon">📡</span> TCP/IP Protokollstack</div>
+            <div class="topic-list">
+              <div class="topic-item" style="--accent-color: #FF3E96">
+                <h4>Anwendungsschicht (Application)</h4>
+                <p>Entspricht OSI-Schichten 5-7. Protokolle: HTTP, HTTPS, FTP, SMTP, POP3, IMAP, DNS, DHCP, SSH, Telnet</p>
+              </div>
+              <div class="topic-item" style="--accent-color: #FF3E96">
+                <h4>Transportschicht (Transport)</h4>
+                <p><strong>TCP</strong> – verbindungsorientiert, zuverlässig, Flusskontrolle (3-Way-Handshake: SYN → SYN-ACK → ACK). <strong>UDP</strong> – verbindungslos, schnell, keine Garantie (z.B. DNS, Streaming, VoIP)</p>
+              </div>
+              <div class="topic-item" style="--accent-color: #FF3E96">
+                <h4>Internetschicht (Internet)</h4>
+                <p>IP (IPv4/IPv6), ICMP (ping), ARP (MAC→IP Auflösung), Routing zwischen Netzwerken</p>
+              </div>
+              <div class="topic-item" style="--accent-color: #FF3E96">
+                <h4>Netzzugangsschicht (Network Access)</h4>
+                <p>Entspricht OSI-Schichten 1-2. Ethernet, WLAN, PPP — physikalische Übertragung und MAC-Adressen</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Subnetting -->
+          <div class="section-card">
+            <div class="section-card-title"><span class="title-icon">🔢</span> Subnetting (CIDR)</div>
+            <div class="topic-list">
+              <div class="topic-item" style="--accent-color: #FF3E96">
+                <h4>CIDR-Notation (Classless Inter-Domain Routing)</h4>
+                <p>Format: IP-Adresse/Präfixlänge — z.B. <code>192.168.1.0/24</code></p>
+              </div>
+              <div class="topic-item" style="--accent-color: #FF3E96">
+                <h4>Wichtige Subnetzmasken</h4>
+                <p>/8 → 255.0.0.0 (16.777.214 Hosts) | /16 → 255.255.0.0 (65.534 Hosts) | /24 → 255.255.255.0 (254 Hosts) | /25 → 255.255.255.128 (126 Hosts) | /30 → 255.255.255.252 (2 Hosts)</p>
+              </div>
+              <div class="topic-item" style="--accent-color: #FF3E96">
+                <h4>Berechnung</h4>
+                <p>Anzahl Hosts = 2<sup>(32 - Präfix)</sup> - 2 | Netzadresse = erste Adresse | Broadcast = letzte Adresse | Erste nutzbare = Netzadresse + 1 | Letzte nutzbare = Broadcast - 1</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- VLANs -->
+          <div class="section-card">
+            <div class="section-card-title"><span class="title-icon">🔀</span> VLANs und Trunking</div>
+            <div class="topic-list">
+              <div class="topic-item" style="--accent-color: #FF3E96">
+                <h4>VLAN (Virtual Local Area Network)</h4>
+                <p>Logische Trennung eines physischen Netzwerks in mehrere virtuelle Netze. Erhöht Sicherheit und reduziert Broadcast-Domänen.</p>
+              </div>
+              <div class="topic-item" style="--accent-color: #FF3E96">
+                <h4>Access Port vs. Trunk Port</h4>
+                <p><strong>Access Port:</strong> Gehört zu genau einem VLAN — für Endgeräte. <strong>Trunk Port:</strong> Überträgt mehrere VLANs — für Switch-zu-Switch oder Switch-zu-Router Verbindungen. IEEE 802.1Q Tag (4 Byte) im Ethernet-Frame.</p>
+              </div>
+              <div class="topic-item" style="--accent-color: #FF3E96">
+                <h4>Inter-VLAN Routing</h4>
+                <p>Kommunikation zwischen VLANs benötigt einen Router (Router-on-a-Stick) oder einen Layer-3-Switch.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Routing -->
+          <div class="section-card">
+            <div class="section-card-title"><span class="title-icon">🗺️</span> Routing</div>
+            <div class="topic-list">
+              <div class="topic-item" style="--accent-color: #FF3E96">
+                <h4>Statisches Routing</h4>
+                <p>Routen manuell konfiguriert. Vorteil: vorhersehbar, sicher. Nachteil: kein automatisches Failover, schlecht skalierbar.</p>
+              </div>
+              <div class="topic-item" style="--accent-color: #FF3E96">
+                <h4>Dynamisches Routing</h4>
+                <p>Router tauschen Routing-Informationen automatisch aus. Protokolle: RIP (Distance Vector), OSPF (Link State), EIGRP, BGP.</p>
+              </div>
+              <div class="topic-item" style="--accent-color: #FF3E96">
+                <h4>OSPF (Open Shortest Path First)</h4>
+                <p>Link-State-Protokoll. Verwendet Dijkstra-Algorithmus. Arbeitet mit Areas (Area 0 = Backbone). Konvergiert schnell, skalierbar für große Netzwerke.</p>
+              </div>
+              <div class="topic-item" style="--accent-color: #FF3E96">
+                <h4>BGP (Border Gateway Protocol)</h4>
+                <p>Routing zwischen autonomen Systemen (AS) im Internet. Path-Vector-Protokoll. Verwendet von ISPs. Sehr langsame Konvergenz, aber höchste Kontrolle.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Firewall & NAT -->
+          <div class="section-card">
+            <div class="section-card-title"><span class="title-icon">🔒</span> Firewall und NAT</div>
+            <div class="topic-list">
+              <div class="topic-item" style="--accent-color: #FF3E96">
+                <h4>Firewall-Typen</h4>
+                <p><strong>Paketfilter:</strong> Prüft IP/Port (Schicht 3/4). <strong>Stateful:</strong> Verfolgt Verbindungszustand. <strong>Application-Layer:</strong> Prüft Inhalt (z.B. WAF). <strong>Next-Generation:</strong> IPS, Deep Packet Inspection, Application Awareness.</p>
+              </div>
+              <div class="topic-item" style="--accent-color: #FF3E96">
+                <h4>NAT (Network Address Translation)</h4>
+                <p>Übersetzt private IP-Adressen in öffentliche IP-Adressen. Ermöglicht mehreren Geräten die Nutzung einer öffentlichen IP. <strong>SNAT:</strong> Source NAT (ausgehend). <strong>DNAT:</strong> Destination NAT (eingehend/Port Forwarding). <strong>PAT/Masquerade:</strong> Viele-zu-eine Übersetzung mit Portnummern.</p>
+              </div>
+              <div class="topic-item" style="--accent-color: #FF3E96">
+                <h4>Private IP-Bereiche (RFC 1918)</h4>
+                <p>10.0.0.0/8 | 172.16.0.0/12 | 192.168.0.0/16</p>
+              </div>
+            </div>
+          </div>
+
+        </div><!-- end tab-0 -->
+
+        <!-- Tab 1: Quiz -->
+        <div class="tab-content" id="tab-1">
+          <div id="nsvs-quiz"></div>
+        </div>
+
+      </div><!-- end tab-wrapper -->
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Matura Lernplattform · NSVS Netzwerktechnik</p>
+    </div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+  <script>
+    // Tab switching
+    function switchTab(index) {
+      document.querySelectorAll('.tab-btn').forEach((btn, i) => btn.classList.toggle('active', i === index));
+      document.querySelectorAll('.tab-content').forEach((c, i) => c.classList.toggle('active', i === index));
+      if (index === 1) initQuiz();
+    }
+
+    let quizInitialized = false;
+    function initQuiz() {
+      if (quizInitialized) return;
+      quizInitialized = true;
+
+      const quizData = [
+        {
+          question: 'Wie viele Schichten hat das OSI-Referenzmodell?',
+          options: ['4 Schichten', '5 Schichten', '7 Schichten', '9 Schichten'],
+          correctIndex: 2
+        },
+        {
+          question: 'Welche Protokolle arbeiten auf Schicht 4 (Transportschicht) des OSI-Modells?',
+          options: ['HTTP und FTP', 'TCP und UDP', 'IP und ICMP', 'Ethernet und WLAN'],
+          correctIndex: 1
+        },
+        {
+          question: 'Was ist die Subnetzmaske für das Präfix /24?',
+          options: ['255.255.0.0', '255.0.0.0', '255.255.128.0', '255.255.255.0'],
+          correctIndex: 3
+        },
+        {
+          question: 'Wofür steht die Abkürzung VLAN?',
+          options: ['Virtual Link Area Network', 'Virtual Local Area Network', 'Verified LAN Access Node', 'Variable Length Area Network'],
+          correctIndex: 1
+        },
+        {
+          question: 'Welches Protokoll ist verbindungslos und garantiert keine Zustellung?',
+          options: ['TCP', 'HTTP', 'UDP', 'FTP'],
+          correctIndex: 2
+        },
+        {
+          question: 'Was ist die Hauptaufgabe von NAT (Network Address Translation)?',
+          options: ['Verschlüsselung von Netzwerkdaten', 'Übersetzung privater in öffentliche IP-Adressen', 'Zuweisung von MAC-Adressen', 'Routing zwischen VLANs'],
+          correctIndex: 1
+        },
+        {
+          question: 'Auf welcher OSI-Schicht arbeitet ein Standard-Switch (Layer-2-Switch)?',
+          options: ['Schicht 1 (Bitübertragung)', 'Schicht 2 (Sicherung)', 'Schicht 3 (Vermittlung)', 'Schicht 4 (Transport)'],
+          correctIndex: 1
+        },
+        {
+          question: 'Was ist der wesentliche Unterschied zwischen TCP und UDP?',
+          options: ['TCP ist schneller als UDP', 'TCP arbeitet auf Schicht 3, UDP auf Schicht 4', 'TCP ist verbindungsorientiert und zuverlässig, UDP verbindungslos und unzuverlässig', 'UDP verwendet Verschlüsselung, TCP nicht'],
+          correctIndex: 2
+        }
+      ];
+
+      renderQuiz(quizData, 'nsvs-quiz', 'nsvs');
+    }
+
+    initSubjectPage('nsvs');
+  </script>
+</body>
+</html>

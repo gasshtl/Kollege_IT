@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MEDT Medientechnik – Matura Lernplattform</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    :root { --accent-color: #97FFFF; }
+
+    .hero-banner {
+      background: linear-gradient(135deg, rgba(151,255,255,0.12) 0%, rgba(151,255,255,0.04) 60%, var(--bg-secondary) 100%);
+      border-color: rgba(151,255,255,0.2);
+    }
+    .hero-banner h1 { color: #97FFFF; }
+    .hero-banner p { color: rgba(151,255,255,0.75); }
+
+    .tag {
+      display: inline-block;
+      background: rgba(151,255,255,0.1);
+      color: #97FFFF;
+      border: 1px solid rgba(151,255,255,0.3);
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      margin: 2px;
+    }
+
+    .color-swatch {
+      display: inline-block;
+      width: 14px;
+      height: 14px;
+      border-radius: 3px;
+      vertical-align: middle;
+      margin-right: 4px;
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .format-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: 0.75rem;
+      margin-top: 0.5rem;
+    }
+
+    .format-card {
+      background: var(--bg-tertiary);
+      border: 1px solid var(--border-color);
+      border-top: 3px solid #97FFFF;
+      border-radius: var(--border-radius-sm);
+      padding: 0.875rem;
+      text-align: center;
+    }
+
+    .format-card .format-name {
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: #97FFFF;
+      margin-bottom: 0.25rem;
+    }
+
+    .format-card p {
+      font-size: 0.775rem;
+      margin: 0;
+      color: var(--text-secondary);
+    }
+
+    .css-demo {
+      background: #0d0f18;
+      border: 1px solid var(--border-color);
+      border-left: 3px solid #97FFFF;
+      border-radius: 0 var(--border-radius-sm) var(--border-radius-sm) 0;
+      padding: 1rem 1.25rem;
+      font-family: 'JetBrains Mono', 'Consolas', monospace;
+      font-size: 0.825rem;
+      color: #e2e8f0;
+      overflow-x: auto;
+      margin: 0.5rem 0 0;
+      line-height: 1.7;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container">
+      <div class="header-inner">
+        <div class="header-brand">
+          <div class="header-logo">🎓</div>
+          <div>
+            <div class="header-title">Matura Lernplattform</div>
+            <div class="header-subtitle">MEDT Medientechnik</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="subject-page">
+    <div class="container">
+
+      <a href="../index.html" class="back-btn">← Zurück zur Übersicht</a>
+
+      <div class="hero-banner">
+        <div class="hero-banner-label">Fach</div>
+        <h1>MEDT</h1>
+        <p>Medientechnik — Web, Farbe, Bild und Barrierefreiheit</p>
+        <div class="hero-banner-deco">🎨</div>
+      </div>
+
+      <div class="tab-wrapper">
+        <div class="tabs">
+          <button class="tab-btn active" onclick="switchTab(0)">📖 Zusammenfassung</button>
+          <button class="tab-btn" onclick="switchTab(1)">📝 Quiz</button>
+        </div>
+
+        <!-- Zusammenfassung -->
+        <div class="tab-content active" id="tab-0">
+
+          <!-- HTML5 -->
+          <div class="section-card">
+            <div class="section-card-title"><span class="title-icon">🌐</span> HTML5 Grundstruktur &amp; semantische Elemente</div>
+            <div class="topic-list">
+              <div class="topic-item" style="--accent-color: #97FFFF">
+                <h4>HTML5 Grundstruktur</h4>
+                <div class="css-demo"><span class="op">&lt;!</span><span class="kw">DOCTYPE</span> html<span class="op">&gt;</span>
+<span class="op">&lt;</span><span class="cls">html</span> lang=<span class="str">"de"</span><span class="op">&gt;</span>
+  <span class="op">&lt;</span><span class="cls">head</span><span class="op">&gt;</span>
+    <span class="op">&lt;</span><span class="cls">meta</span> charset=<span class="str">"UTF-8"</span><span class="op">&gt;</span>
+    <span class="op">&lt;</span><span class="cls">meta</span> name=<span class="str">"viewport"</span> content=<span class="str">"width=device-width, initial-scale=1.0"</span><span class="op">&gt;</span>
+    <span class="op">&lt;</span><span class="cls">title</span><span class="op">&gt;</span>Seitentitel<span class="op">&lt;/</span><span class="cls">title</span><span class="op">&gt;</span>
+  <span class="op">&lt;/</span><span class="cls">head</span><span class="op">&gt;</span>
+  <span class="op">&lt;</span><span class="cls">body</span><span class="op">&gt;</span>...<span class="op">&lt;/</span><span class="cls">body</span><span class="op">&gt;</span>
+<span class="op">&lt;/</span><span class="cls">html</span><span class="op">&gt;</span></div>
+              </div>
+              <div class="topic-item" style="--accent-color: #97FFFF">
+                <h4>Semantische Elemente</h4>
+                <p><span class="tag">&lt;header&gt;</span> <span class="tag">&lt;nav&gt;</span> <span class="tag">&lt;main&gt;</span> <span class="tag">&lt;article&gt;</span> <span class="tag">&lt;section&gt;</span> <span class="tag">&lt;aside&gt;</span> <span class="tag">&lt;footer&gt;</span> <span class="tag">&lt;figure&gt;</span> <span class="tag">&lt;figcaption&gt;</span> <span class="tag">&lt;time&gt;</span></p>
+                <p style="margin-top: 0.5rem;">Vorteile: Bessere Accessibility, SEO-Optimierung, klarere Codestruktur</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- CSS3 -->
+          <div class="section-card">
+            <div class="section-card-title"><span class="title-icon">🎨</span> CSS3: Box-Modell, Flexbox, Grid</div>
+            <div class="topic-list">
+              <div class="topic-item" style="--accent-color: #97FFFF">
+                <h4>Das CSS Box-Modell</h4>
+                <p>Jedes Element besteht aus: <strong>Content</strong> (Inhalt) → <strong>Padding</strong> (Innenabstand) → <strong>Border</strong> (Rahmen) → <strong>Margin</strong> (Außenabstand). Mit <code>box-sizing: border-box</code> wird Padding/Border in die Breite eingerechnet.</p>
+              </div>
+              <div class="topic-item" style="--accent-color: #97FFFF">
+                <h4>Flexbox</h4>
+                <div class="css-demo"><span class="cls">.container</span> {
+  <span class="kw2">display</span>: flex;
+  <span class="kw2">justify-content</span>: space-between; <span class="cmt">/* horizontal */</span>
+  <span class="kw2">align-items</span>: center;          <span class="cmt">/* vertikal */</span>
+  <span class="kw2">flex-wrap</span>: wrap;
+  <span class="kw2">gap</span>: <span class="num">1rem</span>;
+}</div>
+              </div>
+              <div class="topic-item" style="--accent-color: #97FFFF">
+                <h4>CSS Grid</h4>
+                <div class="css-demo"><span class="cls">.grid</span> {
+  <span class="kw2">display</span>: grid;
+  <span class="kw2">grid-template-columns</span>: repeat(3, <span class="num">1</span>fr);
+  <span class="kw2">grid-template-rows</span>: auto;
+  <span class="kw2">gap</span>: <span class="num">1rem</span>;
+}</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Responsive Design -->
+          <div class="section-card">
+            <div class="section-card-title"><span class="title-icon">📱</span> Responsives Webdesign</div>
+            <div class="topic-list">
+              <div class="topic-item" style="--accent-color: #97FFFF">
+                <h4>Media Queries</h4>
+                <p>CSS-Regeln die abhängig von Bildschirmeigenschaften gelten (Breite, Höhe, Ausrichtung, Auflösung). Mobile-First Ansatz: Basis-CSS für Mobile, dann Erweiterungen für größere Bildschirme.</p>
+                <div class="css-demo"><span class="cmt">/* Mobile First: Basis-Styles */</span>
+<span class="cls">.card</span> { <span class="kw2">width</span>: <span class="num">100%</span>; }
+
+<span class="cmt">/* Tablet */</span>
+<span class="kw">@media</span> (min-width: <span class="num">768px</span>) {
+  <span class="cls">.card</span> { <span class="kw2">width</span>: <span class="num">50%</span>; }
+}
+
+<span class="cmt">/* Desktop */</span>
+<span class="kw">@media</span> (min-width: <span class="num">1024px</span>) {
+  <span class="cls">.card</span> { <span class="kw2">width</span>: <span class="num">33.33%</span>; }
+}</div>
+              </div>
+              <div class="topic-item" style="--accent-color: #97FFFF">
+                <h4>Relative Einheiten</h4>
+                <p><strong>%</strong> — relativ zum Elternelement. <strong>em</strong> — relativ zur aktuellen Schriftgröße. <strong>rem</strong> — relativ zur Root-Schriftgröße. <strong>vw/vh</strong> — Prozent des Viewports. <strong>clamp()</strong> — dynamische Werte mit Min/Max.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Farbmodelle -->
+          <div class="section-card">
+            <div class="section-card-title"><span class="title-icon">🌈</span> Farbmodelle</div>
+            <div class="topic-list">
+              <div class="topic-item" style="--accent-color: #97FFFF">
+                <h4>RGB (additiv)</h4>
+                <p><span class="color-swatch" style="background: red"></span>Rot + <span class="color-swatch" style="background: lime"></span>Grün + <span class="color-swatch" style="background: blue"></span>Blau. Für Bildschirme/Monitore. Werte: 0–255. Alle = weiß, Nichts = schwarz.</p>
+              </div>
+              <div class="topic-item" style="--accent-color: #97FFFF">
+                <h4>CMYK (subtraktiv)</h4>
+                <p><span class="color-swatch" style="background: cyan"></span>Cyan + <span class="color-swatch" style="background: magenta"></span>Magenta + <span class="color-swatch" style="background: yellow"></span>Yellow + <span class="color-swatch" style="background: #1a1a1a"></span>Key (Schwarz). Für Druck. Alle = (theoretisch) schwarz.</p>
+              </div>
+              <div class="topic-item" style="--accent-color: #97FFFF">
+                <h4>HSL (Hue, Saturation, Lightness)</h4>
+                <p>Intuitiver für Menschen. Farbton (0°–360°), Sättigung (0%–100%), Helligkeit (0%–100%). z.B. <code>hsl(200, 80%, 60%)</code></p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bildformate -->
+          <div class="section-card">
+            <div class="section-card-title"><span class="title-icon">🖼️</span> Bildformate</div>
+            <div class="format-grid">
+              <div class="format-card">
+                <div class="format-name">JPEG</div>
+                <p>Verlustbehaftete Kompression. Für Fotos. Kleine Dateigröße, kein Transparenz-Support.</p>
+              </div>
+              <div class="format-card">
+                <div class="format-name">PNG</div>
+                <p>Verlustfrei. Unterstützt Transparenz (Alpha). Besser für Grafiken, Icons, Screenshots.</p>
+              </div>
+              <div class="format-card">
+                <div class="format-name">SVG</div>
+                <p>Vektorformat. Skalierbar ohne Qualitätsverlust. XML-basiert. Perfekt für Logos, Icons.</p>
+              </div>
+              <div class="format-card">
+                <div class="format-name">WebP</div>
+                <p>Modernes Format von Google. Besser als JPEG und PNG kombiniert. Unterstützt Transparenz und Animation.</p>
+              </div>
+              <div class="format-card">
+                <div class="format-name">GIF</div>
+                <p>Einfache Animationen. Nur 256 Farben. Veraltet — WebP/AVIF bevorzugen.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Video -->
+          <div class="section-card">
+            <div class="section-card-title"><span class="title-icon">🎬</span> Video-Kompression und Codecs</div>
+            <div class="topic-list">
+              <div class="topic-item" style="--accent-color: #97FFFF">
+                <h4>Wichtige Video-Codecs</h4>
+                <p><strong>H.264 (AVC):</strong> Weitverbreitet, gute Qualität, hardware-dekodierbar. <strong>H.265 (HEVC):</strong> Bessere Kompression als H.264, 4K-Standard. <strong>VP9:</strong> Open-Source von Google (YouTube). <strong>AV1:</strong> Neuster Open-Source Codec, beste Kompression.</p>
+              </div>
+              <div class="topic-item" style="--accent-color: #97FFFF">
+                <h4>Container-Formate</h4>
+                <p>Enthalten Video + Audio + Untertitel. <strong>MP4</strong> (.mp4) — universell. <strong>WebM</strong> — Web-optimiert (VP9/AV1). <strong>MKV</strong> — flexibel, viele Spuren möglich. <strong>MOV</strong> — Apple QuickTime.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- WCAG -->
+          <div class="section-card">
+            <div class="section-card-title"><span class="title-icon">♿</span> Barrierefreiheit (WCAG)</div>
+            <div class="topic-list">
+              <div class="topic-item" style="--accent-color: #97FFFF">
+                <h4>WCAG — Web Content Accessibility Guidelines</h4>
+                <p>Standards des W3C für barrierefreie Webinhalte. Level A (Minimum), AA (Standard), AAA (Höchst). Vier Prinzipien: <strong>P</strong>erceivable, <strong>O</strong>perable, <strong>U</strong>nderstandable, <strong>R</strong>obust (POUR).</p>
+              </div>
+              <div class="topic-item" style="--accent-color: #97FFFF">
+                <h4>Wichtige Anforderungen</h4>
+                <p>Alt-Text für Bilder · Kontrastverhältnis min. 4.5:1 (AA) · Tastatur-Navigation · ARIA-Attribute · Klare Überschriftenstruktur (h1-h6) · Keine reinen Farb-Infos · Beschriftete Formularfelder</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- DOM -->
+          <div class="section-card">
+            <div class="section-card-title"><span class="title-icon">⚡</span> JavaScript DOM-Manipulation</div>
+            <div class="topic-list">
+              <div class="topic-item" style="--accent-color: #97FFFF">
+                <h4>DOM-Zugriff</h4>
+                <div class="css-demo"><span class="kw">const</span> el = document.<span class="fn">getElementById</span>(<span class="str">'myId'</span>);
+<span class="kw">const</span> els = document.<span class="fn">querySelectorAll</span>(<span class="str">'.card'</span>);
+el.<span class="fn">addEventListener</span>(<span class="str">'click'</span>, <span class="kw">() =></span> {
+  el.textContent = <span class="str">'Geklickt!'</span>;
+  el.classList.<span class="fn">add</span>(<span class="str">'active'</span>);
+  el.style.color = <span class="str">'red'</span>;
+});</div>
+              </div>
+            </div>
+          </div>
+
+        </div><!-- end tab-0 -->
+
+        <!-- Quiz -->
+        <div class="tab-content" id="tab-1">
+          <div id="medt-quiz"></div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container"><p>Matura Lernplattform · MEDT Medientechnik</p></div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+  <script>
+    function switchTab(index) {
+      document.querySelectorAll('.tab-btn').forEach((btn, i) => btn.classList.toggle('active', i === index));
+      document.querySelectorAll('.tab-content').forEach((c, i) => c.classList.toggle('active', i === index));
+      if (index === 1) initQuiz();
+    }
+
+    let quizInitialized = false;
+    function initQuiz() {
+      if (quizInitialized) return;
+      quizInitialized = true;
+
+      const quizData = [
+        {
+          question: 'Was beschreibt das CSS Box-Modell?',
+          options: [
+            'Ein Layoutsystem mit Zeilen und Spalten',
+            'Content, Padding, Border und Margin eines Elements',
+            'Ein Farbsystem für Webdesign',
+            'Die Struktur eines HTML-Dokuments'
+          ],
+          correctIndex: 1
+        },
+        {
+          question: 'Welches Farbmodell wird für den Druck verwendet?',
+          options: ['RGB', 'HSL', 'CMYK', 'HEX'],
+          correctIndex: 2
+        },
+        {
+          question: 'Was bewirkt die CSS-Eigenschaft "display: flex"?',
+          options: [
+            'Versteckt das Element',
+            'Aktiviert das Flexbox-Layoutmodell für den Container',
+            'Macht das Element zu einem Block-Element',
+            'Setzt das Element auf volle Bildschirmbreite'
+          ],
+          correctIndex: 1
+        },
+        {
+          question: 'Was bedeutet responsives Webdesign?',
+          options: [
+            'Die Seite lädt besonders schnell',
+            'Die Seite passt sich automatisch an verschiedene Bildschirmgrößen an',
+            'Die Seite reagiert auf Tastatureingaben',
+            'Die Seite ist für Suchmaschinen optimiert'
+          ],
+          correctIndex: 1
+        },
+        {
+          question: 'Welches Bildformat eignet sich am besten für skalierbare Vektorgrafiken?',
+          options: ['JPEG', 'PNG', 'SVG', 'GIF'],
+          correctIndex: 2
+        },
+        {
+          question: 'Was bedeutet die Abkürzung WCAG?',
+          options: [
+            'Web Content Accessibility Guidelines',
+            'World Code and Graphics Standard',
+            'Web Color and Graphics Guide',
+            'Website Compliance and Guidance'
+          ],
+          correctIndex: 0
+        },
+        {
+          question: 'Was ist ein CSS Media Query?',
+          options: [
+            'Eine Funktion zum Laden von Mediendateien',
+            'Eine CSS-Regel, die Styles abhängig von Geräteeigenschaften (z.B. Bildschirmbreite) anwendet',
+            'Ein HTML-Element für Videos',
+            'Eine JavaScript-Methode für DOM-Zugriff'
+          ],
+          correctIndex: 1
+        },
+        {
+          question: 'Was ist der wesentliche Unterschied zwischen JPEG und PNG?',
+          options: [
+            'JPEG ist neuer als PNG',
+            'PNG unterstützt mehr Farben als JPEG',
+            'JPEG verwendet verlustbehaftete Kompression, PNG ist verlustfrei und unterstützt Transparenz',
+            'JPEG ist nur für Web, PNG nur für Druck geeignet'
+          ],
+          correctIndex: 2
+        }
+      ];
+
+      renderQuiz(quizData, 'medt-quiz', 'medt');
+    }
+
+    initSubjectPage('medt');
+  </script>
+</body>
+</html>
