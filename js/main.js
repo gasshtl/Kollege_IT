@@ -569,17 +569,123 @@ function initTabs() {
 }
 
 // ============================================
+// Study Time Tracking (Minuten heute)
+// ============================================
+
+let _studyStart = null;
+
+function startStudyTimer() {
+  _studyStart = Date.now();
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'hidden') {
+      _flushStudyTime();
+    } else {
+      _studyStart = Date.now();
+    }
+  });
+
+  window.addEventListener('pagehide',     _flushStudyTime);
+  window.addEventListener('beforeunload', _flushStudyTime);
+
+  // Flush every 60 s so the counter stays current while the page is open
+  setInterval(() => {
+    _flushStudyTime();
+    _studyStart = Date.now();
+    updateHeaderStats();
+  }, 60000);
+}
+
+function _flushStudyTime() {
+  if (_studyStart === null) return;
+  const minutes = Math.floor((Date.now() - _studyStart) / 60000);
+  _studyStart = null;
+  if (minutes <= 0) return;
+  const key = `study_minutes_${_todayKey()}`;
+  const cur = parseInt(localStorage.getItem(key) || '0', 10);
+  localStorage.setItem(key, String(cur + minutes));
+}
+
+function _todayKey() {
+  return new Date().toISOString().slice(0, 10);
+}
+
+function _weekKey() {
+  const d   = new Date();
+  const day = d.getDay() || 7;           // Mon=1 … Sun=7
+  d.setDate(d.getDate() - day + 1);
+  return d.toISOString().slice(0, 10);   // Monday of current ISO week
+}
+
+function getTodayMinutes() {
+  return parseInt(localStorage.getItem(`study_minutes_${_todayKey()}`) || '0', 10);
+}
+
+// ============================================
+// Weekly Visit Counter
+// ============================================
+
+function recordWeeklyVisit() {
+  const key = `weekly_visits_${_weekKey()}`;
+  localStorage.setItem(key, String(parseInt(localStorage.getItem(key) || '0', 10) + 1));
+}
+
+function getWeeklyVisits() {
+  return parseInt(localStorage.getItem(`weekly_visits_${_weekKey()}`) || '0', 10);
+}
+
+// ============================================
+// GoatCounter — Total Visits
+// ============================================
+
+async function fetchGoatCounterTotal() {
+  try {
+    const res = await fetch('https://mortilein.goatcounter.com/counter/%2F.json', {
+      mode: 'cors', cache: 'no-cache'
+    });
+    if (!res.ok) return null;
+    const data = await res.json();
+    return data.count || null;   // GoatCounter returns "1,234" string
+  } catch (_) {
+    return null;
+  }
+}
+
+// ============================================
+// Header Stats (streak, visits, minutes, GC)
+// ============================================
+
+function updateHeaderStats() {
+  const s = document.getElementById('hstat-streak');
+  const v = document.getElementById('hstat-visits');
+  const m = document.getElementById('hstat-minutes');
+
+  if (s) s.textContent = calculateStreak() + ' 🔥';
+  if (v) v.textContent = getWeeklyVisits();
+  if (m) m.textContent = getTodayMinutes();
+}
+
+async function initHeaderStats() {
+  recordWeeklyVisit();
+  updateHeaderStats();
+
+  const count  = await fetchGoatCounterTotal();
+  const gcEl   = document.getElementById('hstat-gc');
+  const gcWrap = document.getElementById('hstat-gc-wrap');
+  if (gcEl && count) {
+    gcEl.textContent = count;
+    if (gcWrap) gcWrap.style.display = '';
+  }
+}
+
+// ============================================
 // Subject Page Init
 // ============================================
 
 function initSubjectPage(subject) {
   const color = SUBJECT_COLORS[subject] || '#64748b';
   document.documentElement.style.setProperty('--accent-color', color);
-
-  // Track this visit in localStorage
   trackVisit(subject);
-
-  // Record activity for streak
   recordActivity();
 }
 
@@ -600,6 +706,8 @@ function initDashboard() {
 document.addEventListener('DOMContentLoaded', () => {
   initCopyButtons();
   initTabs();
+  startStudyTimer();
+  initHeaderStats();   // async: records weekly visit, updates header, fetches GoatCounter
   if (document.getElementById('dashboard-page')) {
     initDashboard();
   }
