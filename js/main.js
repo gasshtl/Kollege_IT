@@ -102,13 +102,15 @@ function getLastVisited() {
 // ============================================
 
 function calculateStreak() {
-  const lastActivity = localStorage.getItem('last_activity_date');
-  const streak = parseInt(localStorage.getItem('study_streak') || '0', 10);
-  const today = new Date().toDateString();
-  const yesterday = new Date(Date.now() - 86400000).toDateString();
-  if (!lastActivity) return streak;
-  if (lastActivity === today || lastActivity === yesterday) return streak;
-  return 0;
+  try {
+    const lastActivity = localStorage.getItem('last_activity_date');
+    const streak = parseInt(localStorage.getItem('study_streak') || '0', 10);
+    const today = new Date().toDateString();
+    const yesterday = new Date(Date.now() - 86400000).toDateString();
+    if (!lastActivity) return streak;
+    if (lastActivity === today || lastActivity === yesterday) return streak;
+    return 0;
+  } catch (_) { return 0; }
 }
 
 function recordActivity() {
@@ -618,7 +620,9 @@ function _weekKey() {
 }
 
 function getTodayMinutes() {
-  return parseInt(localStorage.getItem(`study_minutes_${_todayKey()}`) || '0', 10);
+  try {
+    return parseInt(localStorage.getItem(`study_minutes_${_todayKey()}`) || '0', 10);
+  } catch (_) { return 0; }
 }
 
 // ============================================
@@ -626,12 +630,16 @@ function getTodayMinutes() {
 // ============================================
 
 function recordWeeklyVisit() {
-  const key = `weekly_visits_${_weekKey()}`;
-  localStorage.setItem(key, String(parseInt(localStorage.getItem(key) || '0', 10) + 1));
+  try {
+    const key = `weekly_visits_${_weekKey()}`;
+    localStorage.setItem(key, String(parseInt(localStorage.getItem(key) || '0', 10) + 1));
+  } catch (_) {}
 }
 
 function getWeeklyVisits() {
-  return parseInt(localStorage.getItem(`weekly_visits_${_weekKey()}`) || '0', 10);
+  try {
+    return parseInt(localStorage.getItem(`weekly_visits_${_weekKey()}`) || '0', 10);
+  } catch (_) { return 0; }
 }
 
 // ============================================
@@ -656,26 +664,15 @@ async function fetchGoatCounterTotal() {
 // ============================================
 
 function updateHeaderStats() {
-  const s = document.getElementById('hstat-streak');
-  const v = document.getElementById('hstat-visits');
-  const m = document.getElementById('hstat-minutes');
-
-  if (s) s.textContent = calculateStreak() + ' 🔥';
-  if (v) v.textContent = getWeeklyVisits();
-  if (m) m.textContent = getTodayMinutes();
-}
-
-async function initHeaderStats() {
-  recordWeeklyVisit();
-  updateHeaderStats();
-
-  const count  = await fetchGoatCounterTotal();
-  const gcEl   = document.getElementById('hstat-gc');
-  const gcWrap = document.getElementById('hstat-gc-wrap');
-  if (gcEl && count) {
-    gcEl.textContent = count;
-    if (gcWrap) gcWrap.style.display = '';
-  }
+  // Wrapped in try/catch so a localStorage error never silently kills the display
+  try {
+    const s = document.getElementById('hstat-streak');
+    const v = document.getElementById('hstat-visits');
+    const m = document.getElementById('hstat-minutes');
+    if (s) s.textContent = calculateStreak() + ' 🔥';
+    if (v) v.textContent = getWeeklyVisits();
+    if (m) m.textContent = getTodayMinutes();
+  } catch (_) {}
 }
 
 // ============================================
@@ -706,8 +703,25 @@ function initDashboard() {
 document.addEventListener('DOMContentLoaded', () => {
   initCopyButtons();
   initTabs();
-  startStudyTimer();
-  initHeaderStats();   // async: records weekly visit, updates header, fetches GoatCounter
+
+  // Each step gets its own try/catch so one failure cannot block the next
+  try { recordActivity();    } catch (_) {}  // streak (also needed on dashboard)
+  try { recordWeeklyVisit(); } catch (_) {}  // weekly counter
+
+  try { startStudyTimer(); } catch (_) {}
+
+  // Synchronous stats update — guaranteed to run regardless of GoatCounter
+  updateHeaderStats();
+
+  // GoatCounter is async and entirely independent
+  fetchGoatCounterTotal().then(function (count) {
+    if (!count) return;
+    var gcEl   = document.getElementById('hstat-gc');
+    var gcWrap = document.getElementById('hstat-gc-wrap');
+    if (gcEl)   gcEl.textContent  = count;
+    if (gcWrap) gcWrap.style.display = '';
+  }).catch(function () {});
+
   if (document.getElementById('dashboard-page')) {
     initDashboard();
   }
