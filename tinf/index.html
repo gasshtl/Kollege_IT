@@ -136,6 +136,7 @@
         <div class="tabs">
           <button class="tab-btn active" onclick="switchTab(0)">📖 Zusammenfassung</button>
           <button class="tab-btn" onclick="switchTab(1)">📝 Quiz</button>
+          <button class="tab-btn" onclick="switchTab(2)">🃏 Karteikarten</button>
         </div>
 
         <!-- Zusammenfassung -->
@@ -380,6 +381,11 @@
           <div id="tinf-quiz"></div>
         </div>
 
+        <!-- Tab 2: Karteikarten -->
+        <div class="tab-content" id="tab-2">
+          <div id="tinf-flashcards"></div>
+        </div>
+
       </div>
     </div>
   </main>
@@ -394,6 +400,7 @@
       document.querySelectorAll('.tab-btn').forEach((btn, i) => btn.classList.toggle('active', i === index));
       document.querySelectorAll('.tab-content').forEach((c, i) => c.classList.toggle('active', i === index));
       if (index === 1) initQuiz();
+      if (index === 2) initFlashcards();
     }
 
     let quizInitialized = false;
@@ -475,6 +482,23 @@
       ];
 
       renderQuiz(quizData, 'tinf-quiz', 'tinf');
+    }
+
+    let flashcardsInitialized = false;
+    function initFlashcards() {
+      if (flashcardsInitialized) return;
+      flashcardsInitialized = true;
+      const cards = [
+        { front: 'Binärsystem', back: 'Zahlensystem mit Basis 2. Nur Ziffern 0 und 1. 1 Bit = eine Stelle. 8 Bit = 1 Byte. Umrechnung: jede Stelle × 2^Position, von rechts (Position 0) addieren.' },
+        { front: 'AND-Gatter', back: 'Logisches UND: Ausgang = 1 NUR wenn ALLE Eingänge = 1 sind. Wahrheitstabelle: 0∧0=0, 0∧1=0, 1∧0=0, 1∧1=1.' },
+        { front: 'Zweierkomplement', back: 'Darstellung negativer Zahlen: alle Bits invertieren (NOT) und 1 addieren. Beispiel: +5 = 0101, -5 = 1010 + 1 = 1011. Vorzeichen-Bit ist das MSB.' },
+        { front: 'Flip-Flop', back: 'Bistabiles Speicherelement — kann einen Bit speichern (0 oder 1). Typen: SR, D, JK, T. Grundbaustein für Register und sequentielle Schaltungen.' },
+        { front: "De Morgans Gesetz", back: "NOT(A AND B) = NOT A OR NOT B\nNOT(A OR B) = NOT A AND NOT B\nWichtig für Schaltungsoptimierung und Umformung boolescher Ausdrücke." },
+        { front: 'ALU', back: 'Arithmetic Logic Unit — Rechenwerk im Prozessor. Führt arithmetische (Addition, Subtraktion) und logische (AND, OR, NOT) Operationen durch.' },
+        { front: 'Cache', back: 'Schneller Zwischenspeicher zwischen CPU und Hauptspeicher (RAM). L1 (schnellst, klein), L2, L3 (langsamer, größer). Reduziert Speicherzugriffszeit drastisch.' },
+        { front: 'Hexadezimalsystem', back: 'Basis 16. Ziffern: 0–9 und A(10), B(11), C(12), D(13), E(14), F(15). FF = 255 in Dezimal. Kompakte Darstellung von Binärzahlen: 4 Bit = 1 Hex-Stelle.' }
+      ];
+      renderFlashcards(cards, 'tinf-flashcards', 'tinf');
     }
 
     initSubjectPage('tinf');

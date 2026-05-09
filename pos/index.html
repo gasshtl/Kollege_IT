@@ -128,6 +128,7 @@
         <div class="tabs">
           <button class="tab-btn active" onclick="switchTab(0)">📖 Zusammenfassung</button>
           <button class="tab-btn" onclick="switchTab(1)">📝 Quiz</button>
+          <button class="tab-btn" onclick="switchTab(2)">🃏 Karteikarten</button>
         </div>
 
         <!-- Zusammenfassung -->
@@ -297,6 +298,11 @@
           <div id="pos-quiz"></div>
         </div>
 
+        <!-- Tab 2: Karteikarten -->
+        <div class="tab-content" id="tab-2">
+          <div id="pos-flashcards"></div>
+        </div>
+
       </div>
     </div>
   </main>
@@ -311,6 +317,7 @@
       document.querySelectorAll('.tab-btn').forEach((btn, i) => btn.classList.toggle('active', i === index));
       document.querySelectorAll('.tab-content').forEach((c, i) => c.classList.toggle('active', i === index));
       if (index === 1) initQuiz();
+      if (index === 2) initFlashcards();
     }
 
     let quizInitialized = false;
@@ -397,6 +404,23 @@
       ];
 
       renderQuiz(quizData, 'pos-quiz', 'pos');
+    }
+
+    let flashcardsInitialized = false;
+    function initFlashcards() {
+      if (flashcardsInitialized) return;
+      flashcardsInitialized = true;
+      const cards = [
+        { front: 'Klasse vs. Objekt', back: 'Klasse = Bauplan/Vorlage (definiert Felder, Methoden). Objekt = Instanz der Klasse mit konkreten Werten. new MyClass() erzeugt ein Objekt.' },
+        { front: 'Vererbung', back: 'Unterklasse übernimmt Felder und Methoden der Basisklasse. C#: class Dog : Animal { }. Ermöglicht Code-Wiederverwendung und Hierarchien.' },
+        { front: 'Polymorphismus', back: 'Gleiche Methode zeigt unterschiedliches Verhalten je nach Klasse. Durch Override (Überschreiben) und virtuelle Methoden. Basisprinzip der OOP.' },
+        { front: 'Interface', back: 'Vertrag ohne Implementierung — definiert welche Methoden eine Klasse bereitstellen muss. C#: interface IShape { double Area(); }. Klasse implementiert alle Methoden.' },
+        { front: 'Singleton Pattern', back: 'Stellt sicher, dass nur EINE Instanz einer Klasse existiert. Privater Konstruktor + statische Instanz. Verwendung: Logger, Konfiguration, Datenbankverbindung.' },
+        { front: 'try / catch / finally', back: 'try { riskanter Code } catch (Exception e) { Fehlerbehandlung } finally { immer ausgeführt, z.B. Ressourcen freigeben }.' },
+        { front: 'Binary Search', back: 'Suchalgorithmus für sortierte Listen. Halbiert bei jedem Schritt den Suchbereich → O(log n) Zeitkomplexität. Viel schneller als lineare Suche O(n).' },
+        { front: 'LINQ', back: 'Language Integrated Query (C#). Ermöglicht SQL-ähnliche Abfragen auf Collections: var result = list.Where(x => x.Age > 18).OrderBy(x => x.Name).ToList();' }
+      ];
+      renderFlashcards(cards, 'pos-flashcards', 'pos');
     }
 
     initSubjectPage('pos');

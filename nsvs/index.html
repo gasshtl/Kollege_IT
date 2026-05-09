@@ -102,6 +102,7 @@
         <div class="tabs">
           <button class="tab-btn active" onclick="switchTab(0)">📖 Zusammenfassung</button>
           <button class="tab-btn" onclick="switchTab(1)">📝 Quiz</button>
+          <button class="tab-btn" onclick="switchTab(2)">🃏 Karteikarten</button>
         </div>
 
         <!-- Tab 0: Zusammenfassung -->
@@ -278,6 +279,11 @@
           <div id="nsvs-quiz"></div>
         </div>
 
+        <!-- Tab 2: Karteikarten -->
+        <div class="tab-content" id="tab-2">
+          <div id="nsvs-flashcards"></div>
+        </div>
+
       </div><!-- end tab-wrapper -->
 
     </div>
@@ -296,6 +302,7 @@
       document.querySelectorAll('.tab-btn').forEach((btn, i) => btn.classList.toggle('active', i === index));
       document.querySelectorAll('.tab-content').forEach((c, i) => c.classList.toggle('active', i === index));
       if (index === 1) initQuiz();
+      if (index === 2) initFlashcards();
     }
 
     let quizInitialized = false;
@@ -347,6 +354,23 @@
       ];
 
       renderQuiz(quizData, 'nsvs-quiz', 'nsvs');
+    }
+
+    let flashcardsInitialized = false;
+    function initFlashcards() {
+      if (flashcardsInitialized) return;
+      flashcardsInitialized = true;
+      const cards = [
+        { front: 'TCP', back: 'Transmission Control Protocol — verbindungsorientiert, zuverlässig, 3-Way-Handshake (SYN → SYN-ACK → ACK). Garantiert Zustellung und Reihenfolge.' },
+        { front: 'OSI-Schichtenmodell', back: '7 Schichten: 1 Bitübertragung, 2 Sicherung, 3 Vermittlung, 4 Transport, 5 Sitzung, 6 Darstellung, 7 Anwendung. Merkhilfe: "Bitte sehr viele Teilnehmer an." ' },
+        { front: 'VLAN', back: 'Virtual Local Area Network — logische Netzwerktrennung auf einem physischen Switch. Erhöht Sicherheit, reduziert Broadcast-Domänen. IEEE 802.1Q Tag.' },
+        { front: 'Subnetzmaske /24', back: '255.255.255.0 — das Netzwerk hat 254 nutzbare Hosts. Erste Adresse = Netzadresse, letzte = Broadcast.' },
+        { front: 'Router', back: 'Arbeitet auf OSI-Schicht 3 (Vermittlung). Leitet IP-Pakete zwischen Netzwerken weiter anhand der Routing-Tabelle.' },
+        { front: 'NAT', back: 'Network Address Translation — übersetzt private IP-Adressen (RFC 1918) in öffentliche IPs. Ermöglicht viele Geräte hinter einer öffentlichen IP.' },
+        { front: 'OSPF', back: 'Open Shortest Path First — Link-State-Routing-Protokoll. Nutzt Dijkstra-Algorithmus. Konvergiert schnell, skalierbar. Arbeitet mit Areas (Area 0 = Backbone).' },
+        { front: 'UDP vs. TCP', back: 'UDP: verbindungslos, kein Handshake, schnell, keine Garantie — geeignet für DNS, Streaming, VoIP. TCP: verbindungsorientiert, zuverlässig, langsamer.' }
+      ];
+      renderFlashcards(cards, 'nsvs-flashcards', 'nsvs');
     }
 
     initSubjectPage('nsvs');

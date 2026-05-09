@@ -105,6 +105,7 @@
         <div class="tabs">
           <button class="tab-btn active" onclick="switchTab(0)">📖 Zusammenfassung</button>
           <button class="tab-btn" onclick="switchTab(1)">📝 Quiz</button>
+          <button class="tab-btn" onclick="switchTab(2)">🃏 Karteikarten</button>
         </div>
 
         <!-- Zusammenfassung -->
@@ -244,6 +245,11 @@
           <div id="syp-quiz"></div>
         </div>
 
+        <!-- Tab 2: Karteikarten -->
+        <div class="tab-content" id="tab-2">
+          <div id="syp-flashcards"></div>
+        </div>
+
       </div>
     </div>
   </main>
@@ -258,6 +264,7 @@
       document.querySelectorAll('.tab-btn').forEach((btn, i) => btn.classList.toggle('active', i === index));
       document.querySelectorAll('.tab-content').forEach((c, i) => c.classList.toggle('active', i === index));
       if (index === 1) initQuiz();
+      if (index === 2) initFlashcards();
     }
 
     let quizInitialized = false;
@@ -349,6 +356,23 @@
       ];
 
       renderQuiz(quizData, 'syp-quiz', 'syp');
+    }
+
+    let flashcardsInitialized = false;
+    function initFlashcards() {
+      if (flashcardsInitialized) return;
+      flashcardsInitialized = true;
+      const cards = [
+        { front: 'Scrum', back: 'Agiles Framework mit Sprints (1–4 Wochen), Daily Standup, Sprint Planning, Sprint Review und Retrospektive. Rollen: Product Owner, Scrum Master, Entwicklungsteam.' },
+        { front: 'Sprint', back: 'Zeitlich begrenzter Entwicklungszyklus (1–4 Wochen). Am Ende wird ein potenziell auslieferbares Produktinkrement erstellt.' },
+        { front: 'Magisches Dreieck', back: 'Zielkonflikt zwischen Zeit, Kosten und Qualität (Scope). Verbesserung von zwei Größen geht immer zu Lasten der dritten.' },
+        { front: 'Use-Case-Diagramm', back: 'UML-Diagramm zeigt Systemfunktionen (Anwendungsfälle) aus Nutzerperspektive. Akteure (außen) interagieren mit Use Cases (Ellipsen im System-Rechteck).' },
+        { front: 'Lastenheft vs. Pflichtenheft', back: 'Lastenheft: WAS soll das System tun? (vom Auftraggeber). Pflichtenheft: WIE wird es umgesetzt? (vom Auftragnehmer, technische Details).' },
+        { front: 'Gantt-Diagramm', back: 'Balkendiagramm für Projektplanung. Zeigt Aufgaben, Dauer, Abhängigkeiten und zeitliche Abfolge. Kritischer Pfad = längste Aufgabenkette.' },
+        { front: 'Kanban', back: 'Visuelles Workflow-Management. Kanbantafel mit Spalten (To Do, In Progress, Done). WIP-Limits (Work In Progress) begrenzen parallele Aufgaben.' },
+        { front: 'Risikoanalyse', back: 'Identifizierung → Bewertung (Wahrscheinlichkeit × Auswirkung) → Maßnahmen (vermeiden, reduzieren, übertragen, akzeptieren). Risikomatrix.' }
+      ];
+      renderFlashcards(cards, 'syp-flashcards', 'syp');
     }
 
     initSubjectPage('syp');

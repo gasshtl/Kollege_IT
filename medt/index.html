@@ -113,6 +113,7 @@
         <div class="tabs">
           <button class="tab-btn active" onclick="switchTab(0)">📖 Zusammenfassung</button>
           <button class="tab-btn" onclick="switchTab(1)">📝 Quiz</button>
+          <button class="tab-btn" onclick="switchTab(2)">🃏 Karteikarten</button>
         </div>
 
         <!-- Zusammenfassung -->
@@ -299,6 +300,11 @@ el.<span class="fn">addEventListener</span>(<span class="str">'click'</span>, <s
           <div id="medt-quiz"></div>
         </div>
 
+        <!-- Tab 2: Karteikarten -->
+        <div class="tab-content" id="tab-2">
+          <div id="medt-flashcards"></div>
+        </div>
+
       </div>
     </div>
   </main>
@@ -313,6 +319,7 @@ el.<span class="fn">addEventListener</span>(<span class="str">'click'</span>, <s
       document.querySelectorAll('.tab-btn').forEach((btn, i) => btn.classList.toggle('active', i === index));
       document.querySelectorAll('.tab-content').forEach((c, i) => c.classList.toggle('active', i === index));
       if (index === 1) initQuiz();
+      if (index === 2) initFlashcards();
     }
 
     let quizInitialized = false;
@@ -394,6 +401,23 @@ el.<span class="fn">addEventListener</span>(<span class="str">'click'</span>, <s
       ];
 
       renderQuiz(quizData, 'medt-quiz', 'medt');
+    }
+
+    let flashcardsInitialized = false;
+    function initFlashcards() {
+      if (flashcardsInitialized) return;
+      flashcardsInitialized = true;
+      const cards = [
+        { front: 'CSS Box-Modell', back: 'Jedes Element besteht aus: Content → Padding (Innenabstand) → Border (Rahmen) → Margin (Außenabstand). box-sizing: border-box schließt Padding+Border in die Breite ein.' },
+        { front: 'Flexbox', back: 'display: flex — eindimensionales Layout. Hauptachse (flex-direction: row/column), Querachse. justify-content (Hauptachse), align-items (Querachse).' },
+        { front: 'CSS Grid', back: 'display: grid — zweidimensionales Layout. grid-template-columns/rows definieren das Raster. grid-column/row für Platzierung. fr-Einheit für flexible Breiten.' },
+        { front: 'Media Query', back: '@media (max-width: 768px) { ... } — CSS-Regeln gelten nur bei bestimmter Bildschirmbreite. Grundlage für responsives Webdesign.' },
+        { front: 'SVG', back: 'Scalable Vector Graphics — XML-basiertes Vektorformat. Verlustfrei skalierbar, klein, animierbar mit CSS/JS. Ideal für Icons, Logos, Diagramme.' },
+        { front: 'RGB vs. CMYK', back: 'RGB: additiv, für Bildschirme (Rot+Grün+Blau = Weiß). CMYK: subtraktiv, für Druck (Cyan+Magenta+Yellow+Key(Black) = Schwarz).' },
+        { front: 'WCAG', back: 'Web Content Accessibility Guidelines — Standards für barrierefreie Webinhalte. Level A, AA, AAA. Regeln für Kontrast, Navigation, Alternativtexte.' },
+        { front: 'Responsives Webdesign', back: 'Layout passt sich automatisch an Bildschirmgröße an. Werkzeuge: Media Queries, Flexbox, Grid, relative Einheiten (%, vw, rem), fluid images.' }
+      ];
+      renderFlashcards(cards, 'medt-flashcards', 'medt');
     }
 
     initSubjectPage('medt');

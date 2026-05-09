@@ -1121,3 +1121,266 @@ pre code {
   background: rgba(30, 144, 255, 0.3);
   color: white;
 }
+
+/* ============================================
+   Last Visited Section (Dashboard)
+   ============================================ */
+
+.last-visited-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-2xl);
+}
+
+.lv-chip {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 40px;
+  padding: var(--space-sm) var(--space-md);
+  text-decoration: none;
+  transition: all var(--transition-fast);
+  position: relative;
+  overflow: hidden;
+}
+
+.lv-chip::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 3px;
+  background: var(--lv-color, #64748b);
+  border-radius: 40px 0 0 40px;
+}
+
+.lv-chip:hover {
+  border-color: var(--lv-color, rgba(255,255,255,.2));
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.lv-icon { font-size: 1.1rem; }
+
+.lv-text {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.lv-code {
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: var(--lv-color, var(--text-primary));
+  letter-spacing: 0.03em;
+}
+
+.lv-name {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+}
+
+.lv-time {
+  font-size: 0.65rem;
+  color: var(--text-muted);
+  margin-left: var(--space-xs);
+}
+
+/* ============================================
+   Flashcard System
+   ============================================ */
+
+.fc-header {
+  margin-bottom: var(--space-lg);
+}
+
+.fc-counters {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-sm);
+  font-size: 0.85rem;
+}
+
+.fc-counter {
+  font-weight: 600;
+}
+
+.fc-counter-known {
+  color: var(--color-success);
+}
+
+.fc-counter-sep {
+  color: var(--text-muted);
+}
+
+.fc-bar {
+  height: 5px;
+  background: var(--bg-tertiary);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.fc-bar-fill {
+  height: 100%;
+  border-radius: 3px;
+  transition: width 0.6s cubic-bezier(.4,0,.2,1);
+}
+
+/* The card itself */
+.flashcard {
+  perspective: 1000px;
+  cursor: pointer;
+  margin: 0 auto var(--space-md);
+  max-width: 620px;
+  min-height: 200px;
+}
+
+.flashcard-inner {
+  position: relative;
+  width: 100%;
+  min-height: 200px;
+  transform-style: preserve-3d;
+  transition: transform 0.55s cubic-bezier(.4,0,.2,1);
+}
+
+.flashcard-inner.flipped {
+  transform: rotateY(180deg);
+}
+
+.flashcard-front,
+.flashcard-back {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius);
+  padding: var(--space-xl);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  box-shadow: var(--shadow-md);
+}
+
+.flashcard-back {
+  transform: rotateY(180deg);
+}
+
+.fc-side-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  margin-bottom: var(--space-md);
+  opacity: 0.9;
+}
+
+.fc-content {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  line-height: 1.6;
+}
+
+.fc-flip-hint {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  margin-top: var(--space-lg);
+  opacity: 0.7;
+}
+
+.fc-card-num {
+  text-align: center;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin-bottom: var(--space-md);
+  margin-top: 210px; /* accounts for absolute-positioned card */
+}
+
+.fc-actions {
+  display: flex;
+  gap: var(--space-sm);
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.fc-btn {
+  padding: var(--space-sm) var(--space-xl);
+  border-radius: var(--border-radius-sm);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  border: 2px solid;
+}
+
+.fc-btn-wrong {
+  background: rgba(239, 68, 68, .1);
+  border-color: var(--color-danger);
+  color: var(--color-danger);
+}
+
+.fc-btn-wrong:hover {
+  background: var(--color-danger);
+  color: white;
+}
+
+.fc-btn-flip {
+  background: transparent;
+}
+
+.fc-btn-flip:hover {
+  opacity: 0.8;
+  background: var(--bg-tertiary);
+}
+
+.fc-btn-correct {
+  background: rgba(34, 197, 94, .1);
+  border-color: var(--color-success);
+  color: var(--color-success);
+}
+
+.fc-btn-correct:hover {
+  background: var(--color-success);
+  color: white;
+}
+
+/* All-done screen */
+.fc-done {
+  text-align: center;
+  padding: var(--space-2xl) var(--space-md);
+  animation: fadeInUp 0.5s ease;
+}
+
+.fc-done-emoji {
+  font-size: 4rem;
+  margin-bottom: var(--space-md);
+  display: block;
+  animation: bounceIn 0.6s ease;
+}
+
+.fc-done-title {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  margin-bottom: var(--space-sm);
+}
+
+.fc-done-sub {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+}
+
+/* Responsive adjustments */
+@media (max-width: 480px) {
+  .fc-actions { gap: var(--space-xs); }
+  .fc-btn { padding: var(--space-sm) var(--space-md); font-size: .8rem; }
+  .fc-content { font-size: .95rem; }
+  .lv-chip { border-radius: var(--border-radius-sm); }
+}

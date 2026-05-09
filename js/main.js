@@ -9,19 +9,22 @@
 // ============================================
 
 const SUBJECTS = ['nsvs', 'dbi', 'medt', 'syp', 'pos', 'wir', 'tinf'];
+const SUBJECT_NAMES = {
+  nsvs: 'Netzwerktechnik', dbi: 'Datenbanken', medt: 'Medientechnik',
+  syp: 'System & Projektentwicklung', pos: 'Programmieren',
+  wir: 'Wirtschaft & Recht', tinf: 'Technische Informatik'
+};
+const SUBJECT_ICONS = {
+  nsvs: '🌐', dbi: '🗄️', medt: '🎨', syp: '📋', pos: '💻', wir: '⚖️', tinf: '🔌'
+};
 const SUBJECT_COLORS = {
-  nsvs: '#FF3E96',
-  dbi: '#f59e0b',
-  medt: '#97FFFF',
-  syp: '#C0FF3E',
-  pos: '#1E90FF',
-  wir: '#AB82FF',
-  tinf: '#f87171'
+  nsvs: '#FF3E96', dbi: '#f59e0b', medt: '#97FFFF',
+  syp: '#C0FF3E', pos: '#1E90FF', wir: '#AB82FF', tinf: '#f87171'
 };
 const TOTAL_QUESTIONS_PER_SUBJECT = 8;
 
 // ============================================
-// localStorage Utilities
+// localStorage — Quiz Scores
 // ============================================
 
 function getScore(subject) {
@@ -44,118 +47,173 @@ function parseScore(scoreStr) {
 }
 
 // ============================================
-// Stats Engine
+// localStorage — Quiz Progress (in-progress)
 // ============================================
 
-function loadStats() {
-  let completed = 0;
-  let totalScore = 0;
-  let scoreCount = 0;
-
-  SUBJECTS.forEach(subject => {
-    const score = getScore(subject);
-    if (isCompleted(subject)) completed++;
-    if (score) {
-      const parsed = parseScore(score);
-      if (parsed) {
-        totalScore += parsed.percent;
-        scoreCount++;
-      }
-    }
-  });
-
-  const avgScore = scoreCount > 0 ? Math.round(totalScore / scoreCount) : 0;
-  const streak = calculateStreak();
-
-  return {
-    total: SUBJECTS.length,
-    completed,
-    avgScore,
-    streak
-  };
+function saveQuizProgress(subject, questionIndex, score) {
+  localStorage.setItem(`quiz_progress_${subject}`, JSON.stringify({ questionIndex, score }));
 }
 
+function getQuizProgress(subject) {
+  const raw = localStorage.getItem(`quiz_progress_${subject}`);
+  return raw ? JSON.parse(raw) : null;
+}
+
+function clearQuizProgress(subject) {
+  localStorage.removeItem(`quiz_progress_${subject}`);
+}
+
+// ============================================
+// localStorage — Flashcard Progress
+// ============================================
+
+function saveFlashcardProgress(subject, knownArray) {
+  localStorage.setItem(`flashcard_known_${subject}`, JSON.stringify(knownArray));
+}
+
+function getFlashcardProgress(subject) {
+  const raw = localStorage.getItem(`flashcard_known_${subject}`);
+  return raw ? JSON.parse(raw) : [];
+}
+
+function resetFlashcardProgress(subject) {
+  localStorage.removeItem(`flashcard_known_${subject}`);
+}
+
+// ============================================
+// localStorage — Last Visited Pages
+// ============================================
+
+function trackVisit(subject) {
+  let history = [];
+  try { history = JSON.parse(localStorage.getItem('last_visited') || '[]'); } catch (_) {}
+  history = history.filter(h => h.subject !== subject);
+  history.unshift({ subject, name: SUBJECT_NAMES[subject] || subject, timestamp: Date.now() });
+  history = history.slice(0, 5);
+  localStorage.setItem('last_visited', JSON.stringify(history));
+}
+
+function getLastVisited() {
+  try { return JSON.parse(localStorage.getItem('last_visited') || '[]'); } catch (_) { return []; }
+}
+
+// ============================================
+// localStorage — Streak
+// ============================================
+
 function calculateStreak() {
-  // Simple streak: number of days in a row with activity
   const lastActivity = localStorage.getItem('last_activity_date');
   const streak = parseInt(localStorage.getItem('study_streak') || '0', 10);
-
   const today = new Date().toDateString();
   const yesterday = new Date(Date.now() - 86400000).toDateString();
-
-  if (!lastActivity) {
-    return streak;
-  }
-
-  if (lastActivity === today) {
-    return streak;
-  } else if (lastActivity === yesterday) {
-    return streak;
-  } else {
-    return 0;
-  }
+  if (!lastActivity) return streak;
+  if (lastActivity === today || lastActivity === yesterday) return streak;
+  return 0;
 }
 
 function recordActivity() {
   const today = new Date().toDateString();
   const lastActivity = localStorage.getItem('last_activity_date');
   const yesterday = new Date(Date.now() - 86400000).toDateString();
-
   let streak = parseInt(localStorage.getItem('study_streak') || '0', 10);
-
   if (lastActivity === today) {
-    // Already recorded today
+    // already recorded
   } else if (lastActivity === yesterday) {
-    // Consecutive day
     streak += 1;
   } else {
-    // Streak broken or new
     streak = 1;
   }
-
   localStorage.setItem('last_activity_date', today);
   localStorage.setItem('study_streak', String(streak));
 }
 
 // ============================================
-// Dashboard Stats Update
+// Stats Engine
+// ============================================
+
+function loadStats() {
+  let completed = 0, totalScore = 0, scoreCount = 0, flashcardsDone = 0;
+  SUBJECTS.forEach(subject => {
+    if (isCompleted(subject)) completed++;
+    const score = getScore(subject);
+    if (score) {
+      const parsed = parseScore(score);
+      if (parsed) { totalScore += parsed.percent; scoreCount++; }
+    }
+    const known = getFlashcardProgress(subject);
+    if (known.length >= TOTAL_QUESTIONS_PER_SUBJECT) flashcardsDone++;
+  });
+  return {
+    total: SUBJECTS.length,
+    completed,
+    avgScore: scoreCount > 0 ? Math.round(totalScore / scoreCount) : 0,
+    streak: calculateStreak(),
+    flashcardsDone
+  };
+}
+
+// ============================================
+// Dashboard — Stats + Last Visited
 // ============================================
 
 function updateDashboardStats() {
   const stats = loadStats();
-
-  const totalEl = document.getElementById('stat-total');
+  const totalEl    = document.getElementById('stat-total');
   const completedEl = document.getElementById('stat-completed');
-  const avgEl = document.getElementById('stat-avg');
-  const streakEl = document.getElementById('stat-streak');
+  const avgEl       = document.getElementById('stat-avg');
+  const streakEl    = document.getElementById('stat-streak');
 
-  if (totalEl) animateNumber(totalEl, stats.total);
+  if (totalEl)    animateNumber(totalEl, stats.total);
   if (completedEl) animateNumber(completedEl, stats.completed);
-  if (avgEl) {
-    setTimeout(() => {
-      avgEl.textContent = stats.avgScore + '%';
-    }, 300);
-  }
-  if (streakEl) {
-    setTimeout(() => {
-      streakEl.textContent = stats.streak + ' 🔥';
-    }, 400);
-  }
+  if (avgEl)       setTimeout(() => { avgEl.textContent = stats.avgScore + '%'; }, 300);
+  if (streakEl)    setTimeout(() => { streakEl.textContent = stats.streak + ' 🔥'; }, 400);
+}
+
+function updateLastVisited() {
+  const section = document.getElementById('last-visited-section');
+  const list    = document.getElementById('last-visited-list');
+  if (!section || !list) return;
+
+  const history = getLastVisited();
+  if (history.length === 0) { section.style.display = 'none'; return; }
+
+  section.style.display = 'block';
+  list.innerHTML = history.map(entry => {
+    const color  = SUBJECT_COLORS[entry.subject] || '#64748b';
+    const icon   = SUBJECT_ICONS[entry.subject]  || '📚';
+    const ago    = formatTimeAgo(entry.timestamp);
+    return `
+      <a href="${entry.subject}/index.html" class="lv-chip" style="--lv-color: ${color}">
+        <span class="lv-icon">${icon}</span>
+        <div class="lv-text">
+          <span class="lv-code">${entry.subject.toUpperCase()}</span>
+          <span class="lv-name">${entry.name}</span>
+        </div>
+        <span class="lv-time">${ago}</span>
+      </a>`;
+  }).join('');
+}
+
+function formatTimeAgo(ts) {
+  const diff = Date.now() - ts;
+  const m = Math.floor(diff / 60000);
+  const h = Math.floor(m / 60);
+  const d = Math.floor(h / 24);
+  if (d > 0)  return d === 1 ? 'Gestern' : `vor ${d} Tagen`;
+  if (h > 0)  return `vor ${h} Std.`;
+  if (m > 0)  return `vor ${m} Min.`;
+  return 'Gerade eben';
 }
 
 function animateNumber(el, target) {
   const duration = 600;
-  const start = 0;
   const startTime = performance.now();
-
   function update(currentTime) {
-    const elapsed = currentTime - startTime;
-    const progress = Math.min(elapsed / duration, 1);
+    const progress = Math.min((currentTime - startTime) / duration, 1);
     const eased = 1 - Math.pow(1 - progress, 3);
-    el.textContent = Math.round(start + (target - start) * eased);
+    el.textContent = Math.round(target * eased);
     if (progress < 1) requestAnimationFrame(update);
   }
-
   requestAnimationFrame(update);
 }
 
@@ -165,22 +223,18 @@ function animateNumber(el, target) {
 
 function updateProgressBars() {
   SUBJECTS.forEach(subject => {
-    const bar = document.querySelector(`[data-subject="${subject}"] .progress-fill`);
+    const bar   = document.querySelector(`[data-subject="${subject}"] .progress-fill`);
     const label = document.querySelector(`[data-subject="${subject}"] .progress-label`);
-
     if (!bar) return;
 
-    const score = getScore(subject);
     const color = SUBJECT_COLORS[subject] || '#64748b';
-    bar.style.setProperty('--accent-color', color);
     bar.style.background = color;
 
+    const score = getScore(subject);
     if (score) {
       const parsed = parseScore(score);
       if (parsed) {
-        setTimeout(() => {
-          bar.style.width = parsed.percent + '%';
-        }, 200);
+        setTimeout(() => { bar.style.width = parsed.percent + '%'; }, 200);
         if (label) label.textContent = `${parsed.correct}/${parsed.total} richtig`;
       }
     } else {
@@ -194,44 +248,45 @@ function updateProgressBars() {
 // Quiz Engine
 // ============================================
 
-/**
- * renderQuiz - Main quiz engine
- * @param {Array} quizData - Array of question objects
- * @param {string} containerId - ID of container element
- * @param {string} subject - Subject key (e.g. 'nsvs')
- */
 function renderQuiz(quizData, containerId, subject) {
   const container = document.getElementById(containerId);
   if (!container) return;
 
   const color = SUBJECT_COLORS[subject] || '#64748b';
-  let currentQuestion = 0;
-  let score = 0;
+
+  // Restore in-progress state if available
+  const saved = getQuizProgress(subject);
+  let currentQuestion = saved ? saved.questionIndex : 0;
+  let score = saved ? saved.score : 0;
   let answered = false;
 
-  // Set CSS variable for accent color on container
   container.style.setProperty('--accent-color', color);
 
-  function render() {
-    if (currentQuestion >= quizData.length) {
-      showResult();
-      return;
-    }
+  // Show resume banner if resuming mid-quiz
+  if (saved && saved.questionIndex > 0) {
+    const banner = document.createElement('div');
+    banner.className = 'quiz-resume-banner';
+    banner.innerHTML = `<span>↩ Fortschritt wiederhergestellt — du warst bei Frage ${saved.questionIndex + 1}</span>
+      <button onclick="this.parentElement.remove()" style="background:none;border:none;color:inherit;cursor:pointer;font-size:1rem">✕</button>`;
+    banner.style.cssText = `background:${color}18;border:1px solid ${color}40;border-radius:8px;
+      padding:.6rem 1rem;margin-bottom:1rem;display:flex;align-items:center;
+      justify-content:space-between;font-size:.82rem;color:${color}`;
+    container.parentElement.insertBefore(banner, container);
+  }
 
-    const q = quizData[currentQuestion];
-    const progress = ((currentQuestion) / quizData.length) * 100;
+  function render() {
+    if (currentQuestion >= quizData.length) { showResult(); return; }
+
+    const q        = quizData[currentQuestion];
+    const progress = (currentQuestion / quizData.length) * 100;
 
     container.innerHTML = `
       <div class="quiz-header">
-        <div class="quiz-title">
-          <span>📝</span> Quiz
-        </div>
-        <div class="quiz-progress-text">
-          Frage ${currentQuestion + 1} von ${quizData.length}
-        </div>
+        <div class="quiz-title"><span>📝</span> Quiz</div>
+        <div class="quiz-progress-text">Frage ${currentQuestion + 1} von ${quizData.length}</div>
       </div>
       <div class="quiz-progress-bar">
-        <div class="quiz-progress-fill" style="width: ${progress}%; background: ${color}"></div>
+        <div class="quiz-progress-fill" style="width:${progress}%;background:${color}"></div>
       </div>
       <div class="quiz-question animate-fade-up">
         <div class="quiz-question-number">Frage ${currentQuestion + 1}</div>
@@ -242,97 +297,65 @@ function renderQuiz(quizData, containerId, subject) {
           <div class="quiz-option" data-index="${i}" role="button" tabindex="0">
             <span class="option-letter">${String.fromCharCode(65 + i)}</span>
             <span>${opt}</span>
-          </div>
-        `).join('')}
+          </div>`).join('')}
       </div>
       <div class="quiz-nav">
-        <button class="btn btn-primary" id="next-btn" disabled style="background: ${color}; opacity: 0.4">
+        <button class="btn btn-primary" id="next-btn" disabled
+          style="background:${color};opacity:.4">
           ${currentQuestion === quizData.length - 1 ? 'Ergebnis anzeigen' : 'Nächste Frage'} →
         </button>
-      </div>
-    `;
+      </div>`;
 
     answered = false;
-
-    // Attach event listeners
     const options = container.querySelectorAll('.quiz-option');
     const nextBtn = container.querySelector('#next-btn');
 
     options.forEach(option => {
-      option.addEventListener('click', () => handleAnswer(option, options, nextBtn, q));
+      option.addEventListener('click',   () => handleAnswer(option, options, nextBtn, q));
       option.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          handleAnswer(option, options, nextBtn, q);
-        }
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); handleAnswer(option, options, nextBtn, q); }
       });
     });
 
-    nextBtn.addEventListener('click', () => {
-      currentQuestion++;
-      render();
-    });
+    nextBtn.addEventListener('click', () => { currentQuestion++; render(); });
   }
 
   function handleAnswer(selected, allOptions, nextBtn, q) {
     if (answered) return;
     answered = true;
 
-    const selectedIndex = parseInt(selected.dataset.index, 10);
-    const isCorrect = selectedIndex === q.correctIndex;
-
+    const idx       = parseInt(selected.dataset.index, 10);
+    const isCorrect = idx === q.correctIndex;
     if (isCorrect) score++;
 
-    // Mark options
     allOptions.forEach((opt, i) => {
       opt.classList.add('disabled');
-      if (i === q.correctIndex) {
-        opt.classList.add('correct');
-      } else if (i === selectedIndex && !isCorrect) {
-        opt.classList.add('wrong');
-      } else {
-        opt.classList.add('dimmed');
-      }
+      if      (i === q.correctIndex)         opt.classList.add('correct');
+      else if (i === idx && !isCorrect)      opt.classList.add('wrong');
+      else                                   opt.classList.add('dimmed');
     });
 
-    // Enable next button
-    nextBtn.disabled = false;
+    nextBtn.disabled    = false;
     nextBtn.style.opacity = '1';
-
-    // Record activity
     recordActivity();
+
+    // Save in-progress state
+    saveQuizProgress(subject, currentQuestion, score);
   }
 
   function showResult() {
-    // Save score
     setScore(subject, score, quizData.length);
+    clearQuizProgress(subject);
     recordActivity();
 
     const percent = Math.round((score / quizData.length) * 100);
     let emoji, message, scoreClass;
+    if      (percent >= 90) { emoji = '🏆'; message = 'Ausgezeichnet! Du bist bereit für die Matura!'; scoreClass = ''; }
+    else if (percent >= 75) { emoji = '🎉'; message = 'Sehr gut! Noch ein bisschen üben und du bist perfekt!'; scoreClass = ''; }
+    else if (percent >= 50) { emoji = '👍'; message = 'Gut gemacht! Wiederhol die schwachen Stellen.'; scoreClass = 'medium'; }
+    else                    { emoji = '📚'; message = 'Noch mehr Übung nötig — du schaffst das!'; scoreClass = 'poor'; }
 
-    if (percent >= 90) {
-      emoji = '🏆';
-      message = 'Ausgezeichnet! Du bist bereit für die Matura!';
-      scoreClass = '';
-    } else if (percent >= 75) {
-      emoji = '🎉';
-      message = 'Sehr gut! Noch ein bisschen üben und du bist perfekt!';
-      scoreClass = '';
-    } else if (percent >= 50) {
-      emoji = '👍';
-      message = 'Gut gemacht! Wiederhol die schwachen Stellen.';
-      scoreClass = 'medium';
-    } else {
-      emoji = '📚';
-      message = 'Noch mehr Übung nötig — du schaffst das!';
-      scoreClass = 'poor';
-    }
-
-    // Trigger confetti if score >= 75%
-    if (percent >= 75) {
-      launchConfetti(color);
-    }
+    if (percent >= 75) launchConfetti(color);
 
     container.innerHTML = `
       <div class="quiz-result">
@@ -341,23 +364,127 @@ function renderQuiz(quizData, containerId, subject) {
         <div class="quiz-result-message">${message}</div>
         <div class="quiz-result-sub">${percent}% richtig beantwortet</div>
         <div class="quiz-result-actions">
-          <button class="btn btn-primary" id="retry-btn" style="background: ${color}">
-            🔄 Nochmal versuchen
-          </button>
-          <a href="../index.html" class="btn btn-secondary">
-            🏠 Zurück zur Übersicht
-          </a>
+          <button class="btn btn-primary" id="retry-btn" style="background:${color}">🔄 Nochmal versuchen</button>
+          <a href="../index.html" class="btn btn-secondary">🏠 Zurück zur Übersicht</a>
+        </div>
+      </div>`;
+
+    updateProgressBars();
+    container.querySelector('#retry-btn').addEventListener('click', () => {
+      currentQuestion = 0; score = 0; answered = false;
+      clearQuizProgress(subject);
+      render();
+    });
+  }
+
+  render();
+}
+
+// ============================================
+// Flashcard Engine
+// ============================================
+
+function renderFlashcards(cardsData, containerId, subject) {
+  const container = document.getElementById(containerId);
+  if (!container) return;
+
+  const color = SUBJECT_COLORS[subject] || '#64748b';
+  const knownSet = new Set(getFlashcardProgress(subject));
+
+  let deck     = cardsData.map((_, i) => i).filter(i => !knownSet.has(i));
+  let cursor   = 0;
+  let flipped  = false;
+
+  function persistKnown() {
+    saveFlashcardProgress(subject, Array.from(knownSet));
+  }
+
+  function render() {
+    const total    = cardsData.length;
+    const known    = knownSet.size;
+    const remaining = deck.length;
+
+    if (remaining === 0) { showAllDone(total); return; }
+
+    const cardIdx = deck[cursor % remaining];
+    const card    = cardsData[cardIdx];
+    flipped = false;
+
+    const pct = Math.round((known / total) * 100);
+
+    container.innerHTML = `
+      <div class="fc-header">
+        <div class="fc-counters">
+          <span class="fc-counter fc-counter-known">✓ ${known} gewusst</span>
+          <span class="fc-counter-sep">·</span>
+          <span class="fc-counter fc-counter-left" style="color:${color}">↻ ${remaining} noch lernen</span>
+        </div>
+        <div class="fc-bar"><div class="fc-bar-fill" style="width:${pct}%;background:${color}"></div></div>
+      </div>
+
+      <div class="flashcard" id="fc-card" title="Klicken zum Umdrehen">
+        <div class="flashcard-inner${flipped ? ' flipped' : ''}" id="fc-inner">
+          <div class="flashcard-front" style="border-top:3px solid ${color}">
+            <div class="fc-side-label" style="color:${color}">Begriff / Frage</div>
+            <div class="fc-content">${card.front}</div>
+            <div class="fc-flip-hint">↻ klicken zum Umdrehen</div>
+          </div>
+          <div class="flashcard-back" style="border-top:3px solid ${color};background:${color}0d">
+            <div class="fc-side-label" style="color:${color}">Erklärung</div>
+            <div class="fc-content">${card.back}</div>
+          </div>
         </div>
       </div>
-    `;
 
-    // Update progress bars if on dashboard
-    updateProgressBars();
+      <div class="fc-card-num">Karte ${(cursor % remaining) + 1} von ${remaining}</div>
 
-    container.querySelector('#retry-btn').addEventListener('click', () => {
-      currentQuestion = 0;
-      score = 0;
-      answered = false;
+      <div class="fc-actions">
+        <button class="fc-btn fc-btn-wrong"   id="fc-wrong">✗ Noch lernen</button>
+        <button class="fc-btn fc-btn-flip"    id="fc-flip" style="border-color:${color};color:${color}">↻ Umdrehen</button>
+        <button class="fc-btn fc-btn-correct" id="fc-correct">✓ Gewusst!</button>
+      </div>`;
+
+    container.querySelector('#fc-card').addEventListener('click', doFlip);
+    container.querySelector('#fc-flip').addEventListener('click',    doFlip);
+    container.querySelector('#fc-wrong').addEventListener('click',   () => markCard(false));
+    container.querySelector('#fc-correct').addEventListener('click', () => markCard(true));
+  }
+
+  function doFlip() {
+    flipped = !flipped;
+    const inner = document.getElementById('fc-inner');
+    if (inner) inner.classList.toggle('flipped', flipped);
+  }
+
+  function markCard(isKnown) {
+    const idx = deck[cursor % deck.length];
+    if (isKnown) {
+      knownSet.add(idx);
+      deck = deck.filter(i => i !== idx);
+      persistKnown();
+      if (deck.length === 0) { showAllDone(cardsData.length); return; }
+      if (cursor >= deck.length) cursor = 0;
+    } else {
+      cursor = (cursor + 1) % deck.length;
+    }
+    render();
+  }
+
+  function showAllDone(total) {
+    container.innerHTML = `
+      <div class="fc-done">
+        <div class="fc-done-emoji">🎉</div>
+        <div class="fc-done-title">Alle Karten gemeistert!</div>
+        <div class="fc-done-sub">Du hast alle ${total} Karteikarten gewusst!</div>
+        <button class="btn btn-primary fc-reset-btn" style="background:${color};margin-top:1.25rem">
+          ↺ Nochmal üben
+        </button>
+      </div>`;
+    container.querySelector('.fc-reset-btn').addEventListener('click', () => {
+      knownSet.clear();
+      persistKnown();
+      deck   = cardsData.map((_, i) => i);
+      cursor = 0;
       render();
     });
   }
@@ -370,43 +497,21 @@ function renderQuiz(quizData, containerId, subject) {
 // ============================================
 
 function launchConfetti(primaryColor) {
-  const container = document.createElement('div');
-  container.className = 'confetti-container';
-  document.body.appendChild(container);
-
+  const wrap = document.createElement('div');
+  wrap.className = 'confetti-container';
+  document.body.appendChild(wrap);
   const colors = [primaryColor, '#FF3E96', '#f59e0b', '#22c55e', '#3b82f6', '#c084fc', '#f87171'];
-  const pieces = 80;
-
-  for (let i = 0; i < pieces; i++) {
-    const piece = document.createElement('div');
-    piece.className = 'confetti-piece';
-
-    const color = colors[Math.floor(Math.random() * colors.length)];
-    const left = Math.random() * 100;
-    const delay = Math.random() * 3;
-    const duration = 2 + Math.random() * 3;
-    const size = 6 + Math.random() * 8;
-    const rotation = Math.random() > 0.5 ? 'border-radius: 50%' : '';
-
-    piece.style.cssText = `
-      left: ${left}%;
-      background: ${color};
-      animation-duration: ${duration}s;
-      animation-delay: ${delay}s;
-      width: ${size}px;
-      height: ${size}px;
-      ${rotation}
-    `;
-
-    container.appendChild(piece);
+  for (let i = 0; i < 80; i++) {
+    const p = document.createElement('div');
+    p.className = 'confetti-piece';
+    const color    = colors[Math.floor(Math.random() * colors.length)];
+    const size     = 6 + Math.random() * 8;
+    p.style.cssText = `left:${Math.random()*100}%;background:${color};
+      animation-duration:${2+Math.random()*3}s;animation-delay:${Math.random()*3}s;
+      width:${size}px;height:${size}px;${Math.random()>.5?'border-radius:50%':''}`;
+    wrap.appendChild(p);
   }
-
-  // Remove after animation
-  setTimeout(() => {
-    if (container.parentNode) {
-      container.parentNode.removeChild(container);
-    }
-  }, 6000);
+  setTimeout(() => { if (wrap.parentNode) wrap.parentNode.removeChild(wrap); }, 6000);
 }
 
 // ============================================
@@ -416,35 +521,31 @@ function launchConfetti(primaryColor) {
 function initCopyButtons() {
   document.querySelectorAll('.copy-btn').forEach(btn => {
     btn.addEventListener('click', () => {
-      const pre = btn.closest('.code-block-wrapper').querySelector('pre');
+      const pre  = btn.closest('.code-block-wrapper').querySelector('pre');
       const text = pre.innerText || pre.textContent;
-
-      navigator.clipboard.writeText(text).then(() => {
+      const done = () => {
         btn.textContent = '✓ Kopiert!';
         btn.classList.add('copied');
-        setTimeout(() => {
-          btn.textContent = 'Kopieren';
-          btn.classList.remove('copied');
-        }, 2000);
-      }).catch(() => {
-        // Fallback for older browsers
-        const ta = document.createElement('textarea');
-        ta.value = text;
-        ta.style.position = 'fixed';
-        ta.style.opacity = '0';
-        document.body.appendChild(ta);
-        ta.select();
-        document.execCommand('copy');
-        document.body.removeChild(ta);
-        btn.textContent = '✓ Kopiert!';
-        btn.classList.add('copied');
-        setTimeout(() => {
-          btn.textContent = 'Kopieren';
-          btn.classList.remove('copied');
-        }, 2000);
-      });
+        setTimeout(() => { btn.textContent = 'Kopieren'; btn.classList.remove('copied'); }, 2000);
+      };
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
+      } else {
+        fallbackCopy(text, done);
+      }
     });
   });
+}
+
+function fallbackCopy(text, callback) {
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.style.cssText = 'position:fixed;opacity:0';
+  document.body.appendChild(ta);
+  ta.select();
+  document.execCommand('copy');
+  document.body.removeChild(ta);
+  callback();
 }
 
 // ============================================
@@ -453,11 +554,9 @@ function initCopyButtons() {
 
 function initTabs() {
   document.querySelectorAll('.tabs').forEach(tabGroup => {
-    const buttons = tabGroup.querySelectorAll('.tab-btn');
+    const buttons  = tabGroup.querySelectorAll('.tab-btn');
     const contents = tabGroup.closest('.tab-wrapper')?.querySelectorAll('.tab-content');
-
     if (!contents) return;
-
     buttons.forEach((btn, i) => {
       btn.addEventListener('click', () => {
         buttons.forEach(b => b.classList.remove('active'));
@@ -475,11 +574,12 @@ function initTabs() {
 
 function initSubjectPage(subject) {
   const color = SUBJECT_COLORS[subject] || '#64748b';
-
-  // Set accent color on body/root for subject-specific styling
   document.documentElement.style.setProperty('--accent-color', color);
 
-  // Update back-to-top behavior
+  // Track this visit in localStorage
+  trackVisit(subject);
+
+  // Record activity for streak
   recordActivity();
 }
 
@@ -490,6 +590,7 @@ function initSubjectPage(subject) {
 function initDashboard() {
   updateDashboardStats();
   updateProgressBars();
+  updateLastVisited();
 }
 
 // ============================================
@@ -497,13 +598,8 @@ function initDashboard() {
 // ============================================
 
 document.addEventListener('DOMContentLoaded', () => {
-  // Init copy buttons if present
   initCopyButtons();
-
-  // Init tabs if present
   initTabs();
-
-  // Check if we're on dashboard
   if (document.getElementById('dashboard-page')) {
     initDashboard();
   }

@@ -94,6 +94,7 @@
         <div class="tabs">
           <button class="tab-btn active" onclick="switchTab(0)">📖 Zusammenfassung</button>
           <button class="tab-btn" onclick="switchTab(1)">📝 Quiz</button>
+          <button class="tab-btn" onclick="switchTab(2)">🃏 Karteikarten</button>
         </div>
 
         <!-- Zusammenfassung -->
@@ -246,6 +247,11 @@
           <div id="wir-quiz"></div>
         </div>
 
+        <!-- Tab 2: Karteikarten -->
+        <div class="tab-content" id="tab-2">
+          <div id="wir-flashcards"></div>
+        </div>
+
       </div>
     </div>
   </main>
@@ -260,6 +266,7 @@
       document.querySelectorAll('.tab-btn').forEach((btn, i) => btn.classList.toggle('active', i === index));
       document.querySelectorAll('.tab-content').forEach((c, i) => c.classList.toggle('active', i === index));
       if (index === 1) initQuiz();
+      if (index === 2) initFlashcards();
     }
 
     let quizInitialized = false;
@@ -351,6 +358,23 @@
       ];
 
       renderQuiz(quizData, 'wir-quiz', 'wir');
+    }
+
+    let flashcardsInitialized = false;
+    function initFlashcards() {
+      if (flashcardsInitialized) return;
+      flashcardsInitialized = true;
+      const cards = [
+        { front: 'GmbH', back: 'Gesellschaft mit beschränkter Haftung. Stammkapital mindestens €35.000 (davon €17.500 bar). Haftung der Gesellschafter auf ihre Einlage beschränkt.' },
+        { front: 'Kollektivvertrag', back: 'Vereinbarung zwischen Gewerkschaft und Arbeitgeberverband. Regelt Mindestlöhne, Arbeitszeiten und -bedingungen für eine Branche. Gilt automatisch für alle Mitglieder.' },
+        { front: 'DSGVO', back: 'Datenschutz-Grundverordnung — seit Mai 2018 EU-weit gültig. Regelt die Verarbeitung personenbezogener Daten. Grundsätze: Rechtmäßigkeit, Datensparsamkeit, Zweckbindung.' },
+        { front: 'Doppelte Buchführung', back: 'Jeder Geschäftsfall wird auf zwei Konten gebucht (Soll und Haben). Prinzip: Soll = Haben. Ergebnis: Bilanz + Gewinn- und Verlustrechnung.' },
+        { front: 'Betroffenenrechte (DSGVO)', back: 'Auskunftsrecht, Recht auf Berichtigung, Recht auf Löschung (Vergessenwerden), Recht auf Einschränkung der Verarbeitung, Recht auf Datenübertragbarkeit.' },
+        { front: 'Urheberrecht', back: 'Schützt geistige Werke des Schöpfers (Literatur, Musik, Software, Kunst). Entsteht automatisch ohne Anmeldung. Gilt 70 Jahre nach dem Tod des Urhebers.' },
+        { front: 'Angebot & Annahme', back: 'Vertragsschluss erfordert zwei übereinstimmende Willenserklärungen: Angebot (bestimmt, verbindlich) + Annahme (vorbehaltlos). Dann ist der Vertrag wirksam.' },
+        { front: 'Bilanz', back: 'Stichtagsbetrachtung: Aktiva (Mittelverwendung: Anlagevermögen + Umlaufvermögen) = Passiva (Mittelherkunft: Eigenkapital + Verbindlichkeiten).' }
+      ];
+      renderFlashcards(cards, 'wir-flashcards', 'wir');
     }
 
     initSubjectPage('wir');

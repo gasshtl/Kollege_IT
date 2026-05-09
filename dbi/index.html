@@ -92,6 +92,7 @@
         <div class="tabs">
           <button class="tab-btn active" onclick="switchTab(0)">📖 Zusammenfassung</button>
           <button class="tab-btn" onclick="switchTab(1)">📝 Quiz</button>
+          <button class="tab-btn" onclick="switchTab(2)">🃏 Karteikarten</button>
         </div>
 
         <!-- Zusammenfassung -->
@@ -256,6 +257,11 @@
           <div id="dbi-quiz"></div>
         </div>
 
+        <!-- Tab 2: Karteikarten -->
+        <div class="tab-content" id="tab-2">
+          <div id="dbi-flashcards"></div>
+        </div>
+
       </div>
     </div>
   </main>
@@ -270,6 +276,7 @@
       document.querySelectorAll('.tab-btn').forEach((btn, i) => btn.classList.toggle('active', i === index));
       document.querySelectorAll('.tab-content').forEach((c, i) => c.classList.toggle('active', i === index));
       if (index === 1) initQuiz();
+      if (index === 2) initFlashcards();
     }
 
     let quizInitialized = false;
@@ -356,6 +363,23 @@
       ];
 
       renderQuiz(quizData, 'dbi-quiz', 'dbi');
+    }
+
+    let flashcardsInitialized = false;
+    function initFlashcards() {
+      if (flashcardsInitialized) return;
+      flashcardsInitialized = true;
+      const cards = [
+        { front: 'Primärschlüssel', back: 'Eindeutiger Identifikator jeder Zeile in einer Tabelle. Darf nicht NULL sein und muss eindeutig sein. Wird als PRIMARY KEY definiert.' },
+        { front: 'INNER JOIN', back: 'Gibt nur Zeilen zurück, für die in BEIDEN Tabellen ein übereinstimmender Wert existiert. Nicht übereinstimmende Zeilen werden nicht angezeigt.' },
+        { front: 'Dritte Normalform (3NF)', back: 'Keine transitiven Abhängigkeiten zwischen Nicht-Schlüsselattributen. Jedes Nicht-Schlüsselattribut hängt direkt vom Primärschlüssel ab.' },
+        { front: 'ACID', back: 'Atomicity (alles oder nichts), Consistency (konsistenter Zustand), Isolation (Transaktionen unabhängig), Durability (Änderungen dauerhaft). Transaktionseigenschaften.' },
+        { front: 'SELECT-Syntax', back: 'SELECT Spalten FROM Tabelle WHERE Bedingung GROUP BY Spalte HAVING Aggregatbedingung ORDER BY Spalte ASC/DESC LIMIT n' },
+        { front: 'Fremdschlüssel', back: 'Verweis auf den Primärschlüssel einer anderen Tabelle. Stellt referentielle Integrität sicher. FOREIGN KEY (col) REFERENCES Tabelle(col).' },
+        { front: 'Index', back: 'Datenstruktur (B-Tree oder Hash) zur Beschleunigung von SELECT-Abfragen. Verlangsamt INSERT/UPDATE/DELETE. CREATE INDEX idx ON Tabelle(Spalte).' },
+        { front: 'Trigger', back: 'Automatisch ausgeführte Prozedur bei bestimmten Ereignissen (BEFORE/AFTER INSERT, UPDATE, DELETE). Für automatische Validierungen oder Protokollierung.' }
+      ];
+      renderFlashcards(cards, 'dbi-flashcards', 'dbi');
     }
 
     initSubjectPage('dbi');
